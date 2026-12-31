@@ -15,6 +15,14 @@ test('site references the original cover asset path', () => {
   assert.ok(read('index.html').includes('assets/capa-oficial.jpg'));
 });
 
+test('document declares author and social sharing metadata without inventing a canonical URL', () => {
+  const html = read('index.html');
+  for (const meta of ['name="author" content="Adriano Gomes da Silva"', 'property="og:type" content="website"', 'property="og:locale" content="pt_BR"', 'property="og:site_name" content="GENIALIDADE PRODUÇÕES"', 'name="twitter:card" content="summary"']) {
+    assert.ok(html.includes(meta), 'missing metadata: ' + meta);
+  }
+  assert.ok(!html.includes('rel="canonical"'));
+});
+
 test('PWA manifest is valid and declares Brazilian Portuguese', () => {
   const manifest = JSON.parse(read('manifest.webmanifest'));
   assert.equal(manifest.lang, 'pt-BR');
