@@ -61,3 +61,9 @@ test('PWA manifest declares an install icon that exists', () => {
   assert.ok(manifest.icons.some(icon => icon.src === './icons/app-icon.svg'));
   assert.match(read('icons/app-icon.svg'), /<svg/);
 });
+
+test('service worker only removes caches owned by this application', () => {
+  const sw = read('service-worker.js');
+  assert.match(sw, /key\.startsWith\('tempo-de-deus-'\)/);
+  assert.doesNotMatch(sw, /keys\.filter\(key => key !== CACHE_NAME\)/);
+});
