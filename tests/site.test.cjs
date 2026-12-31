@@ -226,3 +226,16 @@ test('service worker precaches Bible edition metadata for offline catalog access
   assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v5'"));
   assert.ok(sw.includes('cache.addAll(APP_SHELL)'));
 });
+
+
+test('Bible library reports browser connectivity without claiming offline Bible text', () => {
+  const html = read('index.html');
+  const app = read('app.js');
+  assert.ok(html.includes('id="connection-status"'));
+  assert.ok(app.includes("window.addEventListener('online', updateConnectionStatus)"));
+  assert.ok(app.includes("window.addEventListener('offline', updateConnectionStatus)"));
+  assert.ok(app.includes('navigator.onLine'));
+  assert.ok(app.includes('o texto integral da Bíblia ainda não está disponível para leitura offline'));
+  assert.ok(app.includes("connectionStatus.dataset.connection = 'offline'"));
+  assert.ok(app.includes("connectionStatus.dataset.connection = 'online'"));
+});
