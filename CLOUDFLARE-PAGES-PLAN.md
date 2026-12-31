@@ -52,8 +52,8 @@ O workflow do GitHub Actions executa esse comando junto com testes do projeto e 
 
 - Conexão de repositório registrada: `54237a03-cf36-4b6c-93d0-b3d6d9c52a01`.
 - Repositório GitHub: `adrianogomessilva-commits/O-TEMPO-DE-DEUS-E-O-TEMPO-DOS-HOMENS` (ID `1519068304`).
-- A consulta de tokens de build não encontrou tokens existentes.
-- A tentativa de consultar grupos de permissão para tokens foi recusada pelo OAuth atual: endpoint exige os escopos `API Tokens Read` ou `API Tokens Write`.
+- A leitura autenticada da lista de tokens de build foi concluída: a Cloudflare retornou lista vazia (nenhum token existente). A leitura não autoriza a criação de tokens ou de configuração Workers Builds.
+- A configuração Workers Builds ainda exige a permissão **Workers CI Write** para criar a configuração e o token de build. A lista vazia foi confirmada; não foi criado token nem usado segredo.
 - Sem um `build_token_uuid`, a API não permite criar a configuração Workers Builds; portanto, o Worker e o preview continuam pendentes.
 - Não foi solicitado nem armazenado segredo, não foi criado token e não foi iniciado build.
 
@@ -74,7 +74,7 @@ Referências oficiais:
 - https://developers.cloudflare.com/workers/previews/custom-domains/
 - https://developers.cloudflare.com/workers/ci-cd/builds/
 
-**Decisão mantida:** preferir Workers Builds com branch de produção explicitamente definida e preview habilitado; não criar configuração incompleta nem expor uma versão como produção. O OAuth atualmente conectado permite inventário de Workers, mas não concedeu os escopos necessários para completar o fluxo de credenciais/builds. Nenhuma tentativa de contornar permissões será feita.
+**Decisão mantida:** preferir Workers Builds com branch de produção explicitamente definida e preview habilitado; não criar configuração incompleta nem expor uma versão como produção. A conexão atual permite consultar a lista de tokens (vazia), mas a criação da configuração exige **Workers CI Write** e um token de build válido. O fluxo de criação não foi executado. Nenhuma tentativa de contornar permissões será feita.
 
 ## Barreiras de segurança
 
