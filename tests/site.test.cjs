@@ -108,6 +108,30 @@ test('Bible section identifies BLIVRE and does not claim the full text is alread
   assert.ok(bibleDocs.includes('NÃO foi importado'));
 });
 
+
+test('Bible catalog and translation registry use matching stable edition IDs', () => {
+  const catalog = JSON.parse(read('bible/catalog.json'));
+  const registry = JSON.parse(read('bible/translations.json'));
+  const catalogIds = catalog.translations.map(item => item.id).sort();
+  const registryIds = registry.translations.map(item => item.id).sort();
+  assert.deepEqual(catalogIds, registryIds);
+  assert.equal(new Set(catalogIds).size, catalogIds.length, 'catalog IDs must be unique');
+  assert.equal(catalog.schemaVersion, 1);
+  for (const item of catalog.translations) {
+    assert.equal(item.importStatus, 'not-imported');
+    assert.equal(item.contentHash, null);
+    assert.equal(item.importedAt, null);
+    assert.ok(item.license.url.startsWith('https://'));
+    assert.ok(item.attribution.includes('Diego Santos'));
+  }
+  const tr = catalog.translations.find(item => item.id === 'blivre-ptbr-tr');
+  const n4 = catalog.translations.find(item => item.id === 'blivre-ptbr-n4');
+  assert.equal(tr.newTestamentTextualBasis, 'Textus Receptus');
+  assert.equal(n4.newTestamentTextualBasis, 'Nestle 1904 (texto crítico)');
+  assert.ok(n4.source.distribution.includes('/textos/f4/n4'));
+  assert.equal(n4.source.version, '2025.1.0 (Git commit a315a15e9f4d01883b62206fe441d57762f126b3)');
+});
+
 test('Bible translation registry keeps BLIVRE editions and licensing metadata separate', () => {
   const registry = JSON.parse(read('bible/translations.json'));
   assert.equal(registry.default_language, 'pt-BR');
