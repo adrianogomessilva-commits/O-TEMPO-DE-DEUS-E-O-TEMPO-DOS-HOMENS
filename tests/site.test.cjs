@@ -321,7 +321,7 @@ test('Bible workspace provides reference lookup, local favorites, highlights, no
 
 test('service worker caches only the Bible reference structure and workspace module, not unverified Bible text', () => {
   const sw = read('service-worker.js');
-  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v6'"));
+  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v7'"));
   assert.ok(sw.includes("'./bible/books-pt-BR.json'"));
   assert.ok(sw.includes("'./bible/workspace.js'"));
   assert.ok(sw.includes("'./bible/reference-parser.js'"));
