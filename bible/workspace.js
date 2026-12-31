@@ -71,11 +71,11 @@
     favoritesList.replaceChildren(); highlightsList.replaceChildren(); historyList.replaceChildren();
     const favorites = Object.values(records).filter(item => item.favorite);
     const highlights = Object.values(records).filter(item => item.highlight);
-    if (!favorites.length) favoritesList.append(document.createElement('li')).textContent = 'Nenhum favorito salvo.';
+    if (!favorites.length) { const empty = document.createElement('li'); empty.textContent = 'Nenhum favorito salvo.'; favoritesList.append(empty); }
     favorites.forEach(item => makeListItem(favoritesList, item, 'Favorito'));
-    if (!highlights.length) highlightsList.append(document.createElement('li')).textContent = 'Nenhuma marcação salva.';
+    if (!highlights.length) { const empty = document.createElement('li'); empty.textContent = 'Nenhuma marcação salva.'; highlightsList.append(empty); }
     highlights.forEach(item => makeListItem(highlightsList, item, 'Destaque'));
-    if (!history.length) historyList.append(document.createElement('li')).textContent = 'Nenhuma referência aberta.';
+    if (!history.length) { const empty = document.createElement('li'); empty.textContent = 'Nenhuma referência aberta.'; historyList.append(empty); }
     history.forEach(item => makeListItem(historyList, item, 'Acesso local recente'));
   };
   const showCurrent = () => {
@@ -149,7 +149,6 @@
   saveButton?.addEventListener('click', () => {
     if (!current) return;
     const key = referenceKey(current);
-    const previous = records[key] || {};
     const record = { ...current, note: noteInput.value.trim(), favorite: favoriteInput.checked, highlight: highlightInput.checked, updatedAt: new Date().toISOString() };
     if (!record.note && !record.favorite && !record.highlight) delete records[key];
     else records[key] = record;
