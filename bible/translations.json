@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "default_language": "pt-BR",
+  "translations": [
+    {
+      "id": "blivre-ptbr-tr",
+      "name": "Bíblia Livre",
+      "short_name": "BLIVRE",
+      "language": "pt-BR",
+      "testament_scope": "full-bible",
+      "new_testament_textual_basis": "Textus Receptus",
+      "source_repository": "https://github.com/blivre/BibliaLivre",
+      "distribution_source": "https://ebible.org/porbr2018/",
+      "license": "CC-BY-3.0-BR",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/br/",
+      "attribution": "Bíblia Livre (BLIVRE), Copyright © Diego Santos, Mario Sérgio e Marco Teles. Fonte: https://sites.google.com/site/biblialivre/ — fevereiro de 2018. Licença Creative Commons Atribuição 3.0 Brasil.",
+      "source_version": null,
+      "source_sha256": null,
+      "status": "metadata-verified-text-not-imported"
+    },
+    {
+      "id": "blivre-ptbr-n4",
+      "name": "Bíblia Livre",
+      "short_name": "BLIVRE",
+      "language": "pt-BR",
+      "testament_scope": "full-bible",
+      "new_testament_textual_basis": "Nestle 1904 (texto crítico)",
+      "source_repository": "https://github.com/blivre/BibliaLivre",
+      "distribution_source": "https://ebible.org/porbr2018/",
+      "license": "CC-BY-3.0-BR",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/br/",
+      "attribution": "Bíblia Livre (BLIVRE), Copyright © Diego Santos, Mario Sérgio e Marco Teles. Fonte: https://sites.google.com/site/biblialivre/ — fevereiro de 2018. Licença Creative Commons Atribuição 3.0 Brasil.",
+      "source_version": null,
+      "source_sha256": null,
+      "status": "metadata-verified-text-not-imported"
+    }
+  ],
+  "future_languages": [
+    "en",
+    "es"
+  ],
+  "policy": {
+    "never_mix_translations": true,
+    "never_claim_available_without_verified_corpus": true,
+    "offline_requires_imported_corpus": true,
+    "record_source_version_and_sha256": true
+  }
+}
