@@ -6,7 +6,7 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 
 test('site identifies the approved book, author and publisher', () => {
   const html = read('index.html');
-  for (const phrase of ['O TEMPO DE DEUS', 'O TEMPO DOS HOMENS', 'Adriano Gomes da Silva', 'GENIALIDADE PRODUÇÕES', 'PLATAFORMA DIGITAL · BÍBLIA · BIBLIOTECA · ESTUDOS · CONTEÚDOS', 'área de <strong>ARTES</strong>', 'ADRIANO GOMES DA SILVA <span>·</span> 2026', 'Edição de desenvolvimento: 2026']) {
+  for (const phrase of ['O TEMPO DE DEUS', 'O TEMPO DOS HOMENS', 'Adriano Gomes da Silva', 'GENIALIDADE PRODUÇÕES', 'PLATAFORMA DIGITAL · BÍBLIA · BIBLIOTECA · ESTUDOS · CONTEÚDOS', 'catalogada em <strong>GENIALIDADE PRODUÇÕES → ARTES</strong>', 'ADRIANO GOMES DA SILVA <span>·</span> 2026', 'Edição de desenvolvimento: 2026']) {
     assert.ok(html.includes(phrase), 'missing: ' + phrase);
   }
 });
