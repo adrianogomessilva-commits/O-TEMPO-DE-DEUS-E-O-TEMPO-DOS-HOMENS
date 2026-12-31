@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="104" fill="#071329"/>
+<circle cx="256" cy="220" r="150" fill="none" stroke="#e9c66e" stroke-width="9"/>
+<path d="M256 91v27M256 322v27M127 220h27M358 220h27" stroke="#e9c66e" stroke-width="9" stroke-linecap="round"/>
+<path d="M256 220V126M256 220l76 47" stroke="#f7e6b4" stroke-width="15" stroke-linecap="round"/>
+<path d="M168 375c28-34 58-51 88-51s60 17 88 51v38c-28-27-58-40-88-40s-60 13-88 40z" fill="#e9c66e"/>
+<path d="M256 350v62" stroke="#071329" stroke-width="7"/>
+<path d="M104 91l10 22 22 10-22 10-10 22-10-22-22-10 22-10zM394 110l7 15 15 7-15 7-7 15-7-15-15-7 15-7z" fill="#fff0bd"/>
+<text x="256" y="470" fill="#f4d88e" font-family="Georgia,serif" font-size="38" text-anchor="middle" letter-spacing="5">TEMPO</text>
+</svg>
