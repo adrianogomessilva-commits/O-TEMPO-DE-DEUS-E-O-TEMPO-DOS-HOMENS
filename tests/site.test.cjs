@@ -365,3 +365,18 @@ test('Bible reference parser and workspace syntax are checked in CI and parser i
   assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v7'"));
   assert.ok(sw.includes("'./bible/reference-parser.js'"));
 });
+
+
+test('deployment preflight is wired into package scripts and CI', () => {
+  const pkg = JSON.parse(read('package.json'));
+  const workflow = read('.github/workflows/validate.yml');
+  const preflight = read('scripts/validate-deployment-readiness.cjs');
+  assert.equal(pkg.scripts['validate:deployment'], 'node scripts/validate-deployment-readiness.cjs');
+  assert.ok(workflow.includes('npm run validate:deployment'));
+  for (const required of ['index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'service-worker.js', 'icons/app-icon.svg']) {
+    assert.ok(preflight.includes(required), 'preflight should check ' + required);
+  }
+  assert.ok(preflight.includes('APP_SHELL'));
+  assert.ok(preflight.includes('capa-oficial.jpg'));
+  assert.ok(preflight.includes('contentHash'));
+});
