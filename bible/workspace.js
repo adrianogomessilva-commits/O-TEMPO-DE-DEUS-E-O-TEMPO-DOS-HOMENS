@@ -198,7 +198,7 @@
   });
   editionSelect?.addEventListener('change', () => {
     current = null;
-    if (noteInput) { noteInput.value = ''; noteInput.disabled = true; }
+    if (noteInput) { noteInput.value = ''; noteInput.disabled = true; updateNoteCounter(); }
     if (favoriteInput) { favoriteInput.checked = false; favoriteInput.disabled = true; }
     if (highlightInput) { highlightInput.checked = false; highlightInput.disabled = true; }
     if (saveButton) saveButton.disabled = true;
