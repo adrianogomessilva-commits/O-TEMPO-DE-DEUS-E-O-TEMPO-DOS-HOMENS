@@ -19,7 +19,7 @@
       },
       "source": {
         "project": "https://github.com/blivre/BibliaLivre",
-        "distribution": "https://ebible.org/details.php?id=porbr2018",
+        "distribution": "https://ebible.org/porbr2018/",
         "copyrightPage": "https://ebible.org/porbr2018/copyright.htm",
         "formatTarget": "USFM",
         "sourceUpdated": "2026-11-28",
