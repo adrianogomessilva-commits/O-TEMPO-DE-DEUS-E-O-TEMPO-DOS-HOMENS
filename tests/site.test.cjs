@@ -471,6 +471,16 @@ test('BLIVRE corpus validator checks archive provenance and all 66 USFM books an
     assert.match(result.corpusSha256, /^[a-f0-9]{64}$/);
     assert.match(result.archiveSha256, /^[a-f0-9]{64}$/);
 
+    manifest.sourceUrl = 'https://example.invalid/wrong-source';
+    fs.writeFileSync(path.join(temp, 'source-manifest.json'), JSON.stringify(manifest));
+    assert.throws(() => validateBibleCorpus({ corpusDirectory: temp, editionId: 'blivre-ptbr-tr' }), /Source URL does not match/);
+    manifest.sourceUrl = 'https://ebible.org/porbr2018/';
+    manifest.licenseId = 'UNLICENSED';
+    fs.writeFileSync(path.join(temp, 'source-manifest.json'), JSON.stringify(manifest));
+    assert.throws(() => validateBibleCorpus({ corpusDirectory: temp, editionId: 'blivre-ptbr-tr' }), /license does not match/);
+    manifest.licenseId = 'CC-BY-3.0-BR';
+    fs.writeFileSync(path.join(temp, 'source-manifest.json'), JSON.stringify(manifest));
+
     fs.unlinkSync(path.join(temp, 'REV.usfm'));
     assert.throws(() => validateBibleCorpus({ corpusDirectory: temp, editionId: 'blivre-ptbr-tr' }), /exactly 66|Missing USFM books/);
   } finally {
