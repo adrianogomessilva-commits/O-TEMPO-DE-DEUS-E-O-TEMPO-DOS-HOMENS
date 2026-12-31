@@ -340,6 +340,17 @@ test('service worker caches the app shell and only the pinned BLIVRE TR F4 sourc
 });
 
 
+test('offline Bible download confirms service-worker control and all 66 cached F4 files', () => {
+  const reader = read('bible/reader-ui.js');
+  const manifest = JSON.parse(read('bible/source-manifest.json'));
+  assert.equal(manifest.files.length, 66);
+  assert.ok(reader.includes("navigator.serviceWorker.controller"));
+  assert.ok(reader.includes("caches.open('tempo-de-deus-shell-v10')"));
+  assert.ok(reader.includes("if (!await cache.match(manifest.rawBase + entry.file))"));
+  assert.ok(reader.includes('O navegador não confirmou o armazenamento offline'));
+  assert.ok(reader.includes('Os 66 arquivos foram confirmados no cache'));
+});
+
 test('CI workflow syntax-checks the integrated Bible workspace module', () => {
   const workflow = read('.github/workflows/validate.yml');
   assert.ok(workflow.includes('node --check bible/workspace.js'));
