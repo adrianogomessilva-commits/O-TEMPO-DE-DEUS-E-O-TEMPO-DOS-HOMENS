@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "translations": [
+    {
+      "id": "blivre-pt-br-tr",
+      "name": "Bíblia Livre",
+      "abbreviation": "BLIVRE",
+      "language": "pt",
+      "locale": "pt-BR",
+      "dialect": "Brasil",
+      "edition": "Textus Receptus",
+      "sourceTextDescription": "Atualizada a partir da tradução de 1819 de João Ferreira de Almeida; edição Textus Receptus.",
+      "copyright": "© 2018 Diego Santos, Mario Sérgio e Marco Teles",
+      "attribution": "Bíblia Livre (BLIVRE), Copyright © Diego Santos, Mario Sérgio e Marco Teles, http://sites.google.com/site/biblialivre/ — fevereiro de 2018. Licença Creative Commons Atribuição 3.0 Brasil. Reprodução permitida desde que devidamente mencionados fonte e autores.",
+      "license": {
+        "name": "Creative Commons Atribuição 3.0 Brasil",
+        "spdxLikeId": "CC-BY-3.0-BR",
+        "url": "https://creativecommons.org/licenses/by/3.0/br/"
+      },
+      "source": {
+        "project": "https://github.com/blivre/BibliaLivre",
+        "distribution": "https://ebible.org/details.php?id=porbr2018",
+        "copyrightPage": "https://ebible.org/porbr2018/copyright.htm",
+        "formatTarget": "USFM",
+        "sourceUpdated": "2026-11-28"
+      },
+      "importStatus": "not-imported",
+      "contentHash": null,
+      "importedAt": null,
+      "modifications": []
+    }
+  ]
+}
