@@ -1,6 +1,14 @@
 # Cloudflare Pages — preparação segura
 
-**Estado em 2026-12-31:** instruções preparadas; projeto Pages dedicado ainda não existe entre os projetos consultados. Nenhum recurso foi criado e nenhum deploy foi iniciado.
+**Estado em 2026-12-31:** instruções preparadas; auditoria de leitura retornou seis projetos Pages na única conta acessível, nenhum correspondente a esta obra. Nenhum recurso foi criado e nenhum deploy foi iniciado.
+
+## Registro da consulta Cloudflare (31/12/2026)
+
+- Consulta autenticada: uma conta Cloudflare disponível.
+- Listagem: página 1, `per_page=10`; API informou `total_count=6` e `total_pages=1`.
+- Os seis nomes retornados não incluem `o-tempo-de-deus-e-o-tempo-dos-homens`.
+- Conclusão limitada ao inventário retornado: não foi encontrado projeto Pages dedicado para esta obra nessa conta na data da consulta.
+- Nenhuma configuração, integração GitHub, DNS, Worker, domínio, banco de dados ou deploy foi alterado.
 
 ## Aplicação atual
 
