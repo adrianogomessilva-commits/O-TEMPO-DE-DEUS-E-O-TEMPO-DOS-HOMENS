@@ -138,8 +138,10 @@
     }
     showCurrent();
     if (addHistory) {
+      const previousHistory = history;
       history = [current, ...history.filter(item => referenceKey(item) !== referenceKey(current))].slice(0, 30);
-      writeStore(); renderLists();
+      if (!writeStore()) history = previousHistory;
+      renderLists();
     }
     if (navigationStatus) navigationStatus.textContent = 'Referência selecionada. Nenhum texto bíblico foi exibido ou presumido.';
   };
@@ -176,14 +178,23 @@
     const key = referenceKey(current);
     noteInput.value = noteInput.value.slice(0, MAX_NOTE_LENGTH);
     updateNoteCounter();
+    const previousRecord = records[key];
     const record = { ...current, note: noteInput.value.trim(), favorite: favoriteInput.checked, highlight: highlightInput.checked, updatedAt: new Date().toISOString() };
     if (!record.note && !record.favorite && !record.highlight) delete records[key];
     else records[key] = record;
     const saved = writeStore();
+    if (!saved) {
+      if (previousRecord) records[key] = previousRecord;
+      else delete records[key];
+      noteInput.value = previousRecord?.note || '';
+      favoriteInput.checked = previousRecord?.favorite === true;
+      highlightInput.checked = previousRecord?.highlight === true;
+      updateNoteCounter();
+    }
     renderLists();
     if (personalStatus) personalStatus.textContent = saved
       ? 'Anotação e marcações salvas localmente para ' + labelFor(current) + '.'
-      : 'Não foi possível salvar. Os dados permanecem apenas na tela enquanto você não sair.';
+      : 'Falha ao salvar: as alterações não foram aplicadas. Verifique o espaço e as permissões do navegador.';
   });
   editionSelect?.addEventListener('change', () => {
     current = null;
