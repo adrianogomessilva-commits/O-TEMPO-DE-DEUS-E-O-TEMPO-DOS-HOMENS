@@ -273,6 +273,14 @@ test('Bible catalog validator accepts the current metadata and rejects unsafe im
   importedRecord.source_sha256 = 'b'.repeat(64);
   assert.deepEqual(validateBibleCatalog(validImport, validRegistry), []);
 
+  const missingCredit = structuredClone(catalog);
+  missingCredit.translations[0].attribution = 'Diego Santos';
+  assert.ok(validateBibleCatalog(missingCredit, registry).some(message => message.includes('incomplete attribution')));
+
+  const unsafePolicy = structuredClone(registry);
+  unsafePolicy.policy.never_mix_translations = false;
+  assert.ok(validateBibleCatalog(catalog, unsafePolicy).some(message => message.includes('prohibit mixing')));
+
   const badLicense = structuredClone(catalog);
   badLicense.translations[0].license.url = 'http://example.invalid/license';
   assert.ok(validateBibleCatalog(badLicense, registry).some(message => message.includes('HTTPS license URL')));
