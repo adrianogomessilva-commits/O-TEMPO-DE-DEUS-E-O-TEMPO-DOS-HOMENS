@@ -6,7 +6,7 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 
 test('site identifies the approved book, author and publisher', () => {
   const html = read('index.html');
-  for (const phrase of ['O TEMPO DE DEUS', 'O TEMPO DOS HOMENS', 'Adriano Gomes da Silva', 'GENIALIDADE PRODUÇÕES']) {
+  for (const phrase of ['O TEMPO DE DEUS', 'O TEMPO DOS HOMENS', 'Adriano Gomes da Silva', 'GENIALIDADE PRODUÇÕES', 'ADRIANO GOMES DA SILVA <span>·</span> 2026', 'Edição de desenvolvimento: 2026']) {
     assert.ok(html.includes(phrase), 'missing: ' + phrase);
   }
 });
@@ -139,4 +139,13 @@ test('all in-page navigation targets exist', () => {
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
   const targets = [...html.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
   for (const target of targets) assert.ok(ids.has(target), 'missing in-page target: #' + target);
+});
+
+
+test('Bible section displays full BLIVRE attribution and license', () => {
+  const html = read('index.html');
+  for (const credit of ['Diego Santos', 'Mario Sérgio', 'Marco Teles', 'fevereiro de 2018', 'Creative Commons Atribuição 3.0 Brasil', 'CC BY 3.0 BR']) {
+    assert.ok(html.includes(credit), 'missing Bible credit: ' + credit);
+  }
+  assert.ok(html.includes('textos bíblicos de terceiros'));
 });
