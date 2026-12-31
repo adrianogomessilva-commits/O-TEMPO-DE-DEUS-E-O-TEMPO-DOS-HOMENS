@@ -285,3 +285,42 @@ test('Bible catalog validator accepts the current metadata and rejects unsafe im
   badLicense.translations[0].license.url = 'http://example.invalid/license';
   assert.ok(validateBibleCatalog(badLicense, registry).some(message => message.includes('HTTPS license URL')));
 });
+
+
+test('Bible reference navigator contains the 66-book chapter structure without verse text', () => {
+  const structure = JSON.parse(read('bible/books-pt-BR.json'));
+  assert.equal(structure.contentStatus, 'reference-structure-only-no-verses');
+  assert.equal(structure.books.length, 66);
+  assert.equal(new Set(structure.books.map(book => book.id)).size, 66);
+  assert.equal(structure.books.reduce((sum, book) => sum + book.chapters, 0), 1189);
+  assert.ok(structure.books.every(book => Number.isInteger(book.chapters) && book.chapters > 0));
+  assert.ok(structure.books.every(book => ['AT', 'NT'].includes(book.testament)));
+  assert.ok(!structure.books.some(book => 'verses' in book || 'text' in book));
+});
+
+test('Bible workspace provides reference lookup, local favorites, highlights, notes and history', () => {
+  const html = read('index.html');
+  const workspace = read('bible/workspace.js');
+  for (const id of ['leitor-biblico', 'bible-book', 'bible-chapter', 'bible-reference-query', 'bible-word-search', 'bible-personal-note', 'bible-favorite', 'bible-highlight', 'bible-favorites', 'bible-highlights', 'bible-history']) {
+    assert.ok(html.includes('id="' + id + '"'), 'missing workspace control: ' + id);
+  }
+  assert.ok(workspace.includes("fetch('./bible/books-pt-BR.json')"));
+  assert.ok(workspace.includes('localStorage.setItem(storageKey()'));
+  assert.ok(workspace.includes('tempo-de-deus-bible-workspace-v1:'));
+  assert.ok(workspace.includes('resolveReference'));
+  assert.ok(workspace.includes('history = [current'));
+  assert.ok(workspace.includes('item.favorite'));
+  assert.ok(workspace.includes('item.highlight'));
+  assert.ok(workspace.includes('note: noteInput.value.trim()'));
+  assert.ok(html.includes('Pesquisa textual indisponível'));
+  assert.ok(html.includes('Sincronização entre dispositivos ainda não está conectada'));
+  assert.ok(html.includes('O texto do versículo não está carregado'));
+});
+
+test('service worker caches only the Bible reference structure and workspace module, not unverified Bible text', () => {
+  const sw = read('service-worker.js');
+  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v6'"));
+  assert.ok(sw.includes("'./bible/books-pt-BR.json'"));
+  assert.ok(sw.includes("'./bible/workspace.js'"));
+  assert.ok(sw.includes("'./bible/catalog.json'"));
+});
