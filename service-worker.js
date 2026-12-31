@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tempo-de-deus-shell-v3';
+const CACHE_NAME = 'tempo-de-deus-shell-v4';
 const APP_SHELL = [
   './',
   './index.html',
@@ -7,6 +7,9 @@ const APP_SHELL = [
   './manifest.webmanifest',
   './icons/app-icon.svg'
 ];
+
+const APP_SCOPE = new URL(self.registration.scope);
+const OFFLINE_DOCUMENT = new URL('./index.html', APP_SCOPE).href;
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -19,7 +22,11 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key.startsWith('tempo-de-deus-') && key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(keys => Promise.all(
+        keys
+          .filter(key => key.startsWith('tempo-de-deus-') && key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      ))
       .then(() => self.clients.claim())
   );
 });
@@ -27,29 +34,37 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
+
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  // Do not intercept other origins or sibling applications on the same origin.
+  if (url.origin !== APP_SCOPE.origin || !url.pathname.startsWith(APP_SCOPE.pathname)) return;
 
-  if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request).then(response => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy));
-        }
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+
+    if (request.mode === 'navigate') {
+      try {
+        const response = await fetch(request);
+        if (response.ok) await cache.put(OFFLINE_DOCUMENT, response.clone());
         return response;
-      }).catch(() => caches.match('./index.html'))
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(request).then(cached => cached || fetch(request).then(response => {
-      if (response.ok && response.type === 'basic') {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+      } catch {
+        const offlinePage = await cache.match(OFFLINE_DOCUMENT);
+        if (offlinePage) return offlinePage;
+        return new Response('Você está offline. Conecte-se à internet para abrir esta página.', {
+          status: 503,
+          statusText: 'Offline',
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+        });
       }
-      return response;
-    }))
-  );
+    }
+
+    const cached = await cache.match(request);
+    if (cached) return cached;
+
+    const response = await fetch(request);
+    if (response.ok && response.type === 'basic') {
+      await cache.put(request, response.clone());
+    }
+    return response;
+  })());
 });
