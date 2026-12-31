@@ -476,6 +476,15 @@ test('BLIVRE corpus validator checks archive provenance and all 66 USFM books an
     assert.match(result.corpusSha256, /^[a-f0-9]{64}$/);
     assert.match(result.archiveSha256, /^[a-f0-9]{64}$/);
 
+    const genesisPath = path.join(temp, 'GEN.usfm');
+    const validGenesis = fs.readFileSync(genesisPath, 'utf8');
+    fs.writeFileSync(genesisPath, validGenesis.replace('\\\\v 1 texto de teste', '\\\\v 1 texto de teste\\n\\\\v 3 texto de teste'));
+    assert.throws(
+      () => validateBibleCorpus({ corpusDirectory: temp, editionId: 'blivre-ptbr-tr' }),
+      /verse sequence has a gap or reversal/
+    );
+    fs.writeFileSync(genesisPath, validGenesis, 'utf8');
+
     manifest.sourceUrl = 'https://example.invalid/wrong-source';
     fs.writeFileSync(path.join(temp, 'source-manifest.json'), JSON.stringify(manifest));
     assert.throws(() => validateBibleCorpus({ corpusDirectory: temp, editionId: 'blivre-ptbr-tr' }), /Source URL does not match/);
