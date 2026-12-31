@@ -223,7 +223,7 @@ test('Bible edition selector loads catalog metadata without pretending verses ar
 test('service worker precaches Bible edition metadata for offline catalog access', () => {
   const sw = read('service-worker.js');
   assert.ok(sw.includes("'./bible/catalog.json'"));
-  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v8'"));
+  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v9'"));
   assert.ok(sw.includes('cache.addAll(APP_SHELL)'));
 });
 
@@ -321,7 +321,7 @@ test('Bible workspace provides reference lookup, local favorites, highlights, no
 
 test('service worker caches only the Bible reference structure and workspace module, not unverified Bible text', () => {
   const sw = read('service-worker.js');
-  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v8'"));
+  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v9'"));
   assert.ok(sw.includes("'./bible/books-pt-BR.json'"));
   assert.ok(sw.includes("'./bible/workspace.js'"));
   assert.ok(sw.includes("'./bible/reference-parser.js'"));
@@ -362,7 +362,7 @@ test('Bible reference parser and workspace syntax are checked in CI and parser i
   const sw = read('service-worker.js');
   assert.ok(workflow.includes('node --check bible/reference-parser.js'));
   assert.ok(workflow.includes('node --check bible/workspace.js'));
-  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v8'"));
+  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v9'"));
   assert.ok(sw.includes("'./bible/reference-parser.js'"));
 });
 
@@ -423,4 +423,14 @@ test('Bible workspace rolls back unsaved history and note changes after storage 
 test('Bible note counter resets when changing translation edition', () => {
   const workspace = read('bible/workspace.js');
   assert.ok(workspace.includes("noteInput.value = ''; noteInput.disabled = true; updateNoteCounter();"));
+});
+
+test('Bible workspace refreshes local notes and lists when another browser tab changes the same edition', () => {
+  const workspace = read('bible/workspace.js');
+  assert.ok(workspace.includes("window.addEventListener('storage'"));
+  assert.ok(workspace.includes('event.key !== storageKey() && event.key !== null'));
+  assert.ok(workspace.includes('readStore();'));
+  assert.ok(workspace.includes('if (current) showCurrent();'));
+  assert.ok(workspace.includes('Dados locais atualizados por outra aba deste navegador.'));
+  assert.ok(workspace.includes('tempo-de-deus-bible-workspace-v1:'));
 });
