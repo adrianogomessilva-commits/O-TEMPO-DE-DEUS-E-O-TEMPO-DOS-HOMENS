@@ -382,3 +382,15 @@ test('deployment preflight is wired into package scripts and CI', () => {
   assert.ok(preflight.includes('capa-oficial.jpg'));
   assert.ok(preflight.includes('contentHash'));
 });
+
+
+test('Bible workspace validates and sanitizes local records before rendering', () => {
+  const workspace = read('bible/workspace.js');
+  assert.ok(workspace.includes('const isPlainObject = value =>'));
+  assert.ok(workspace.includes('const isValidReference = ref =>'));
+  assert.ok(workspace.includes('parsed.schemaVersion !== 1'));
+  assert.ok(workspace.includes('key !== referenceKey(item)'));
+  assert.ok(workspace.includes('item.note.slice(0, 10000)'));
+  assert.ok(workspace.includes('.filter(isValidReference)'));
+  assert.ok(workspace.includes('.slice(0, 30)'));
+});
