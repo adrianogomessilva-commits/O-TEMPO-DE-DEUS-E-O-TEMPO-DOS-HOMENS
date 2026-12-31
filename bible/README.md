@@ -1,33 +1,45 @@
 # Biblioteca bíblica do aplicativo
 
 ## Objetivo
-Adicionar leitura bíblica ao aplicativo sem assinatura ou taxa de acesso para traduções cuja licença permita redistribuição. A biblioteca será multilíngue e manterá cada tradução como uma edição independente.
+Oferecer leitura bíblica gratuita, com traduções independentes e metadados verificáveis. A biblioteca não depende de assinatura nem de API paga. Cada edição terá idioma, variante, fonte, versão, licença, atribuição e hash próprios.
 
-## Primeira tradução definida: Bíblia Livre (BLIVRE)
-- Idioma: português do Brasil (pt-BR).
-- Projeto original: https://github.com/blivre/BibliaLivre
-- Fonte de distribuição e arquivos: https://ebible.org/porbr2018/
-- Autores/créditos: Diego Santos, Mario Sérgio e Marco Teles.
-- Licença indicada pelo projeto: Creative Commons Atribuição (CC BY); o repositório oficial contém a licença aplicável à cópia distribuída.
-- Crédito sugerido pelo projeto: “Bíblia Livre (BLIVRE), Copyright © Diego Santos, Mario Sérgio e Marco Teles, http://sites.google.com/site/biblialivre/ — fevereiro de 2018. Licença Creative Commons Atribuição. Reprodução permitida desde que devidamente mencionados fonte e autores.”
-- Se o texto for alterado, a alteração deverá ser identificada claramente e não poderá sugerir endosso dos autores originais.
+## Primeira família de tradução: Bíblia Livre (BLIVRE)
+- Idioma: português brasileiro (pt-BR).
+- Repositório oficial consultado: https://github.com/blivre/BibliaLivre
+- Fonte de distribuição indicada pelo projeto: https://ebible.org/porbr2018/
+- Autores/créditos indicados pelo projeto: Diego Santos, Mario Sérgio e Marco Teles.
+- Licença informada no README oficial: Creative Commons Atribuição 3.0 Brasil (CC BY 3.0 BR).
+- Texto de atribuição recomendado pelo projeto:
+
+> Todas as Escrituras em português citadas são da Bíblia Livre (BLIVRE), Copyright © Diego Santos, Mario Sérgio, e Marco Teles, http://sites.google.com/site/biblialivre/ — fevereiro de 2018. Licença Creative Commons Atribuição 3.0 Brasil (http://creativecommons.org/licenses/by/3.0/br/). Reprodução permitida desde que devidamente mencionados fonte e autores.
+
+O README do repositório oficial informa que a tradução é um trabalho em andamento e pede que a data correta da versão seja indicada. Antes de distribuir qualquer pacote, devemos fixar a versão exata e preservar a atribuição.
+
+## Edições identificadas no repositório oficial
+O repositório diferencia duas edições do Novo Testamento:
+- `tr`: Novo Testamento com base no *Textus Receptus*.
+- `n4`: Novo Testamento com base no *Nestle 1904* (texto crítico).
+
+O Antigo Testamento é indicado como idêntico entre essas duas saídas. A biblioteca manterá essas edições separadas e identificadas; não as combinará. A decisão sobre qual edição aparecerá como padrão será tomada depois da importação e conferência dos pacotes oficiais.
 
 ## Estado real
-A tradução foi escolhida e a seção informativa foi adicionada ao site. O texto integral ainda NÃO foi importado para o repositório nem validado. Portanto, esta etapa não oferece ainda leitura dos versículos.
+A tradução BLIVRE foi escolhida e sua licença foi conferida no README do repositório oficial. A estrutura de catálogo foi preparada. **O texto integral ainda NÃO foi importado** e o leitor ainda não oferece leitura de versículos. Não declarar a Bíblia disponível até concluir importação, conferência de integridade e testes.
 
-## Arquitetura planejada
-Cada tradução deverá possuir metadados próprios: identificador estável; nome da tradução e edição; idioma e variante regional; autores/tradutores e detentor de direitos, quando aplicável; licença, URL da licença e atribuição obrigatória; fonte oficial e data/versão do arquivo importado; formato e hash do arquivo original; informação sobre modificações de formatação ou conteúdo.
+## Arquitetura do catálogo
+Cada edição deve registrar: identificador estável; título e sigla; idioma e variante; autores/tradutores; base textual quando informada; licença e URL; atribuição obrigatória; URL de origem; identificador/versão exata do pacote; data de obtenção; formato; SHA-256 do arquivo original; quantidade de livros, capítulos e versículos conferida; modificações técnicas documentadas; estado de disponibilidade.
 
-O leitor deverá permitir selecionar idioma e tradução, navegar por Antigo e Novo Testamento, livro, capítulo e versículo, pesquisar texto e guardar favoritos/anotações localmente. Traduções nunca serão mescladas ou alteradas silenciosamente.
+## Leitor planejado
+O leitor deverá permitir selecionar idioma e tradução, navegar por Antigo e Novo Testamento, livro, capítulo e versículo, pesquisar texto e guardar favoritos/anotações localmente. A leitura offline será habilitada somente após o corpus estar importado e validado. A busca não deve misturar edições.
 
 ## Idiomas futuros
-Português será a primeira língua. Outras línguas (por exemplo inglês e espanhol) e outras traduções serão adicionadas somente após análise individual da licença e da proveniência do texto. Gratuito para o usuário não significa automaticamente livre de direitos autorais.
+Português será a primeira língua. Inglês, espanhol e outros idiomas serão acrescentados somente após análise individual da licença e da proveniência de cada tradução. Gratuito para o usuário não significa automaticamente livre de direitos autorais.
 
-## Critérios de aceitação antes de declarar concluído
-1. Importar a distribuição oficial da BLIVRE e registrar versão/data/hash.
-2. Confirmar a licença da distribuição exata importada e incluir a atribuição exigida.
-3. Validar estrutura dos 66 livros, capítulos e versículos e conferir contagens com a fonte.
-4. Testar navegação, pesquisa, caracteres, acentuação e funcionamento offline.
-5. Não alterar o texto bíblico; qualquer normalização técnica deve ser documentada.
-6. Executar testes automatizados e revisão manual.
-7. Manter produção e a branch principal preservadas até aprovação específica.
+## Critérios de aceitação
+1. Importar pacote oficial e fixar versão/data/hash.
+2. Confirmar a licença da distribuição exata importada e incluir a atribuição.
+3. Validar 66 livros, capítulos e versículos contra a fonte oficial.
+4. Conferir UTF-8, acentuação, caracteres especiais e referências.
+5. Testar navegação, pesquisa e funcionamento offline.
+6. Garantir que nenhuma edição seja misturada ou alterada silenciosamente.
+7. Executar testes automatizados e revisão manual.
+8. Preservar `main` e não publicar em produção sem aprovação específica.
