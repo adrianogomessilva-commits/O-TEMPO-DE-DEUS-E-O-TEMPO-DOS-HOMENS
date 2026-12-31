@@ -196,6 +196,14 @@
       ? 'Anotação e marcações salvas localmente para ' + labelFor(current) + '.'
       : 'Falha ao salvar: as alterações não foram aplicadas. Verifique o espaço e as permissões do navegador.';
   });
+  // Keep other tabs in this browser synchronized without enabling cross-device sync.
+  window.addEventListener('storage', event => {
+    if (event.key !== storageKey() && event.key !== null) return;
+    readStore();
+    if (current) showCurrent();
+    if (personalStatus) personalStatus.textContent = 'Dados locais atualizados por outra aba deste navegador.';
+  });
+
   editionSelect?.addEventListener('change', () => {
     current = null;
     if (noteInput) { noteInput.value = ''; noteInput.disabled = true; updateNoteCounter(); }
