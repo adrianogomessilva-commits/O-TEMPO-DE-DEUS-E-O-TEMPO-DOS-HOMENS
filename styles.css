@@ -58,3 +58,11 @@
 .reference-link{padding:0;border:0;background:none;color:#f2d68f;text-decoration:underline;cursor:pointer;font:inherit}
 .bible-personal-tools li small{display:block;color:#93a1b5;font-size:10px}
 @media(max-width:760px){.bible-workspace{padding:18px}.bible-navigation,.bible-reference-search,.bible-personal-tools{grid-template-columns:1fr}.bible-navigation button,.bible-reference-search button{width:100%}}
+
+
+/* Personal Bible backup: readable controls and explicit privacy notice. */
+.bible-backup-tools{display:grid;gap:10px;margin-top:12px;padding-top:16px;border-top:1px solid var(--line)}
+.bible-backup-tools label{font-size:12px;color:#e8d9b2}
+.bible-backup-tools input[type=file]{max-width:100%;padding:10px;border:1px solid #a78d514d;background:#050d1c;color:#f8f4e9;font:12px 'DM Sans',sans-serif}
+.bible-backup-tools small,.backup-privacy{font-size:11px;line-height:1.55;color:var(--muted)}
+.backup-privacy{margin:0;padding:10px 12px;border-left:2px solid var(--gold);background:#101f36}
