@@ -114,3 +114,14 @@ test('Bible translation registry keeps BLIVRE editions and licensing metadata se
   assert.deepEqual(registry.future_languages, ['en', 'es']);
   assert.equal(registry.policy.never_mix_translations, true);
 });
+
+
+test('site provides a keyboard skip link and reduced-motion support', () => {
+  const html = read('index.html');
+  const css = read('styles.css');
+  assert.ok(html.includes('class="skip-link" href="#conteudo"'));
+  assert.ok(html.includes('<main id="conteudo">'));
+  assert.ok(css.includes('.skip-link:focus'));
+  assert.ok(css.includes(':focus-visible'));
+  assert.ok(css.includes('prefers-reduced-motion:reduce'));
+});
