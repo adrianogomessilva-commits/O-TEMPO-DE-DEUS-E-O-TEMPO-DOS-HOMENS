@@ -349,6 +349,18 @@ test('Bible library status distinguishes live F4 reader from pending corpus vali
   assert.ok(!html.includes('Não há versículos carregados nesta versão.'));
 });
 
+test('F4 reader validates the pinned source manifest before fetching books', () => {
+  const reader = read('bible/reader-ui.js');
+  assert.ok(reader.includes("m.editionId!=='blivre-ptbr-tr'"));
+  assert.ok(reader.includes("m.sourceRepository!=='https://github.com/blivre/BibliaLivre'"));
+  assert.ok(reader.includes("m.sourceCommit!=='a315a15e9f4d01883b62206fe441d57762f126b3'"));
+  assert.ok(reader.includes("m.rawBase!==pinned"));
+  assert.ok(reader.includes("m.files.length!==66"));
+  assert.ok(reader.includes("e.bookId!==i+1"));
+  assert.ok(reader.includes("e.sourcePath!=='textos/f4/tr/'+e.file"));
+  assert.ok(reader.includes("seen.has(e.file)"));
+});
+
 test('offline Bible download confirms service-worker control and all 66 cached F4 files', () => {
   const reader = read('bible/reader-ui.js');
   const manifest = JSON.parse(read('bible/source-manifest.json'));
