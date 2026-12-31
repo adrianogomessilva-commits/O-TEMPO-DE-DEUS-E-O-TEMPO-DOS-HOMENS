@@ -24,7 +24,7 @@ O README do repositório BLIVRE também declara CC BY 3.0 Brasil e distingue os 
 
 Uma página antiga de detalhes do eBible.org, consultada em resultados arquivados, exibe CC BY 4.0 Brasil e data de atualização de 2022-03-08. Como há divergência histórica entre páginas de distribuição, não se deve copiar essa licença antiga para o pacote atual. Na importação, registrar a licença constante dos metadados do próprio arquivo/pacote obtido e guardar uma cópia desses metadados junto do registro de proveniência. Se os metadados do pacote divergirem da ficha atual, suspender a importação até resolver a divergência.
 
-A página de distribuição `porbr2018` descreve a edição Textus Receptus. Ela não comprova que o pacote inclua a saída Nestle 1904. A edição `n4` deve ser obtida e verificada separadamente a partir dos artefatos oficiais correspondentes. Não misturar as duas.
+A página de distribuição `porbr2018` descreve a edição Textus Receptus. A edição `n4` existe separadamente no repositório oficial, em `textos/f4/n4`, no commit `a315a15e9f4d01883b62206fe441d57762f126b3` (versão 2025.1.0). O repositório também contém `LICENCA.md` com CC BY 3.0 Brasil. O registro da versão-fonte não substitui o download, hash e validação do corpus; não misturar as duas.
 
 ## Próximas verificações obrigatórias
 
