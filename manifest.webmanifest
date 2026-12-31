@@ -1,0 +1,11 @@
+{
+  "name": "O Tempo de Deus e o Tempo dos Homens",
+  "short_name": "Tempo de Deus",
+  "description": "Livro, estudos e experiência digital da Genialidade Produções.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#050b18",
+  "theme_color": "#071329",
+  "icons": []
+}
