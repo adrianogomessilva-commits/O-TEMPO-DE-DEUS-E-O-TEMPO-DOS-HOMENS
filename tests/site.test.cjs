@@ -449,9 +449,9 @@ test('BLIVRE corpus validator checks archive provenance and all 66 USFM books an
     const manifest = {
       editionId: 'blivre-ptbr-tr',
       sourceUrl: 'https://ebible.org/porbr2018/',
-      sourceVersion: 'fixture-2026-11-28',
+      sourceVersion: '2026-11-28',
       licenseId: 'CC-BY-3.0-BR',
-      attribution: 'Bíblia Livre (BLIVRE), Diego Santos, Mario Sérgio e Marco Teles',
+      attribution: 'Bíblia Livre (BLIVRE), Copyright © Diego Santos, Mario Sérgio e Marco Teles, http://sites.google.com/site/biblialivre/ — fevereiro de 2018. Licença Creative Commons Atribuição 3.0 Brasil. Reprodução permitida desde que devidamente mencionados fonte e autores.',
       archiveFile: 'source-original.zip',
       archiveSha256: crypto.createHash('sha256').update(archive).digest('hex')
     };
@@ -479,6 +479,14 @@ test('BLIVRE corpus validator checks archive provenance and all 66 USFM books an
     fs.writeFileSync(path.join(temp, 'source-manifest.json'), JSON.stringify(manifest));
     assert.throws(() => validateBibleCorpus({ corpusDirectory: temp, editionId: 'blivre-ptbr-tr' }), /license does not match/);
     manifest.licenseId = 'CC-BY-3.0-BR';
+    manifest.sourceVersion = 'versao-nao-cadastrada';
+    fs.writeFileSync(path.join(temp, 'source-manifest.json'), JSON.stringify(manifest));
+    assert.throws(() => validateBibleCorpus({ corpusDirectory: temp, editionId: 'blivre-ptbr-tr' }), /version\/date does not match/);
+    manifest.sourceVersion = '2026-11-28';
+    manifest.attribution = 'Créditos incompletos';
+    fs.writeFileSync(path.join(temp, 'source-manifest.json'), JSON.stringify(manifest));
+    assert.throws(() => validateBibleCorpus({ corpusDirectory: temp, editionId: 'blivre-ptbr-tr' }), /exactly match the full catalog attribution/);
+    manifest.attribution = 'Bíblia Livre (BLIVRE), Copyright © Diego Santos, Mario Sérgio e Marco Teles, http://sites.google.com/site/biblialivre/ — fevereiro de 2018. Licença Creative Commons Atribuição 3.0 Brasil. Reprodução permitida desde que devidamente mencionados fonte e autores.';
     fs.writeFileSync(path.join(temp, 'source-manifest.json'), JSON.stringify(manifest));
 
     fs.unlinkSync(path.join(temp, 'REV.usfm'));
