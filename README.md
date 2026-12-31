@@ -46,8 +46,18 @@ A notação simbólica histórica **P = 0, A = 0, F = 0** e a frase **“Tudo é
 - PR #1 permanece aberto como rascunho; a branch `main` não foi alterada.
 - Validações anteriores do catálogo e do cache offline concluídas com sucesso, incluindo os commits `95d553bdf3c6793ff8d01e4bdca1f3c10cc6e64b` e `0b1233196d4f2a439d194c34a042255f7f5b0792`.
 - O commit atual de desenvolvimento inclui aviso de conectividade online/offline na biblioteca bíblica. As execuções de CI para essa alteração ainda precisam concluir; não declarar aprovação antes do resultado.
-- Módulo inicial da biblioteca bíblica BLIVRE cadastrado com créditos, licença e origens separadas para Textus Receptus (`porbr2018`) e Nestle 1904 (`textos/f4/n4`, versão 2025.1.0); o corpus bíblico integral ainda não foi importado. O catálogo pode ser consultado offline, mas isso não significa que o texto bíblico esteja disponível offline.
+- Módulo inicial da biblioteca bíblica BLIVRE cadastrado com créditos, licença e origens separadas para Textus Receptus (`porbr2018`) e Nestle 1904 (`textos/f4/n4`, versão 2025.1.0); o corpus bíblico integral ainda não foi importado.
+- Navegador estrutural de 66 livros e 1.189 capítulos, sem conteúdo de versículos, com localização de referências como `João 3:16` e `Salmos 23`. A existência da referência na estrutura não certifica que o versículo exista naquela edição nem exibe seu texto.
+- Área pessoal permite favoritos, destaques, anotações e histórico por edição, armazenados localmente no dispositivo. Pesquisa por palavras e sincronização entre dispositivos permanecem desativadas até existir corpus licenciado e infraestrutura de sincronização validada.
+- O catálogo, a estrutura de referências e os arquivos básicos da interface entram no cache do PWA; isso não significa que o texto bíblico esteja disponível offline.
 - Capa oficial ainda aguarda inclusão do arquivo original aprovado.
 - Não há projeto Cloudflare Pages dedicado identificado na consulta dos seis projetos listados; nenhum projeto foi criado e nenhum deploy foi iniciado.
 
 O desenvolvimento continua em branch própria, mantendo publicação em produção desativada até revisão, testes e autorização.
+
+
+## Biblioteca bíblica: recursos implementados e limites
+
+O módulo `bible/books-pt-BR.json` contém somente a estrutura de referência protestante de 66 livros e capítulos. `bible/workspace.js` permite selecionar livro/capítulo, localizar referências digitadas, salvar favoritos, destaques, anotações e histórico no armazenamento local do navegador. Os registros são separados por ID de edição para evitar mistura de bases textuais.
+
+A pesquisa por palavras permanece desativada enquanto não houver corpus importado e validado. A navegação por referência não gera versículos nem confirma a existência de uma passagem específica na edição selecionada. Os dados pessoais ainda não são sincronizados entre dispositivos; não há backend de conta ou sincronização habilitado. O Service Worker armazena apenas a estrutura de referências e recursos da aplicação, nunca um texto bíblico não validado.
