@@ -3,6 +3,7 @@
   'use strict';
 
   const notebookKey = 'tempo-de-deus-notebook-v1';
+  // Bible translations are registered separately with language, version, source and license metadata.
   let deferredInstallPrompt = null;
 
   // Register the offline shell only on a secure origin or localhost.
