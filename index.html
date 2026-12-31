@@ -127,6 +127,12 @@
             <label class="check-row"><input id="bible-highlight" type="checkbox" disabled> Marcar como destaque</label>
             <button class="gold-button" id="save-bible-personal" type="button" disabled>Salvar anotação e marcações</button>
             <p class="save-status" id="bible-personal-status" role="status" aria-live="polite">As informações serão salvas somente neste dispositivo.</p>
+            <div class="bible-backup-tools" aria-label="Backup da biblioteca pessoal">
+              <button class="gold-button" id="export-bible-data" type="button">Exportar meus dados</button>
+              <label for="import-bible-file">Importar backup JSON</label>
+              <input id="import-bible-file" type="file" accept="application/json,.json">
+              <small>O backup reúne anotações, favoritos, marcações e histórico desta edição. A importação combina os registros e substitui apenas referências repetidas.</small>
+            </div>
           </div>
           <div class="workspace-card">
             <h4>Minha biblioteca pessoal</h4>
