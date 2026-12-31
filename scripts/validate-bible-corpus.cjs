@@ -127,6 +127,7 @@ function validateBibleCorpus({ repositoryRoot = path.resolve(__dirname, '..'), c
     const chapters = new Map();
     const lastVerseNumber = new Map();
     let currentChapter = null;
+    let previousChapter = 0;
 
     for (const line of content.split(/\r?\n/)) {
       const chapterMatch = line.match(/\\c\s+(\d+)\b/);
@@ -136,6 +137,10 @@ function validateBibleCorpus({ repositoryRoot = path.resolve(__dirname, '..'), c
           fail(relative + ': chapter outside expected range: ' + chapter + '.');
         }
         if (chapters.has(chapter)) fail(relative + ': duplicate chapter marker ' + chapter + '.');
+        if (chapter !== previousChapter + 1) {
+          fail(relative + ': chapter markers are out of order or incomplete at ' + chapter + '.');
+        }
+        previousChapter = chapter;
         chapters.set(chapter, new Set());
         lastVerseNumber.set(chapter, 0);
         currentChapter = chapter;
