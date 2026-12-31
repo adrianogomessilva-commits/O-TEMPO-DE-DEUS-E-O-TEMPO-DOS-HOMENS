@@ -5,7 +5,6 @@
 Projeto editorial, educacional e digital da **GENIALIDADE PRODUÇÕES**.
 
 - **Autor:** Adriano Gomes da Silva
-- **Autor:** Adriano Gomes da Silva
 - **Ano da edição de desenvolvimento:** 2026
 - **Créditos bíblicos:** Bíblia Livre (BLIVRE), Diego Santos, Mario Sérgio e Marco Teles, fevereiro de 2018, CC BY 3.0 Brasil. A atribuição integral consta em `bible/README.md` e na seção Bíblia do site.
 - **Selo editorial:** Editora Genialidade Produções
@@ -39,6 +38,13 @@ A notação simbólica histórica **P = 0, A = 0, F = 0** e a frase **“Tudo é
 - Não declarar validação científica sem método, evidências e revisão adequados.
 - Não publicar em produção antes de revisão editorial, testes e autorização específica.
 
-## Estado inicial
+## Estado do desenvolvimento — 31/12/2026
 
-O repositório já existia, mas estava vazio. Este README registra a identidade e os princípios do projeto. O desenvolvimento do site e do aplicativo deve ocorrer em branch própria, mantendo a publicação em produção desativada até validação.
+- Site responsivo e base PWA em desenvolvimento na branch `feat/site-app-foundation`.
+- PR #1 permanece aberto como rascunho; a branch `main` não foi alterada.
+- GitHub Actions #57 e #58 concluídas com sucesso para o commit `c209e42`.
+- Biblioteca BLIVRE cadastrada com créditos e licença; o corpus bíblico integral ainda não foi importado.
+- Capa oficial ainda aguarda inclusão do arquivo original aprovado.
+- Não há projeto Cloudflare Pages dedicado identificado na consulta dos seis projetos listados; nenhum projeto foi criado e nenhum deploy foi iniciado.
+
+O desenvolvimento continua em branch própria, mantendo publicação em produção desativada até revisão, testes e autorização.
