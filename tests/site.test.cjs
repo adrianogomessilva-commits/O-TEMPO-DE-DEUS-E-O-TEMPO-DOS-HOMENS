@@ -478,6 +478,12 @@ test('BLIVRE corpus validator checks archive provenance and all 66 USFM books an
 
     const genesisPath = path.join(temp, 'GEN.usfm');
     const validGenesis = fs.readFileSync(genesisPath, 'utf8');
+    fs.writeFileSync(genesisPath, validGenesis.replace('\\\\v 1 texto de teste', '\\\\v 1a texto de teste\\n\\\\v 2-3 texto de teste'));
+    const suffixAndRangeResult = validateBibleCorpus({ corpusDirectory: temp, editionId: 'blivre-ptbr-tr' });
+    assert.equal(suffixAndRangeResult.books, 66);
+    assert.equal(suffixAndRangeResult.chapters, 1189);
+    assert.equal(suffixAndRangeResult.verseMarkers, 1190);
+    fs.writeFileSync(genesisPath, validGenesis, 'utf8');
     fs.writeFileSync(genesisPath, validGenesis.replace('\\v 1 texto de teste', '\\v 1 texto de teste\n\\v 3 texto de teste'));
     assert.throws(
       () => validateBibleCorpus({ corpusDirectory: temp, editionId: 'blivre-ptbr-tr' }),
