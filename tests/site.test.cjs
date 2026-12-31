@@ -239,3 +239,27 @@ test('Bible library reports browser connectivity without claiming offline Bible 
   assert.ok(app.includes("connectionStatus.dataset.connection = 'offline'"));
   assert.ok(app.includes("connectionStatus.dataset.connection = 'online'"));
 });
+
+
+test('Bible catalog validator accepts the current metadata and rejects unsafe import claims', () => {
+  const { validateBibleCatalog } = require('../scripts/validate-bible-catalog.cjs');
+  const catalog = JSON.parse(read('bible/catalog.json'));
+  const registry = JSON.parse(read('bible/translations.json'));
+  assert.deepEqual(validateBibleCatalog(catalog, registry), []);
+
+  const falseImport = structuredClone(catalog);
+  falseImport.translations[0].importStatus = 'imported-and-verified';
+  assert.ok(validateBibleCatalog(falseImport, registry).some(message => message.includes('contentHash')));
+
+  const duplicate = structuredClone(catalog);
+  duplicate.translations[1].id = duplicate.translations[0].id;
+  assert.ok(validateBibleCatalog(duplicate, registry).some(message => message.includes('duplicate edition id')));
+
+  const mixed = structuredClone(catalog);
+  mixed.translations[0].newTestamentTextualBasis = mixed.translations[1].newTestamentTextualBasis;
+  assert.ok(validateBibleCatalog(mixed, registry).some(message => message.includes('textual basis')));
+
+  const badLicense = structuredClone(catalog);
+  badLicense.translations[0].license.url = 'http://example.invalid/license';
+  assert.ok(validateBibleCatalog(badLicense, registry).some(message => message.includes('HTTPS license URL')));
+});
