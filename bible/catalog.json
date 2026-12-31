@@ -54,7 +54,7 @@
         "project": "https://github.com/blivre/BibliaLivre",
         "distribution": "https://github.com/blivre/BibliaLivre/tree/a315a15e9f4d01883b62206fe441d57762f126b3/textos/f4/n4",
         "copyrightPage": "https://github.com/blivre/BibliaLivre/blob/a315a15e9f4d01883b62206fe441d57762f126b3/LICENCA.md",
-        "formatTarget": "USFM",
+        "formatTarget": "F4",
         "version": "2025.1.0 (Git commit a315a15e9f4d01883b62206fe441d57762f126b3)",
         "sha256": null
       },
