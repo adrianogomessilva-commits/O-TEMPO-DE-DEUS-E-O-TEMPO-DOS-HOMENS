@@ -76,9 +76,18 @@ function validateBibleCorpus({ repositoryRoot = path.resolve(__dirname, '..'), c
   if (manifest.editionId !== editionId) fail('Source manifest editionId does not match the selected edition.');
   if (manifest.sourceUrl !== edition.source.distribution) fail('Source URL does not match the registered distribution for this edition.');
   if (manifest.licenseId !== edition.license.spdxLikeId) fail('Source manifest license does not match the registered license.');
-  if (typeof manifest.sourceVersion !== 'string' || !manifest.sourceVersion.trim()) fail('Source version/date is required.');
-  if (typeof manifest.attribution !== 'string' || !REQUIRED_CREDITS.every(name => manifest.attribution.includes(name))) {
-    fail('Source manifest must preserve all required BLIVRE credits.');
+  const expectedSourceVersion = registryEdition.source_version || edition.source.sourceUpdated;
+  if (typeof expectedSourceVersion !== 'string' || !expectedSourceVersion.trim()) {
+    fail('The registered source version/date is missing; verify provenance before import.');
+  }
+  if (manifest.sourceVersion !== expectedSourceVersion) {
+    fail('Source manifest version/date does not match the registered source version.');
+  }
+  if (manifest.attribution !== edition.attribution) {
+    fail('Source manifest attribution must exactly match the full catalog attribution.');
+  }
+  if (typeof registryEdition.attribution !== 'string' || !REQUIRED_CREDITS.every(name => registryEdition.attribution.includes(name))) {
+    fail('Translation registry must preserve all required BLIVRE credits.');
   }
   if (typeof manifest.archiveFile !== 'string' || !manifest.archiveFile.trim() || path.isAbsolute(manifest.archiveFile) || manifest.archiveFile.split(/[\\/]+/).includes('..')) {
     fail('archiveFile must be a safe relative path inside the corpus directory.');
