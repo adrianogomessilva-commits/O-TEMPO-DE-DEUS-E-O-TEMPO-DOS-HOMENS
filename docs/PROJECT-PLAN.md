@@ -51,12 +51,15 @@ O site e o aplicativo formam uma única plataforma digital, com áreas integrada
 
 ## Estado verificado em 31/12/2026
 
-- Fundação visual responsiva, manifesto PWA, Service Worker, caderno local e catálogo de traduções estão na branch `feat/site-app-foundation`.
-- PR #1 está aberto como rascunho; `main` permanece preservada.
-- GitHub Actions #91 terminou com sucesso para a correção autoral. Após o ajuste da proveniência das edições BLIVRE, as execuções de validação dos commits intermediários tiveram uma falha esperada de teste de metadados desatualizado; o commit final `24a1635bb87273a9fcd088b3102c89e05458e7ab` passou nas execuções #52984425196 e #52984436866.
-- O texto integral da BLIVRE ainda não foi importado; leitor bíblico funcional, pesquisa e leitura offline do corpus permanecem pendentes. A proveniência TR/N4 foi separada e testada, mas o corpus, hashes e contagens canônicas ainda precisam ser obtidos e validados.
-- A imagem original da capa aprovada ainda precisa ser incorporada em `assets/capa-oficial.jpg`.
-- Nenhum projeto Cloudflare Pages dedicado foi identificado na auditoria registrada; nenhum deploy foi iniciado.
+- Fundação visual responsiva, manifesto PWA, Service Worker, caderno local, catálogo de traduções e ambiente pessoal bíblico permanecem na branch `feat/site-app-foundation`.
+- PR #1 continua aberta como rascunho. `main` permanece no SHA `a88877ae8ac4f8628b5182820dab0b0db66df45e`; a branch de desenvolvimento está 198 commits à frente e nenhum atrás.
+- O leitor BLIVRE Textus Receptus está conectado aos arquivos-fonte F4 oficiais fixados por commit. A navegação de referências, leitura de capítulos e pesquisa textual carregam o conteúdo sob demanda. A interface informa que essa conexão não equivale a uma importação local integral validada.
+- O botão de preparação offline exige Service Worker ativo e verifica se os 66 arquivos aparecem no cache antes de declarar sucesso. O teste automatizado cobre essa condição; a validação offline em aparelho real continua pendente.
+- A execução GitHub Actions #309 passou: sintaxe, 45 testes, proveniência do catálogo e pré-validação de hospedagem aprovados. Isso não substitui a conferência editorial integral dos textos bíblicos.
+- A variante Nestle 1904 permanece separada; não foi convertida nem misturada com Textus Receptus.
+- O corpus integral não foi importado como pacote local; contagens canônicas por capítulo e revisão editorial independente ainda precisam ser concluídas.
+- A capa original enviada e aprovada pelo usuário continua protegida contra substituição. Os arquivos de capa encontrados na biblioteca não foram presumidos como a versão aprovada; nenhum deles foi copiado para o repositório.
+- A auditoria Cloudflare identificou seis projetos Pages existentes, sem projeto dedicado a esta plataforma. Nenhum projeto novo, token, Worker ou publicação foi criado.
 
 ## Próximas entregas
 
