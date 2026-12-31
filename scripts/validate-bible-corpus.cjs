@@ -54,6 +54,21 @@ function validateBibleCorpus({ repositoryRoot = path.resolve(__dirname, '..'), c
   const edition = catalog.translations.find(item => item.id === editionId);
   const registryEdition = registry.translations.find(item => item.id === editionId);
   if (!edition || !registryEdition) fail('The selected edition is missing from the catalog or registry.');
+  if (edition.importStatus !== 'not-imported' || edition.contentHash !== null || edition.importedAt !== null) {
+    fail('The selected edition is not in the expected pre-import state; do not overwrite an existing import.');
+  }
+  if (registryEdition.distribution_source !== edition.source.distribution) {
+    fail('Catalog and registry distribution URLs do not match.');
+  }
+  if (registryEdition.license !== edition.license.spdxLikeId) {
+    fail('Catalog and registry license identifiers do not match.');
+  }
+  if (registryEdition.status !== 'metadata-verified-text-not-imported') {
+    fail('The registry must continue to state that the Bible text has not been imported.');
+  }
+  if (typeof registryEdition.attribution !== 'string' || !REQUIRED_CREDITS.every(name => registryEdition.attribution.includes(name))) {
+    fail('Registry attribution is incomplete.');
+  }
 
   const manifestPath = path.join(corpusDirectory, 'source-manifest.json');
   if (!fs.existsSync(manifestPath)) fail('source-manifest.json is required; do not import an unidentified corpus.');
