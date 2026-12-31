@@ -18,7 +18,7 @@
     62: ['1jo'], 63: ['2jo'], 64: ['3jo'], 65: ['jd'], 66: ['ap', 're']
   };
   const normalize = value => String(value).normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9]/g, '');
+    .replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9:]/g, '');
   function resolveReference(input, books) {
     const value = normalize(input);
     const explicitJob = /^jó(?:\\s|\\d|:)/i.test(String(input).trim());
