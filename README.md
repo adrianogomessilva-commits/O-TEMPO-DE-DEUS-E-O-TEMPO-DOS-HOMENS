@@ -2,12 +2,11 @@
 
 **Um momento finito e um momento infinito**
 
-Projeto editorial, educacional e digital da **GENIALIDADE PRODUÇÕES**.
+Obra editorial, educacional e digital da área **ARTES**, integrante da **GENIALIDADE PRODUÇÕES**.
 
 - **Autor:** Adriano Gomes da Silva
 - **Ano da edição de desenvolvimento:** 2026
 - **Créditos bíblicos:** Bíblia Livre (BLIVRE), Diego Santos, Mario Sérgio e Marco Teles, fevereiro de 2018, CC BY 3.0 Brasil. A atribuição integral consta em `bible/README.md` e na seção Bíblia do site.
-- **Selo editorial:** Editora Genialidade Produções
 - **Frase conceitual:** Deus revelando o oculto e o escondido
 
 ## Produtos do projeto
@@ -15,6 +14,8 @@ Projeto editorial, educacional e digital da **GENIALIDADE PRODUÇÕES**.
 1. **Livro** — obra principal, com preservação das ideias e textos autorais.
 2. **Site oficial** — apresentação da obra, autor, editora, fundamentos e conteúdos.
 3. **Aplicativo** — ambiente interativo de leitura, estudo, reflexão e exploração dos temas.
+
+A obra está catalogada em **GENIALIDADE PRODUÇÕES → ARTES**. O site e o aplicativo são experiências digitais vinculadas a essa área; não constituem uma editora ou selo independente.
 
 ## Identidade visual
 
