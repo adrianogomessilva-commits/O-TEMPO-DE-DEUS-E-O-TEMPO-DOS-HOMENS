@@ -13,7 +13,7 @@ test('site identifies the approved book, author and publisher', () => {
 });
 
 test('site references the original cover asset path', () => {
-  assert.match(read('index.html'), /assets\/capa-oficial\.jpg/);
+  assert.match(read('index.html'), /assets\\/capa-oficial\\.jpg/);
 });
 
 test('PWA manifest is valid and declares Brazilian Portuguese', () => {
@@ -23,17 +23,39 @@ test('PWA manifest is valid and declares Brazilian Portuguese', () => {
   assert.ok(manifest.name);
 });
 
-test('service worker has an offline navigation fallback', () => {
+test('service worker provides an isolated offline navigation fallback', () => {
   const sw = read('service-worker.js');
-  assert.match(sw, /caches\.open/);
-  assert.match(sw, /request\.mode === 'navigate'/);
-  assert.match(sw, /caches\.match\('\.\/index\.html'\)/);
+  assert.match(sw, /request\\.mode === 'navigate'/);
+  assert.match(sw, /cache\\.match\\(OFFLINE_DOCUMENT\\)/);
+  assert.match(sw, /cache\\.put\\(OFFLINE_DOCUMENT/);
+  assert.match(sw, /status: 503/);
+});
+
+test('service worker confines cache reads and writes to its own cache', () => {
+  const sw = read('service-worker.js');
+  assert.match(sw, /const cache = await caches\\.open\\(CACHE_NAME\\)/);
+  assert.match(sw, /await cache\\.match\\(request\\)/);
+  assert.match(sw, /await cache\\.put\\(request/);
+  assert.doesNotMatch(sw, /caches\\.match\\(request\\)/);
+  assert.doesNotMatch(sw, /caches\\.match\\(OFFLINE_DOCUMENT\\)/);
+});
+
+test('service worker does not intercept sibling applications or other origins', () => {
+  const sw = read('service-worker.js');
+  assert.match(sw, /url\\.origin !== APP_SCOPE\\.origin/);
+  assert.match(sw, /!url\\.pathname\\.startsWith\\(APP_SCOPE\\.pathname\\)/);
+});
+
+test('service worker only removes caches owned by this application', () => {
+  const sw = read('service-worker.js');
+  assert.match(sw, /key\\.startsWith\\('tempo-de-deus-'\\)/);
+  assert.doesNotMatch(sw, /keys\\.filter\\(key => key !== CACHE_NAME\\)/);
 });
 
 test('app supports install prompt and service worker registration', () => {
   const app = read('app.js');
   assert.match(app, /beforeinstallprompt/);
-  assert.match(app, /serviceWorker\.register/);
+  assert.match(app, /serviceWorker\\.register/);
 });
 
 test('study notebook is present and stores notes locally', () => {
@@ -43,7 +65,7 @@ test('study notebook is present and stores notes locally', () => {
   assert.match(html, /id="research-question"/);
   assert.match(html, /data-check="source"/);
   assert.match(app, /tempo-de-deus-notebook-v1/);
-  assert.match(app, /localStorage\.setItem/);
+  assert.match(app, /localStorage\\.setItem/);
 });
 
 test('installation guidance supports native prompt and manual mobile steps', () => {
@@ -60,10 +82,4 @@ test('PWA manifest declares an install icon that exists', () => {
   const manifest = JSON.parse(read('manifest.webmanifest'));
   assert.ok(manifest.icons.some(icon => icon.src === './icons/app-icon.svg'));
   assert.match(read('icons/app-icon.svg'), /<svg/);
-});
-
-test('service worker only removes caches owned by this application', () => {
-  const sw = read('service-worker.js');
-  assert.match(sw, /key\.startsWith\('tempo-de-deus-'\)/);
-  assert.doesNotMatch(sw, /keys\.filter\(key => key !== CACHE_NAME\)/);
 });
