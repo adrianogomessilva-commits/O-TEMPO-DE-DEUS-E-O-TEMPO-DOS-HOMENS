@@ -91,7 +91,7 @@ test('Bible section identifies BLIVRE and does not claim the full text is alread
   assert.ok(html.includes('Bíblia Livre'));
   assert.ok(html.includes('O texto integral ainda não foi incorporado'));
   assert.ok(bibleDocs.includes('Creative Commons Atribuição'));
-  assert.ok(bibleDocs.includes('Outras línguas'));
+  assert.ok(bibleDocs.includes('Inglês, espanhol'));
   assert.ok(bibleDocs.includes('NÃO foi importado'));
 });
 
