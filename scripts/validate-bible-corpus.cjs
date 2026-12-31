@@ -12,7 +12,7 @@ const USFM_BOOK_CODES = [
   'EPH','PHP','COL','1TH','2TH','1TI','2TI','TIT','PHM','HEB','JAS','1PE',
   '2PE','1JN','2JN','3JN','JUD','REV'
 ];
-const EDITION_IDS = new Set(['blivre-ptbr-tr', 'blivre-ptbr-n4']);
+const EDITION_IDS = new Set(['blivre-ptbr-tr']);
 const REQUIRED_CREDITS = ['Diego Santos', 'Mario Sérgio', 'Marco Teles'];
 
 function fail(message) {
@@ -44,7 +44,7 @@ function listUsfmFiles(directory) {
 }
 
 function validateBibleCorpus({ repositoryRoot = path.resolve(__dirname, '..'), corpusDirectory, editionId }) {
-  if (!EDITION_IDS.has(editionId)) fail('editionId must be one of the registered BLIVRE edition IDs.');
+  if (!EDITION_IDS.has(editionId)) fail('This USFM validator currently supports only the BLIVRE Textus Receptus USFM distribution; the Nestle 1904 source is F4 and requires its own validator.');
   if (!corpusDirectory || !fs.existsSync(corpusDirectory) || !fs.statSync(corpusDirectory).isDirectory()) {
     fail('A corpus directory containing the original archive, source manifest and USFM files is required.');
   }
