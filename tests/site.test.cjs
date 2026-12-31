@@ -519,3 +519,15 @@ test('Bible personal workspace exposes edition-scoped JSON backup and safe merge
   assert.ok(workspace.includes('URL.createObjectURL(blob)'));
   assert.ok(html.includes('substitui apenas referências repetidas'));
 });
+
+
+test('Bible backup interface clearly warns that exported notes are not encrypted', () => {
+  const html = read('index.html');
+  const css = read('styles.css');
+  assert.ok(html.includes('id="bible-backup-help"'));
+  assert.ok(html.includes('aria-describedby="bible-backup-help"'));
+  assert.ok(html.includes('o arquivo pode conter suas anotações pessoais'));
+  assert.ok(html.includes('não é criptografado pelo aplicativo'));
+  assert.ok(css.includes('.backup-privacy'));
+  assert.ok(css.includes('.bible-backup-tools input[type=file]'));
+});
