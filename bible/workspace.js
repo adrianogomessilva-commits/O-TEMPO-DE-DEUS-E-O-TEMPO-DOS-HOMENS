@@ -137,6 +137,7 @@
       populateChapters(book, current.chapter);
     }
     showCurrent();
+    window.dispatchEvent(new CustomEvent("bible:reference-selected", { detail: { ...current } }));
     if (addHistory) {
       const previousHistory = history;
       history = [current, ...history.filter(item => referenceKey(item) !== referenceKey(current))].slice(0, 30);

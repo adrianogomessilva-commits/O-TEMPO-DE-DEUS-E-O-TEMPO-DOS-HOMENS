@@ -9,6 +9,9 @@ const APP_SHELL = [
   './bible/books-pt-BR.json',
   './bible/reference-parser.js',
   './bible/workspace.js',
+  './bible/f4-reader.js',
+  './bible/reader-ui.js',
+  './bible/source-manifest.json',
   './icons/app-icon.svg'
 ];
 
@@ -40,6 +43,25 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+  const pinnedBibleSource = url.origin === 'https://raw.githubusercontent.com' &&
+    url.pathname.startsWith('/blivre/BibliaLivre/a315a15e9f4d01883b62206fe441d57762f126b3/textos/f4/tr/') && url.pathname.endsWith('.txt');
+  if (pinnedBibleSource) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(request);
+      if (cached) return cached;
+      try {
+        const response = await fetch(request);
+        if (response.ok && response.type === 'cors') await cache.put(request, response.clone());
+        return response;
+      } catch {
+        return new Response('Este livro ainda não foi baixado para leitura offline.', {
+          status: 503, statusText: 'Offline', headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+        });
+      }
+    })());
+    return;
+  }
   // Do not intercept other origins or sibling applications on the same origin.
   if (url.origin !== APP_SCOPE.origin || !url.pathname.startsWith(APP_SCOPE.pathname)) return;
 

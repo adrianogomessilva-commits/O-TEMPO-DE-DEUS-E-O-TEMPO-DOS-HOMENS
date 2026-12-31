@@ -78,9 +78,11 @@
     const licenseLine = document.createElement('p');
     licenseLine.textContent = 'Licença: ' + license;
     const stateLine = document.createElement('p');
-    stateLine.textContent = item.importStatus === 'imported-and-verified'
-      ? 'Corpus importado; a validação de leitura deve ser confirmada separadamente.'
-      : 'Metadados cadastrados. Texto integral ainda não importado; leitura de versículos indisponível.';
+    stateLine.textContent = item.id === 'blivre-ptbr-tr'
+      ? 'Texto original F4 disponível em fonte oficial fixada por commit e carregado sob demanda. A conferência estrutural integral e a validação editorial continuam pendentes; não confundir com o pacote USFM.'
+      : item.importStatus === 'imported-and-verified'
+        ? 'Corpus importado; a validação de leitura deve ser confirmada separadamente.'
+        : 'Metadados cadastrados. Texto integral desta variante ainda não está conectado ao leitor.';
     translationDetails.append(heading, basisLine, licenseLine, stateLine);
     if (source) {
       const link = document.createElement('a');
@@ -134,7 +136,7 @@
       connectionStatus.textContent = 'O navegador informa que há conexão. A disponibilidade de cada fonte externa ainda depende do serviço.';
       connectionStatus.dataset.connection = 'online';
     } else {
-      connectionStatus.textContent = 'Você está offline. O catálogo e os arquivos básicos do aplicativo podem estar no cache; o texto integral da Bíblia ainda não está disponível para leitura offline.';
+      connectionStatus.textContent = 'Você está offline. O catálogo e os arquivos básicos podem estar no cache; os livros bíblicos já baixados neste dispositivo continuam disponíveis.';
       connectionStatus.dataset.connection = 'offline';
     }
   };

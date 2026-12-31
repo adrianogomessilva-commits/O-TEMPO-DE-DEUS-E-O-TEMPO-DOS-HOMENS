@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "editionId": "blivre-ptbr-tr",
+  "name": "Bíblia Livre — Textus Receptus",
+  "language": "pt-BR",
+  "format": "F4",
+  "sourceRepository": "https://github.com/blivre/BibliaLivre",
+  "sourceCommit": "a315a15e9f4d01883b62206fe441d57762f126b3",
+  "sourceDirectory": "textos/f4/tr",
+  "rawBase": "https://raw.githubusercontent.com/blivre/BibliaLivre/a315a15e9f4d01883b62206fe441d57762f126b3/textos/f4/tr/",
+  "license": {
+    "id": "CC-BY-3.0-BR",
+    "name": "Creative Commons Atribuição 3.0 Brasil",
+    "url": "https://creativecommons.org/licenses/by/3.0/br/"
+  },
+  "attribution": "Bíblia Livre (BLIVRE), Copyright © Diego Santos, Mario Sérgio e Marco Teles. Fonte: https://sites.google.com/site/biblialivre/ — fevereiro de 2018. Licença Creative Commons Atribuição 3.0 Brasil.",
+  "note": "Arquivos-fonte F4 originais, carregados sob demanda. Não são o pacote USFM; não converter nem misturar com a variante Nestle 1904.",
+  "files": [
+    {
+      "bookId": 1,
+      "file": "gen.txt",
+      "sourcePath": "textos/f4/tr/gen.txt"
+    },
+    {
+      "bookId": 2,
+      "file": "exod.txt",
+      "sourcePath": "textos/f4/tr/exod.txt"
+    },
+    {
+      "bookId": 3,
+      "file": "lev.txt",
+      "sourcePath": "textos/f4/tr/lev.txt"
+    },
+    {
+      "bookId": 4,
+      "file": "num.txt",
+      "sourcePath": "textos/f4/tr/num.txt"
+    },
+    {
+      "bookId": 5,
+      "file": "deut.txt",
+      "sourcePath": "textos/f4/tr/deut.txt"
+    },
+    {
+      "bookId": 6,
+      "file": "jos.txt",
+      "sourcePath": "textos/f4/tr/jos.txt"
+    },
+    {
+      "bookId": 7,
+      "file": "juiz.txt",
+      "sourcePath": "textos/f4/tr/juiz.txt"
+    },
+    {
+      "bookId": 8,
+      "file": "rute.txt",
+      "sourcePath": "textos/f4/tr/rute.txt"
+    },
+    {
+      "bookId": 9,
+      "file": "1sa.txt",
+      "sourcePath": "textos/f4/tr/1sa.txt"
+    },
+    {
+      "bookId": 10,
+      "file": "2sa.txt",
+      "sourcePath": "textos/f4/tr/2sa.txt"
+    },
+    {
+      "bookId": 11,
+      "file": "1rs.txt",
+      "sourcePath": "textos/f4/tr/1rs.txt"
+    },
+    {
+      "bookId": 12,
+      "file": "2rs.txt",
+      "sourcePath": "textos/f4/tr/2rs.txt"
+    },
+    {
+      "bookId": 13,
+      "file": "1crn.txt",
+      "sourcePath": "textos/f4/tr/1crn.txt"
+    },
+    {
+      "bookId": 14,
+      "file": "2crn.txt",
+      "sourcePath": "textos/f4/tr/2crn.txt"
+    },
+    {
+      "bookId": 15,
+      "file": "esd.txt",
+      "sourcePath": "textos/f4/tr/esd.txt"
+    },
+    {
+      "bookId": 16,
+      "file": "nee.txt",
+      "sourcePath": "textos/f4/tr/nee.txt"
+    },
+    {
+      "bookId": 17,
+      "file": "est.txt",
+      "sourcePath": "textos/f4/tr/est.txt"
+    },
+    {
+      "bookId": 18,
+      "file": "jo.txt",
+      "sourcePath": "textos/f4/tr/jo.txt"
+    },
+    {
+      "bookId": 19,
+      "file": "sal.txt",
+      "sourcePath": "textos/f4/tr/sal.txt"
+    },
+    {
+      "bookId": 20,
+      "file": "prov.txt",
+      "sourcePath": "textos/f4/tr/prov.txt"
+    },
+    {
+      "bookId": 21,
+      "file": "ecl.txt",
+      "sourcePath": "textos/f4/tr/ecl.txt"
+    },
+    {
+      "bookId": 22,
+      "file": "cant.txt",
+      "sourcePath": "textos/f4/tr/cant.txt"
+    },
+    {
+      "bookId": 23,
+      "file": "isa.txt",
+      "sourcePath": "textos/f4/tr/isa.txt"
+    },
+    {
+      "bookId": 24,
+      "file": "jer.txt",
+      "sourcePath": "textos/f4/tr/jer.txt"
+    },
+    {
+      "bookId": 25,
+      "file": "lam.txt",
+      "sourcePath": "textos/f4/tr/lam.txt"
+    },
+    {
+      "bookId": 26,
+      "file": "eze.txt",
+      "sourcePath": "textos/f4/tr/eze.txt"
+    },
+    {
+      "bookId": 27,
+      "file": "dan.txt",
+      "sourcePath": "textos/f4/tr/dan.txt"
+    },
+    {
+      "bookId": 28,
+      "file": "ose.txt",
+      "sourcePath": "textos/f4/tr/ose.txt"
+    },
+    {
+      "bookId": 29,
+      "file": "joel.txt",
+      "sourcePath": "textos/f4/tr/joel.txt"
+    },
+    {
+      "bookId": 30,
+      "file": "amos.txt",
+      "sourcePath": "textos/f4/tr/amos.txt"
+    },
+    {
+      "bookId": 31,
+      "file": "oba.txt",
+      "sourcePath": "textos/f4/tr/oba.txt"
+    },
+    {
+      "bookId": 32,
+      "file": "jon.txt",
+      "sourcePath": "textos/f4/tr/jon.txt"
+    },
+    {
+      "bookId": 33,
+      "file": "miq.txt",
+      "sourcePath": "textos/f4/tr/miq.txt"
+    },
+    {
+      "bookId": 34,
+      "file": "naum.txt",
+      "sourcePath": "textos/f4/tr/naum.txt"
+    },
+    {
+      "bookId": 35,
+      "file": "hab.txt",
+      "sourcePath": "textos/f4/tr/hab.txt"
+    },
+    {
+      "bookId": 36,
+      "file": "sof.txt",
+      "sourcePath": "textos/f4/tr/sof.txt"
+    },
+    {
+      "bookId": 37,
+      "file": "ageu.txt",
+      "sourcePath": "textos/f4/tr/ageu.txt"
+    },
+    {
+      "bookId": 38,
+      "file": "zac.txt",
+      "sourcePath": "textos/f4/tr/zac.txt"
+    },
+    {
+      "bookId": 39,
+      "file": "mal.txt",
+      "sourcePath": "textos/f4/tr/mal.txt"
+    },
+    {
+      "bookId": 40,
+      "file": "mat.txt",
+      "sourcePath": "textos/f4/tr/mat.txt"
+    },
+    {
+      "bookId": 41,
+      "file": "mar.txt",
+      "sourcePath": "textos/f4/tr/mar.txt"
+    },
+    {
+      "bookId": 42,
+      "file": "luc.txt",
+      "sourcePath": "textos/f4/tr/luc.txt"
+    },
+    {
+      "bookId": 43,
+      "file": "joao.txt",
+      "sourcePath": "textos/f4/tr/joao.txt"
+    },
+    {
+      "bookId": 44,
+      "file": "atos.txt",
+      "sourcePath": "textos/f4/tr/atos.txt"
+    },
+    {
+      "bookId": 45,
+      "file": "rom.txt",
+      "sourcePath": "textos/f4/tr/rom.txt"
+    },
+    {
+      "bookId": 46,
+      "file": "1cor.txt",
+      "sourcePath": "textos/f4/tr/1cor.txt"
+    },
+    {
+      "bookId": 47,
+      "file": "2cor.txt",
+      "sourcePath": "textos/f4/tr/2cor.txt"
+    },
+    {
+      "bookId": 48,
+      "file": "gal.txt",
+      "sourcePath": "textos/f4/tr/gal.txt"
+    },
+    {
+      "bookId": 49,
+      "file": "efes.txt",
+      "sourcePath": "textos/f4/tr/efes.txt"
+    },
+    {
+      "bookId": 50,
+      "file": "fil.txt",
+      "sourcePath": "textos/f4/tr/fil.txt"
+    },
+    {
+      "bookId": 51,
+      "file": "col.txt",
+      "sourcePath": "textos/f4/tr/col.txt"
+    },
+    {
+      "bookId": 52,
+      "file": "1tes.txt",
+      "sourcePath": "textos/f4/tr/1tes.txt"
+    },
+    {
+      "bookId": 53,
+      "file": "2tes.txt",
+      "sourcePath": "textos/f4/tr/2tes.txt"
+    },
+    {
+      "bookId": 54,
+      "file": "1tim.txt",
+      "sourcePath": "textos/f4/tr/1tim.txt"
+    },
+    {
+      "bookId": 55,
+      "file": "2tim.txt",
+      "sourcePath": "textos/f4/tr/2tim.txt"
+    },
+    {
+      "bookId": 56,
+      "file": "tito.txt",
+      "sourcePath": "textos/f4/tr/tito.txt"
+    },
+    {
+      "bookId": 57,
+      "file": "flm.txt",
+      "sourcePath": "textos/f4/tr/flm.txt"
+    },
+    {
+      "bookId": 58,
+      "file": "heb.txt",
+      "sourcePath": "textos/f4/tr/heb.txt"
+    },
+    {
+      "bookId": 59,
+      "file": "tiag.txt",
+      "sourcePath": "textos/f4/tr/tiag.txt"
+    },
+    {
+      "bookId": 60,
+      "file": "1ped.txt",
+      "sourcePath": "textos/f4/tr/1ped.txt"
+    },
+    {
+      "bookId": 61,
+      "file": "2ped.txt",
+      "sourcePath": "textos/f4/tr/2ped.txt"
+    },
+    {
+      "bookId": 62,
+      "file": "1joao.txt",
+      "sourcePath": "textos/f4/tr/1joao.txt"
+    },
+    {
+      "bookId": 63,
+      "file": "2joao.txt",
+      "sourcePath": "textos/f4/tr/2joao.txt"
+    },
+    {
+      "bookId": 64,
+      "file": "3joao.txt",
+      "sourcePath": "textos/f4/tr/3joao.txt"
+    },
+    {
+      "bookId": 65,
+      "file": "jud.txt",
+      "sourcePath": "textos/f4/tr/jud.txt"
+    },
+    {
+      "bookId": 66,
+      "file": "apo.txt",
+      "sourcePath": "textos/f4/tr/apo.txt"
+    }
+  ]
+}

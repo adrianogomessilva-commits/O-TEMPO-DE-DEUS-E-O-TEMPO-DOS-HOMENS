@@ -1,0 +1,25 @@
+(function(root){'use strict';
+const clean=v=>String(v||'').replace(/\s+/g,' ').trim();
+const normalize=v=>clean(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
+function parseBook(source){
+ const lines=String(source||'').replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').split('\n');
+ const chapters=Object.create(null),metadata=Object.create(null);let current=null,footnote=null,pendingPsalmTitle=false;
+ const finishFootnote=()=>{if(footnote&&current){const n=clean(footnote.join(' '));if(n)current.footnotes.push(n);}footnote=null;};
+ const finishVerse=()=>{finishFootnote();if(!current)return;current.text=clean(current.parts.join(' '));delete current.parts;(chapters[current.chapter]||(chapters[current.chapter]=[])).push(current);current=null;};
+ for(const raw of lines){const line=raw.trim();if(!line)continue;
+  const m=line.match(/^\\v\s+([A-Za-z0-9]+)\.(\d+)\.([0-9]+[a-z]?)(?:\s+(.*))?$/i);
+  if(m){finishVerse();current={bookCode:m[1],chapter:Number(m[2]),number:Number.parseInt(m[3],10),verseLabel:m[3],parts:m[4]?[m[4]]:[],footnotes:[]};continue;}
+  if(line==='\\fn'){footnote=[];continue;}if(line==='\\*fn'){finishFootnote();continue;}
+  if(footnote){if(/^\\(?:key|ref|added|[A-Za-z][A-Za-z0-9_-]*)$/.test(line)||/^\\\*/.test(line))continue;footnote.push(raw);continue;}
+  if(line==='\\psalm-title'){pendingPsalmTitle=true;continue;}
+  if(pendingPsalmTitle){if(current)metadata[current.chapter]=clean(raw);pendingPsalmTitle=false;continue;}
+  if(/^\\(?:name-long|name-short|abbreviation|ubs-code)$/.test(line)||/^\\\*(?:name-long|name-short|abbreviation|ubs-code)$/.test(line)||/^\\[A-Za-z][A-Za-z0-9_-]*$/.test(line)||/^\\\*[A-Za-z][A-Za-z0-9_-]*$/.test(line))continue;
+  if(current)current.parts.push(raw);
+ }
+ finishVerse();const verseCount=Object.values(chapters).reduce((s,c)=>s+c.length,0);
+ if(!verseCount)throw new Error('Arquivo F4 sem marcadores de versículos reconhecíveis.');
+ return {chapters,metadata,verseCount};
+}
+function searchBook(parsed,query,bookId,bookName,limit){const needle=normalize(query);if(needle.length<2)return[];const out=[];for(const[ch,verses]of Object.entries(parsed.chapters))for(const v of verses)if(normalize(v.text).includes(needle)){out.push({bookId,bookName,chapter:Number(ch),verse:v.number,text:v.text});if(out.length>=(limit||100))return out;}return out;}
+const api={parseBook,searchBook,normalize};root.BibleF4Reader=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
+})(typeof globalThis!=='undefined'?globalThis:this);

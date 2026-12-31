@@ -66,3 +66,7 @@
 .bible-backup-tools input[type=file]{max-width:100%;padding:10px;border:1px solid #a78d514d;background:#050d1c;color:#f8f4e9;font:12px 'DM Sans',sans-serif}
 .bible-backup-tools small,.backup-privacy{font-size:11px;line-height:1.55;color:var(--muted)}
 .backup-privacy{margin:0;padding:10px 12px;border-left:2px solid var(--gold);background:#101f36}
+
+
+/* Bible reader and offline controls. */
+.bible-offline-tools{margin:1.25rem 0;padding:1rem;border:1px solid rgba(218,184,112,.28);border-radius:12px}.bible-verses{margin-top:1rem}.bible-verse{padding:.65rem .75rem;margin:.35rem 0;border-radius:8px;line-height:1.8}.bible-verse-number{display:inline-block;min-width:1.8rem;color:var(--gold,#d8b66d);font-size:.78em}.bible-footnotes{display:block;margin:.35rem 0 0 1.8rem;color:var(--muted,#aeb8c8);line-height:1.5}.bible-verse.is-current-verse{outline:1px solid rgba(218,184,112,.65);background:rgba(218,184,112,.08)}.reader-source{font-size:.82rem;color:var(--muted,#aeb8c8)}.bible-search-results{padding-left:1.3rem}.bible-search-results li{margin:.5rem 0}

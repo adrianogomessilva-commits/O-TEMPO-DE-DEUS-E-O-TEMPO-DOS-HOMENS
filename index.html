@@ -114,9 +114,9 @@
         <div class="bible-reference-search">
           <div><label for="bible-reference-query">Localizar referência</label><input id="bible-reference-query" type="search" placeholder="Ex.: João 3:16 ou Salmos 23" autocomplete="off"></div>
           <button class="gold-button" id="find-bible-reference" type="button">Localizar</button>
-          <div><label for="bible-word-search">Pesquisar palavras no texto bíblico</label><input id="bible-word-search" type="search" placeholder="Pesquisa textual indisponível" disabled aria-describedby="bible-word-search-status"><small id="bible-word-search-status">Será ativada quando houver corpus integral importado e validado para a edição escolhida.</small></div>
+          <div><label for="bible-word-search">Pesquisar palavras no texto bíblico</label><input id="bible-word-search" type="search" placeholder="Ex.: princípio, criação, eternidade" aria-describedby="bible-word-search-status"><button class="gold-button" id="bible-word-search-button" type="button">Pesquisar nos 66 livros</button><small id="bible-word-search-status">Pesquisa textual da BLIVRE Textus Receptus; os arquivos são carregados sob demanda.</small></div>
         </div>
-        <div class="bible-current-reference" id="bible-current-reference" aria-live="polite"><strong>Nenhuma referência selecionada</strong><p>Selecione livro e capítulo ou localize uma referência.</p></div>
+        <div class="bible-offline-tools"><button class="gold-button" id="download-bible-offline" type="button">Baixar Bíblia para leitura offline</button><p id="bible-offline-status" class="save-status" role="status" aria-live="polite">Os livros serão armazenados no cache deste dispositivo durante o download.</p></div><div class="bible-current-reference" id="bible-current-reference" aria-live="polite"><strong>Nenhuma referência selecionada</strong><p>Selecione livro e capítulo ou localize uma referência.</p></div>
         <div class="bible-personal-tools">
           <div class="workspace-card">
             <h4>Minha leitura</h4>
@@ -178,5 +178,7 @@
   <script src="./app.js" defer></script>
   <script src="./bible/reference-parser.js" defer></script>
   <script src="./bible/workspace.js" defer></script>
+  <script src="./bible/f4-reader.js" defer></script>
+  <script src="./bible/reader-ui.js" defer></script>
 </body>
 </html>

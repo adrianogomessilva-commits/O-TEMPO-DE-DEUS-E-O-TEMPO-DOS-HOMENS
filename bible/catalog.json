@@ -24,7 +24,11 @@
         "formatTarget": "USFM",
         "sourceUpdated": "2026-11-28",
         "version": null,
-        "sha256": null
+        "sha256": null,
+        "readerFormat": "F4",
+        "readerRepositoryCommit": "a315a15e9f4d01883b62206fe441d57762f126b3",
+        "readerDirectory": "textos/f4/tr",
+        "readerStatus": "source-available-validation-pending"
       },
       "importStatus": "not-imported",
       "contentHash": null,
