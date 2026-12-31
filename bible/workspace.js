@@ -23,7 +23,7 @@
   let records = {};
   let history = [];
 
-  const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
+  const referenceParser = window.BibleReferenceParser;
   const editionId = () => editionSelect?.value || 'edition-not-selected';
   const storageKey = () => storagePrefix + editionId();
   const referenceKey = ref => [ref.bookId, ref.chapter, ref.verse || ''].join(':');
