@@ -41,7 +41,11 @@ function validateBibleCatalog(catalog, registry) {
     ]) {
       if (typeof value !== 'string' || !/^https:\/\//i.test(value)) add(id + ': invalid HTTPS ' + label);
     }
-    if (typeof item.attribution !== 'string' || item.attribution.trim().length < 20) add(id + ': missing attribution');
+    if (typeof item.name !== 'string' || !item.name.trim()) add(id + ': missing edition name');
+    if (typeof item.locale !== 'string' || !/^[a-z]{2,3}-[A-Z]{2}$/.test(item.locale)) add(id + ': invalid locale');
+    if (typeof item.attribution !== 'string' || !['Diego Santos', 'Mario Sérgio', 'Marco Teles'].every(author => item.attribution.includes(author))) add(id + ': incomplete attribution in catalog');
+    if (typeof record.attribution !== 'string' || !['Diego Santos', 'Mario Sérgio', 'Marco Teles'].every(author => record.attribution.includes(author))) add(id + ': incomplete attribution in registry');
+    if (typeof item.license?.name !== 'string' || !item.license.name.trim()) add(id + ': missing license name');
     if (typeof item.newTestamentTextualBasis !== 'string' || !item.newTestamentTextualBasis.trim()) add(id + ': missing New Testament textual basis');
     if (item.license?.spdxLikeId !== record.license) add(id + ': catalog and registry license mismatch');
     if (item.newTestamentTextualBasis !== record.new_testament_textual_basis) add(id + ': textual basis mismatch between catalog and registry');
@@ -68,6 +72,7 @@ function validateBibleCatalog(catalog, registry) {
     if (!Array.isArray(item.modifications)) add(id + ': modifications must be an array');
   }
   if (registry.policy?.never_mix_translations !== true) add('registry policy must prohibit mixing translations');
+  if (registry.policy?.record_source_version_and_sha256 !== true) add('registry policy must require source version and SHA-256 provenance');
   if (registry.policy?.never_claim_available_without_verified_corpus !== true) add('registry policy must require verified corpus before availability claims');
   if (registry.policy?.offline_requires_imported_corpus !== true) add('registry policy must require imported corpus for offline reading');
   return errors;
