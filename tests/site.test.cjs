@@ -450,6 +450,16 @@ test('Bible workspace validates and sanitizes local records before rendering', (
 });
 
 
+test('Bible personal workspace enforces a 5,000-record limit on load, save and backup merge', () => {
+  const workspace = read('bible/workspace.js');
+  assert.ok(workspace.includes('const MAX_RECORDS = 5000'));
+  assert.ok(workspace.includes('storedEntries.slice(0, MAX_RECORDS)'));
+  assert.ok(workspace.includes('Object.keys(records).length >= MAX_RECORDS'));
+  assert.ok(workspace.includes('Object.keys(mergedRecords).length > MAX_RECORDS'));
+  assert.ok(workspace.includes('somente os primeiros 5.000 foram carregados'));
+  assert.ok(workspace.includes('A combinação ultrapassaria o limite de 5.000 registros'));
+});
+
 test('Bible personal notes expose and enforce the 10,000-character limit', () => {
   const html = read('index.html');
   const workspace = read('bible/workspace.js');
