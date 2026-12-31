@@ -478,7 +478,7 @@ test('BLIVRE corpus validator checks archive provenance and all 66 USFM books an
 
     const genesisPath = path.join(temp, 'GEN.usfm');
     const validGenesis = fs.readFileSync(genesisPath, 'utf8');
-    fs.writeFileSync(genesisPath, validGenesis.replace('\\\\v 1 texto de teste', '\\\\v 1 texto de teste\\n\\\\v 3 texto de teste'));
+    fs.writeFileSync(genesisPath, validGenesis.replace('\\v 1 texto de teste', '\\v 1 texto de teste\n\\v 3 texto de teste'));
     assert.throws(
       () => validateBibleCorpus({ corpusDirectory: temp, editionId: 'blivre-ptbr-tr' }),
       /verse sequence has a gap or reversal/
