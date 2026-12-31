@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "translations": [
     {
-      "id": "blivre-pt-br-tr",
+      "id": "blivre-ptbr-tr",
       "name": "Bíblia Livre",
       "abbreviation": "BLIVRE",
       "language": "pt",
@@ -22,7 +22,41 @@
         "distribution": "https://ebible.org/details.php?id=porbr2018",
         "copyrightPage": "https://ebible.org/porbr2018/copyright.htm",
         "formatTarget": "USFM",
-        "sourceUpdated": "2026-11-28"
+        "sourceUpdated": "2026-11-28",
+        "version": null,
+        "sha256": null
+      },
+      "importStatus": "not-imported",
+      "contentHash": null,
+      "importedAt": null,
+      "modifications": [],
+      "newTestamentTextualBasis": "Textus Receptus"
+    },
+    {
+      "id": "blivre-ptbr-n4",
+      "name": "Bíblia Livre",
+      "abbreviation": "BLIVRE",
+      "language": "pt",
+      "locale": "pt-BR",
+      "dialect": "Brasil",
+      "edition": "Nestle 1904 (variante do Novo Testamento)",
+      "newTestamentTextualBasis": "Nestle 1904 (texto crítico)",
+      "oldTestamentNote": "O Antigo Testamento é indicado pelo projeto BLIVRE como idêntico entre as duas saídas; manter a mesma fonte sem duplicar nem mesclar o Novo Testamento.",
+      "sourceTextDescription": "Edição BLIVRE com saída do Novo Testamento baseada em Nestle 1904; não combinar com a saída Textus Receptus.",
+      "copyright": "© 2018 Diego Santos, Mario Sérgio e Marco Teles",
+      "attribution": "Bíblia Livre (BLIVRE), Copyright © Diego Santos, Mario Sérgio e Marco Teles, http://sites.google.com/site/biblialivre/ — fevereiro de 2018. Licença Creative Commons Atribuição 3.0 Brasil. Reprodução permitida desde que devidamente mencionados fonte e autores.",
+      "license": {
+        "name": "Creative Commons Atribuição 3.0 Brasil",
+        "spdxLikeId": "CC-BY-3.0-BR",
+        "url": "https://creativecommons.org/licenses/by/3.0/br/"
+      },
+      "source": {
+        "project": "https://github.com/blivre/BibliaLivre",
+        "distribution": "https://github.com/blivre/BibliaLivre/tree/a315a15e9f4d01883b62206fe441d57762f126b3/textos/f4/n4",
+        "copyrightPage": "https://github.com/blivre/BibliaLivre/blob/a315a15e9f4d01883b62206fe441d57762f126b3/LICENCA.md",
+        "formatTarget": "USFM",
+        "version": "2025.1.0 (Git commit a315a15e9f4d01883b62206fe441d57762f126b3)",
+        "sha256": null
       },
       "importStatus": "not-imported",
       "contentHash": null,
