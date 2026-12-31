@@ -3,6 +3,7 @@
   'use strict';
 
   const installKey = 'tempo-de-deus-install-dismissed';
+  const notebookKey = 'tempo-de-deus-notebook-v1';
   let deferredInstallPrompt = null;
 
   // Register the offline shell only on a secure origin or localhost.
@@ -22,6 +23,35 @@
       if (target) target.setAttribute('tabindex', '-1');
     });
   });
+
+
+  // Local study notebook: notes and checklist remain on this device.
+  const question = document.getElementById('research-question');
+  const dimension = document.getElementById('research-dimension');
+  const saveButton = document.getElementById('save-research');
+  const saveStatus = document.getElementById('save-status');
+  const checkStatus = document.getElementById('check-status');
+  const checks = [...document.querySelectorAll('[data-check]')];
+  let notebook = {};
+  try { notebook = JSON.parse(localStorage.getItem(notebookKey) || '{}'); }
+  catch (error) { console.warn('Não foi possível ler o caderno local:', error); }
+  if (question) question.value = typeof notebook.question === 'string' ? notebook.question : '';
+  if (dimension && typeof notebook.dimension === 'string') dimension.value = notebook.dimension;
+  checks.forEach(input => { input.checked = notebook.checks?.[input.dataset.check] === true; });
+  const saveNotebook = () => {
+    const data = { question: question?.value || '', dimension: dimension?.value || 'teologica',
+      checks: Object.fromEntries(checks.map(input => [input.dataset.check, input.checked])) };
+    try { localStorage.setItem(notebookKey, JSON.stringify(data)); return true; }
+    catch (error) { console.warn('Não foi possível salvar o caderno local:', error); return false; }
+  };
+  saveButton?.addEventListener('click', () => {
+    const saved = saveNotebook();
+    if (saveStatus) saveStatus.textContent = saved ? 'Anotação salva neste dispositivo.' : 'Não foi possível salvar. Verifique as permissões de armazenamento.';
+  });
+  checks.forEach(input => input.addEventListener('change', () => {
+    const saved = saveNotebook();
+    if (checkStatus) checkStatus.textContent = saved ? 'Checklist atualizado neste dispositivo.' : 'Não foi possível salvar o progresso local.';
+  }));
 
   // Offer installation when the browser supports the PWA install prompt.
   window.addEventListener('beforeinstallprompt', event => {
