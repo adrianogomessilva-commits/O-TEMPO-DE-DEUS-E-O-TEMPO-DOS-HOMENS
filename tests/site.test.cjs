@@ -6,14 +6,13 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 
 test('site identifies the approved book, author and publisher', () => {
   const html = read('index.html');
-  assert.match(html, /O TEMPO DE DEUS/);
-  assert.match(html, /O TEMPO DOS HOMENS/);
-  assert.match(html, /Adriano Gomes da Silva/);
-  assert.match(html, /GENIALIDADE PRODUÇÕES/);
+  for (const phrase of ['O TEMPO DE DEUS', 'O TEMPO DOS HOMENS', 'Adriano Gomes da Silva', 'GENIALIDADE PRODUÇÕES']) {
+    assert.ok(html.includes(phrase), 'missing: ' + phrase);
+  }
 });
 
 test('site references the original cover asset path', () => {
-  assert.match(read('index.html'), /assets\\/capa-oficial\\.jpg/);
+  assert.ok(read('index.html').includes('assets/capa-oficial.jpg'));
 });
 
 test('PWA manifest is valid and declares Brazilian Portuguese', () => {
@@ -25,61 +24,61 @@ test('PWA manifest is valid and declares Brazilian Portuguese', () => {
 
 test('service worker provides an isolated offline navigation fallback', () => {
   const sw = read('service-worker.js');
-  assert.match(sw, /request\\.mode === 'navigate'/);
-  assert.match(sw, /cache\\.match\\(OFFLINE_DOCUMENT\\)/);
-  assert.match(sw, /cache\\.put\\(OFFLINE_DOCUMENT/);
-  assert.match(sw, /status: 503/);
+  assert.ok(sw.includes("request.mode === 'navigate'"));
+  assert.ok(sw.includes('cache.match(OFFLINE_DOCUMENT)'));
+  assert.ok(sw.includes('cache.put(OFFLINE_DOCUMENT'));
+  assert.ok(sw.includes('status: 503'));
 });
 
 test('service worker confines cache reads and writes to its own cache', () => {
   const sw = read('service-worker.js');
-  assert.match(sw, /const cache = await caches\\.open\\(CACHE_NAME\\)/);
-  assert.match(sw, /await cache\\.match\\(request\\)/);
-  assert.match(sw, /await cache\\.put\\(request/);
-  assert.doesNotMatch(sw, /caches\\.match\\(request\\)/);
-  assert.doesNotMatch(sw, /caches\\.match\\(OFFLINE_DOCUMENT\\)/);
+  assert.ok(sw.includes('const cache = await caches.open(CACHE_NAME)'));
+  assert.ok(sw.includes('await cache.match(request)'));
+  assert.ok(sw.includes('await cache.put(request'));
+  assert.ok(!sw.includes('caches.match(request)'));
+  assert.ok(!sw.includes('caches.match(OFFLINE_DOCUMENT)'));
 });
 
 test('service worker does not intercept sibling applications or other origins', () => {
   const sw = read('service-worker.js');
-  assert.match(sw, /url\\.origin !== APP_SCOPE\\.origin/);
-  assert.match(sw, /!url\\.pathname\\.startsWith\\(APP_SCOPE\\.pathname\\)/);
+  assert.ok(sw.includes('url.origin !== APP_SCOPE.origin'));
+  assert.ok(sw.includes('!url.pathname.startsWith(APP_SCOPE.pathname)'));
 });
 
 test('service worker only removes caches owned by this application', () => {
   const sw = read('service-worker.js');
-  assert.match(sw, /key\\.startsWith\\('tempo-de-deus-'\\)/);
-  assert.doesNotMatch(sw, /keys\\.filter\\(key => key !== CACHE_NAME\\)/);
+  assert.ok(sw.includes("key.startsWith('tempo-de-deus-')"));
+  assert.ok(!sw.includes('keys.filter(key => key !== CACHE_NAME)'));
 });
 
 test('app supports install prompt and service worker registration', () => {
   const app = read('app.js');
-  assert.match(app, /beforeinstallprompt/);
-  assert.match(app, /serviceWorker\\.register/);
+  assert.ok(app.includes('beforeinstallprompt'));
+  assert.ok(app.includes('serviceWorker.register'));
 });
 
 test('study notebook is present and stores notes locally', () => {
   const html = read('index.html');
   const app = read('app.js');
-  assert.match(html, /id="caderno"/);
-  assert.match(html, /id="research-question"/);
-  assert.match(html, /data-check="source"/);
-  assert.match(app, /tempo-de-deus-notebook-v1/);
-  assert.match(app, /localStorage\\.setItem/);
+  assert.ok(html.includes('id="caderno"'));
+  assert.ok(html.includes('id="research-question"'));
+  assert.ok(html.includes('data-check="source"'));
+  assert.ok(app.includes('tempo-de-deus-notebook-v1'));
+  assert.ok(app.includes('localStorage.setItem'));
 });
 
 test('installation guidance supports native prompt and manual mobile steps', () => {
   const html = read('index.html');
   const app = read('app.js');
-  assert.match(html, /id="install-app"/);
-  assert.match(html, /Adicionar à Tela de Início/);
-  assert.match(html, /Instalar app/);
-  assert.match(app, /beforeinstallprompt/);
-  assert.match(app, /display-mode: standalone/);
+  assert.ok(html.includes('id="install-app"'));
+  assert.ok(html.includes('Adicionar à Tela de Início'));
+  assert.ok(html.includes('Instalar app'));
+  assert.ok(app.includes('beforeinstallprompt'));
+  assert.ok(app.includes('display-mode: standalone'));
 });
 
 test('PWA manifest declares an install icon that exists', () => {
   const manifest = JSON.parse(read('manifest.webmanifest'));
   assert.ok(manifest.icons.some(icon => icon.src === './icons/app-icon.svg'));
-  assert.match(read('icons/app-icon.svg'), /<svg/);
+  assert.ok(read('icons/app-icon.svg').includes('<svg'));
 });
