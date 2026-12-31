@@ -205,3 +205,17 @@ test('book is explicitly cataloged under the Arts area of Genialidade Produçõe
   assert.ok(html.includes('aria-label="O Tempo de Deus e o Tempo dos Homens"'));
   assert.ok(!readme.includes('Selo editorial:'));
 });
+
+test('Bible edition selector loads catalog metadata without pretending verses are available', () => {
+  const html = read('index.html');
+  const app = read('app.js');
+  const catalog = JSON.parse(read('bible/catalog.json'));
+  assert.ok(html.includes('id="bible-translation"'));
+  assert.ok(html.includes('id="bible-catalog-status"'));
+  assert.ok(app.includes("fetch('./bible/catalog.json')"));
+  assert.ok(app.includes('renderTranslationDetails'));
+  assert.ok(app.includes('Texto integral ainda não importado'));
+  assert.ok(app.includes('entry.id === translationSelect.value'));
+  assert.equal(catalog.translations.every(item => item.importStatus === 'not-imported'), true);
+  assert.ok(!app.includes('innerHTML = item.'));
+});
