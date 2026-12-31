@@ -17,6 +17,7 @@ jobs:
       - name: Validate JavaScript syntax
         run: |
           node --check app.js
+          node --check bible/reference-parser.js
           node --check bible/workspace.js
           node --check service-worker.js
       - name: Run project tests
