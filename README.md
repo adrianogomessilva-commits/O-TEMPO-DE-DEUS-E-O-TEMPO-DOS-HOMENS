@@ -5,7 +5,9 @@
 Projeto editorial, educacional e digital da **GENIALIDADE PRODUÇÕES**.
 
 - **Autor:** Adriano Gomes da Silva
+- **Autor:** Adriano Gomes da Silva
 - **Ano da edição de desenvolvimento:** 2026
+- **Créditos bíblicos:** Bíblia Livre (BLIVRE), Diego Santos, Mario Sérgio e Marco Teles, fevereiro de 2018, CC BY 3.0 Brasil. A atribuição integral consta em `bible/README.md` e na seção Bíblia do site.
 - **Selo editorial:** Editora Genialidade Produções
 - **Frase conceitual:** Deus revelando o oculto e o escondido
 
