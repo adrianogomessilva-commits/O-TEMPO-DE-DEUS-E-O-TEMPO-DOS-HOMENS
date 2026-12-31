@@ -44,6 +44,14 @@
     try { localStorage.setItem(notebookKey, JSON.stringify(data)); return true; }
     catch (error) { console.warn('Não foi possível salvar o caderno local:', error); return false; }
   };
+  const saveNotebookAutomatically = () => {
+    const saved = saveNotebook();
+    if (saveStatus) saveStatus.textContent = saved
+      ? 'Alterações salvas automaticamente neste dispositivo.'
+      : 'Não foi possível salvar automaticamente. Verifique as permissões de armazenamento.';
+  };
+  question?.addEventListener('input', saveNotebookAutomatically);
+  dimension?.addEventListener('change', saveNotebookAutomatically);
   saveButton?.addEventListener('click', () => {
     const saved = saveNotebook();
     if (saveStatus) saveStatus.textContent = saved ? 'Anotação salva neste dispositivo.' : 'Não foi possível salvar. Verifique as permissões de armazenamento.';
