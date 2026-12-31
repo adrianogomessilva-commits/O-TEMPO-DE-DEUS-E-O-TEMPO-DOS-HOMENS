@@ -373,9 +373,11 @@ test('deployment preflight is wired into package scripts and CI', () => {
   const preflight = read('scripts/validate-deployment-readiness.cjs');
   assert.equal(pkg.scripts['validate:deployment'], 'node scripts/validate-deployment-readiness.cjs');
   assert.ok(workflow.includes('npm run validate:deployment'));
-  for (const required of ['index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'service-worker.js', 'icons/app-icon.svg']) {
+  for (const required of ['index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'service-worker.js']) {
     assert.ok(preflight.includes(required), 'preflight should check ' + required);
   }
+  assert.ok(preflight.includes('PWA icon'));
+  assert.ok(read('manifest.webmanifest').includes('./icons/app-icon.svg'));
   assert.ok(preflight.includes('APP_SHELL'));
   assert.ok(preflight.includes('capa-oficial.jpg'));
   assert.ok(preflight.includes('contentHash'));
