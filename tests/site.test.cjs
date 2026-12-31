@@ -4,11 +4,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 
-test('site identifies the approved book, author and publisher', () => {
+test('site identifies the approved book and author without mislabeling Genialidade Produções as publisher', () => {
   const html = read('index.html');
   for (const phrase of ['O TEMPO DE DEUS', 'O TEMPO DOS HOMENS', 'Adriano Gomes da Silva', 'GENIALIDADE PRODUÇÕES', 'PLATAFORMA DIGITAL · BÍBLIA · BIBLIOTECA · ESTUDOS · CONTEÚDOS', 'catalogada em <strong>GENIALIDADE PRODUÇÕES → ARTES</strong>', 'ADRIANO GOMES DA SILVA <span>·</span> 2026', 'Edição de desenvolvimento: 2026']) {
     assert.ok(html.includes(phrase), 'missing: ' + phrase);
   }
+  assert.ok(html.includes('<p class="eyebrow">AUTOR</p>'));
+  assert.ok(!html.includes('AUTOR & EDITORA'));
+  assert.ok(html.includes('A obra está catalogada em GENIALIDADE PRODUÇÕES → ARTES.'));
 });
 
 test('site references the original cover asset path', () => {
