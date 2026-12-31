@@ -196,6 +196,93 @@
       ? 'Anotação e marcações salvas localmente para ' + labelFor(current) + '.'
       : 'Falha ao salvar: as alterações não foram aplicadas. Verifique o espaço e as permissões do navegador.';
   });
+  const exportButton = document.getElementById('export-bible-data');
+  const importFileInput = document.getElementById('import-bible-file');
+  const BACKUP_FORMAT = 'tempo-de-deus-bible-workspace-export';
+  const MAX_BACKUP_BYTES = 1024 * 1024;
+  exportButton?.addEventListener('click', () => {
+    const payload = {
+      format: BACKUP_FORMAT,
+      schemaVersion: 1,
+      editionId: editionId(),
+      exportedAt: new Date().toISOString(),
+      records,
+      history: history.slice(0, 30)
+    };
+    try {
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'biblioteca-pessoal-' + editionId() + '.json';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      if (personalStatus) personalStatus.textContent = 'Backup desta edição exportado. Guarde o arquivo em local seguro.';
+    } catch (error) {
+      if (personalStatus) personalStatus.textContent = 'Não foi possível exportar o backup neste navegador.';
+    }
+  });
+  importFileInput?.addEventListener('change', async () => {
+    const file = importFileInput.files?.[0];
+    if (!file) return;
+    importFileInput.value = '';
+    if (file.size > MAX_BACKUP_BYTES) {
+      if (personalStatus) personalStatus.textContent = 'Arquivo acima do limite de 1 MB. Nenhum dado foi importado.';
+      return;
+    }
+    try {
+      const payload = JSON.parse(await file.text());
+      if (!isPlainObject(payload) || payload.format !== BACKUP_FORMAT || payload.schemaVersion !== 1 ||
+          payload.editionId !== editionId() || !isPlainObject(payload.records) ||
+          Object.keys(payload.records).length > 5000 || !Array.isArray(payload.history) || payload.history.length > 30) {
+        throw new Error('Formato, edição ou limites do backup inválidos.');
+      }
+      const importedRecords = {};
+      for (const [key, item] of Object.entries(payload.records)) {
+        if (!isPlainObject(item) || !isValidReference(item) || key !== referenceKey(item) ||
+            (item.note !== undefined && typeof item.note !== 'string') ||
+            (typeof item.note === 'string' && item.note.length > MAX_NOTE_LENGTH) ||
+            (item.favorite !== undefined && typeof item.favorite !== 'boolean') ||
+            (item.highlight !== undefined && typeof item.highlight !== 'boolean')) {
+          throw new Error('O backup contém um registro inválido.');
+        }
+        const note = item.note || '';
+        const favorite = item.favorite === true;
+        const highlight = item.highlight === true;
+        if (note || favorite || highlight) {
+          importedRecords[key] = {
+            bookId: item.bookId, chapter: item.chapter, verse: item.verse || null,
+            note, favorite, highlight,
+            ...(typeof item.updatedAt === 'string' ? { updatedAt: item.updatedAt } : {})
+          };
+        }
+      }
+      if (!payload.history.every(isValidReference)) throw new Error('O histórico do backup contém uma referência inválida.');
+      const importedHistory = payload.history.map(item => ({
+        bookId: item.bookId, chapter: item.chapter, verse: item.verse || null
+      }));
+      if (!window.confirm('Importar este backup para a edição atual? Os registros serão combinados; referências repetidas serão substituídas pelos dados importados.')) return;
+      const previousRecords = records;
+      const previousHistory = history;
+      records = { ...records, ...importedRecords };
+      history = [...importedHistory, ...history]
+        .filter((item, index, all) => all.findIndex(other => referenceKey(other) === referenceKey(item)) === index)
+        .slice(0, 30);
+      if (!writeStore()) {
+        records = previousRecords;
+        history = previousHistory;
+        throw new Error('Falha ao salvar no armazenamento local. Os dados anteriores foram preservados.');
+      }
+      renderLists();
+      if (current) showCurrent();
+      if (personalStatus) personalStatus.textContent = 'Backup importado e combinado com os dados locais desta edição.';
+    } catch (error) {
+      if (personalStatus) personalStatus.textContent = 'Importação cancelada: ' + error.message + ' Nenhum dado inválido foi aplicado.';
+    }
+  });
+
   // Keep other tabs in this browser synchronized without enabling cross-device sync.
   window.addEventListener('storage', event => {
     if (event.key !== storageKey() && event.key !== null) return;
