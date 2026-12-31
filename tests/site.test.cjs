@@ -94,3 +94,23 @@ test('Bible section identifies BLIVRE and does not claim the full text is alread
   assert.ok(bibleDocs.includes('Outras línguas'));
   assert.ok(bibleDocs.includes('NÃO foi importado'));
 });
+
+test('Bible translation registry keeps BLIVRE editions and licensing metadata separate', () => {
+  const registry = JSON.parse(read('bible/translations.json'));
+  assert.equal(registry.default_language, 'pt-BR');
+  assert.equal(registry.translations.length, 2);
+  assert.deepEqual(
+    registry.translations.map(item => item.new_testament_textual_basis).sort(),
+    ['Nestle 1904 (texto crítico)', 'Textus Receptus'].sort()
+  );
+  for (const edition of registry.translations) {
+    assert.equal(edition.license, 'CC-BY-3.0-BR');
+    assert.ok(edition.license_url.includes('creativecommons.org/licenses/by/3.0/br'));
+    assert.ok(edition.attribution.includes('Diego Santos'));
+    assert.equal(edition.status, 'metadata-verified-text-not-imported');
+    assert.equal(edition.source_version, null);
+    assert.equal(edition.source_sha256, null);
+  }
+  assert.deepEqual(registry.future_languages, ['en', 'es']);
+  assert.equal(registry.policy.never_mix_translations, true);
+});
