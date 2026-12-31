@@ -407,3 +407,14 @@ test('Bible personal notes expose and enforce the 10,000-character limit', () =>
   assert.ok(workspace.includes('noteInput.value.slice(0, MAX_NOTE_LENGTH)'));
   assert.ok(workspace.includes("toLocaleString('pt-BR')"));
 });
+
+
+test('Bible workspace rolls back unsaved history and note changes after storage failures', () => {
+  const workspace = read('bible/workspace.js');
+  assert.ok(workspace.includes('const previousHistory = history;'));
+  assert.ok(workspace.includes('if (!writeStore()) history = previousHistory;'));
+  assert.ok(workspace.includes('const previousRecord = records[key];'));
+  assert.ok(workspace.includes('if (!saved) {'));
+  assert.ok(workspace.includes("as alterações não foram aplicadas."));
+  assert.ok(workspace.includes('noteInput.value = previousRecord?.note ||'));
+});
