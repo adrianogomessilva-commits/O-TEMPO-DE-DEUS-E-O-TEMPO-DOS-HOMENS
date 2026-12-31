@@ -6,7 +6,7 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 
 test('site identifies the approved book, author and publisher', () => {
   const html = read('index.html');
-  for (const phrase of ['O TEMPO DE DEUS', 'O TEMPO DOS HOMENS', 'Adriano Gomes da Silva', 'GENIALIDADE PRODUÇÕES', 'ADRIANO GOMES DA SILVA <span>·</span> 2026', 'Edição de desenvolvimento: 2026']) {
+  for (const phrase of ['O TEMPO DE DEUS', 'O TEMPO DOS HOMENS', 'Adriano Gomes da Silva', 'GENIALIDADE PRODUÇÕES', 'GENIALIDADE PRODUÇÕES · ARTES · LIVRO & EXPERIÊNCIA DIGITAL', 'área de <strong>ARTES</strong>', 'ADRIANO GOMES DA SILVA <span>·</span> 2026', 'Edição de desenvolvimento: 2026']) {
     assert.ok(html.includes(phrase), 'missing: ' + phrase);
   }
 });
@@ -156,4 +156,14 @@ test('Bible section displays full BLIVRE attribution and license', () => {
     assert.ok(html.includes(credit), 'missing Bible credit: ' + credit);
   }
   assert.ok(html.includes('textos bíblicos de terceiros'));
+});
+
+
+test('book is explicitly cataloged under the Arts area of Genialidade Produções', () => {
+  const html = read('index.html');
+  const readme = read('README.md');
+  assert.ok(html.includes('GENIALIDADE PRODUÇÕES · ARTES'));
+  assert.ok(html.includes('área de <strong>ARTES</strong>'));
+  assert.ok(readme.includes('GENIALIDADE PRODUÇÕES → ARTES'));
+  assert.ok(!readme.includes('Selo editorial:'));
 });
