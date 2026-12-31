@@ -9,6 +9,11 @@
   const findButton = document.getElementById('find-bible-reference');
   const currentPanel = document.getElementById('bible-current-reference');
   const noteInput = document.getElementById('bible-personal-note');
+  const noteCounter = document.getElementById('bible-note-counter');
+  const MAX_NOTE_LENGTH = 10000;
+  const updateNoteCounter = () => {
+    if (noteCounter && noteInput) noteCounter.textContent = noteInput.value.length.toLocaleString('pt-BR') + ' / 10.000 caracteres';
+  };
   const favoriteInput = document.getElementById('bible-favorite');
   const highlightInput = document.getElementById('bible-highlight');
   const saveButton = document.getElementById('save-bible-personal');
@@ -119,7 +124,8 @@
     currentPanel.replaceChildren(title, message);
     const record = records[referenceKey(current)] || {};
     noteInput.disabled = false; favoriteInput.disabled = false; highlightInput.disabled = false; saveButton.disabled = false;
-    noteInput.value = typeof record.note === 'string' ? record.note : '';
+    noteInput.value = typeof record.note === 'string' ? record.note.slice(0, MAX_NOTE_LENGTH) : '';
+    updateNoteCounter();
     favoriteInput.checked = record.favorite === true;
     highlightInput.checked = record.highlight === true;
   };
@@ -164,9 +170,12 @@
     else if (navigationStatus) navigationStatus.textContent = result.error;
   });
   queryInput?.addEventListener('keydown', event => { if (event.key === 'Enter') findButton.click(); });
+  noteInput?.addEventListener('input', updateNoteCounter);
   saveButton?.addEventListener('click', () => {
     if (!current) return;
     const key = referenceKey(current);
+    noteInput.value = noteInput.value.slice(0, MAX_NOTE_LENGTH);
+    updateNoteCounter();
     const record = { ...current, note: noteInput.value.trim(), favorite: favoriteInput.checked, highlight: highlightInput.checked, updatedAt: new Date().toISOString() };
     if (!record.note && !record.favorite && !record.highlight) delete records[key];
     else records[key] = record;
