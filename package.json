@@ -1,0 +1,8 @@
+{
+  "name": "o-tempo-de-deus-e-o-tempo-dos-homens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Site oficial e aplicativo de estudos da obra de Adriano Gomes da Silva.",
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" }
+}
