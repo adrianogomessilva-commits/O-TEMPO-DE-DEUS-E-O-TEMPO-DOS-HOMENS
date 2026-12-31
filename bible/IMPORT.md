@@ -10,8 +10,10 @@ A primeira edição cadastrada é **Bíblia Livre (BLIVRE), português do Brasil
 - Página de distribuição e formatos: https://ebible.org/details.php?id=porbr2018
 - Página de direitos autorais da distribuição: https://ebible.org/porbr2018/copyright.htm
 - Formato de integração preferido: USFM, com preferência pelo pacote simplificado USFM-S se ele preservar a estrutura de capítulos e versículos necessária ao leitor.
+- Edição Textus Receptus (`tr`): distribuição `porbr2018` no eBible.org.
+- Edição Nestle 1904 (`n4`): arquivos-fonte oficiais em `textos/f4/n4` no commit `a315a15e9f4d01883b62206fe441d57762f126b3` (versão do repositório 2025.1.0). Esta origem é distinta da distribuição `porbr2018`; não atribuir a ela o pacote TR.
 
-A página de distribuição identifica os autores, a edição Textus Receptus e a atualização de fonte em 28/11/2026. Antes de importar, confirmar novamente a licença e os metadados no arquivo efetivamente baixado.
+A página de distribuição identifica os autores, a edição Textus Receptus e a atualização de fonte em 28/11/2026. O repositório oficial identifica separadamente os diretórios `tr` e `n4` e publica a licença CC BY 3.0 Brasil em `LICENCA.md`. Antes de importar cada edição, confirmar novamente a licença e os metadados no arquivo efetivamente obtido.
 
 ## Regras de integridade
 
