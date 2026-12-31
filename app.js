@@ -61,6 +61,71 @@
     if (checkStatus) checkStatus.textContent = saved ? 'Checklist atualizado neste dispositivo.' : 'Não foi possível salvar o progresso local.';
   }));
 
+  // Read-only Bible edition catalog: metadata only; never fabricate or display verses.
+  const translationSelect = document.getElementById('bible-translation');
+  const catalogStatus = document.getElementById('bible-catalog-status');
+  const translationDetails = document.getElementById('translation-details');
+  const renderTranslationDetails = item => {
+    if (!translationDetails || !item) return;
+    const license = item.license?.name || 'Licença não informada';
+    const source = item.source?.distribution || item.source?.project || '';
+    const basis = item.newTestamentTextualBasis || item.edition || 'Base textual não informada';
+    translationDetails.replaceChildren();
+    const heading = document.createElement('strong');
+    heading.textContent = item.name + ' — ' + (item.edition || basis);
+    const basisLine = document.createElement('p');
+    basisLine.textContent = 'Base textual: ' + basis;
+    const licenseLine = document.createElement('p');
+    licenseLine.textContent = 'Licença: ' + license;
+    const stateLine = document.createElement('p');
+    stateLine.textContent = item.importStatus === 'imported-and-verified'
+      ? 'Corpus importado; a validação de leitura deve ser confirmada separadamente.'
+      : 'Metadados cadastrados. Texto integral ainda não importado; leitura de versículos indisponível.';
+    translationDetails.append(heading, basisLine, licenseLine, stateLine);
+    if (source) {
+      const link = document.createElement('a');
+      link.href = source;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Consultar origem da edição';
+      translationDetails.append(link);
+    }
+  };
+  if (translationSelect) {
+    fetch('./bible/catalog.json')
+      .then(response => {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      })
+      .then(catalog => {
+        if (!Array.isArray(catalog.translations) || catalog.translations.length === 0) {
+          throw new Error('Catálogo sem edições cadastradas');
+        }
+        translationSelect.replaceChildren();
+        catalog.translations.forEach(item => {
+          const option = document.createElement('option');
+          option.value = item.id;
+          option.textContent = item.name + ' — ' + (item.edition || item.newTestamentTextualBasis || item.id);
+          translationSelect.append(option);
+        });
+        translationSelect.disabled = false;
+        const selected = catalog.translations[0];
+        translationSelect.value = selected.id;
+        renderTranslationDetails(selected);
+        if (catalogStatus) catalogStatus.textContent = catalog.translations.length + ' edição(ões) cadastrada(s). O catálogo não contém o texto bíblico.';
+        translationSelect.addEventListener('change', () => {
+          const item = catalog.translations.find(entry => entry.id === translationSelect.value);
+          renderTranslationDetails(item);
+        });
+      })
+      .catch(error => {
+        console.warn('Não foi possível carregar o catálogo bíblico:', error);
+        translationSelect.disabled = true;
+        if (catalogStatus) catalogStatus.textContent = 'Não foi possível carregar o catálogo. Tente novamente quando estiver online.';
+        if (translationDetails) translationDetails.textContent = 'Informações das edições indisponíveis no momento.';
+      });
+  }
+
   // PWA installation: native prompt when available, clear platform guidance otherwise.
   const installButton = document.getElementById('install-app');
   const installStatus = document.getElementById('install-status');
