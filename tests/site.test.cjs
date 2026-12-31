@@ -418,3 +418,9 @@ test('Bible workspace rolls back unsaved history and note changes after storage 
   assert.ok(workspace.includes("as alterações não foram aplicadas."));
   assert.ok(workspace.includes('noteInput.value = previousRecord?.note ||'));
 });
+
+
+test('Bible note counter resets when changing translation edition', () => {
+  const workspace = read('bible/workspace.js');
+  assert.ok(workspace.includes("noteInput.value = ''; noteInput.disabled = true; updateNoteCounter();"));
+});
