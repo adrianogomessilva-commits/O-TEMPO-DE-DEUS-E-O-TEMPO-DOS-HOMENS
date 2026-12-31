@@ -5,7 +5,8 @@
   "description": "Site oficial e aplicativo de estudos da obra de Adriano Gomes da Silva.",
   "scripts": {
     "test": "node --test",
-    "validate:bible": "node scripts/validate-bible-catalog.cjs"
+    "validate:bible": "node scripts/validate-bible-catalog.cjs",
+    "validate:deployment": "node scripts/validate-deployment-readiness.cjs"
   },
   "engines": {
     "node": ">=20"
