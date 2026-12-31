@@ -259,6 +259,20 @@ test('Bible catalog validator accepts the current metadata and rejects unsafe im
   mixed.translations[0].newTestamentTextualBasis = mixed.translations[1].newTestamentTextualBasis;
   assert.ok(validateBibleCatalog(mixed, registry).some(message => message.includes('textual basis')));
 
+  const validImport = structuredClone(catalog);
+  const validRegistry = structuredClone(registry);
+  const imported = validImport.translations[0];
+  const importedRecord = validRegistry.translations.find(item => item.id === imported.id);
+  imported.importStatus = 'imported-and-verified';
+  imported.contentHash = 'a'.repeat(64);
+  imported.importedAt = '2026-12-31T00:00:00.000Z';
+  imported.source.version = 'fixture-source-v1';
+  imported.source.sha256 = 'b'.repeat(64);
+  importedRecord.status = 'imported-and-verified';
+  importedRecord.source_version = 'fixture-source-v1';
+  importedRecord.source_sha256 = 'b'.repeat(64);
+  assert.deepEqual(validateBibleCatalog(validImport, validRegistry), []);
+
   const badLicense = structuredClone(catalog);
   badLicense.translations[0].license.url = 'http://example.invalid/license';
   assert.ok(validateBibleCatalog(badLicense, registry).some(message => message.includes('HTTPS license URL')));
