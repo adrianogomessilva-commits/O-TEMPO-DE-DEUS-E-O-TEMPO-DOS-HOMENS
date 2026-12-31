@@ -1,10 +1,11 @@
-const CACHE_NAME = 'tempo-de-deus-shell-v4';
+const CACHE_NAME = 'tempo-de-deus-shell-v5';
 const APP_SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './manifest.webmanifest',
+  './bible/catalog.json',
   './icons/app-icon.svg'
 ];
 
