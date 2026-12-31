@@ -1,6 +1,6 @@
 # Hospedagem Cloudflare — preparação segura
 
-**Atualizado em 2026-12-31.** O repositório está pronto para uma checagem de pré-publicação automatizada, mas ainda não há um Worker ou projeto Pages dedicado a esta plataforma. Nenhum recurso novo foi criado e nenhum deploy foi iniciado.
+**Atualizado em 2026-12-31.** O repositório GitHub foi registrado com sucesso como conexão de origem no Workers Builds. A criação da configuração do Worker e o deploy de preview estão bloqueados pela falta de escopo OAuth para administrar tokens de API. Nenhum Worker foi criado e nenhum deploy foi iniciado.
 
 ## Decisão técnica
 
@@ -18,7 +18,7 @@ Não migrar nem reaproveitar projetos de outros produtos GENIALIDADE. A hospedag
 
 A conta acessível retornou seis projetos Pages: `genialidade-quantico-atomico`, `genialidade-system`, `genialidade-prata`, `era-do-gelo-cripto`, `genialidade-ai-portal` e `iceh`. Nenhum é dedicado a esta obra. O inventário de Workers retornou apenas `radar-global-collector-dev`, que não pertence a este site.
 
-Conclusão limitada à conta acessível no momento da consulta: não existe hospedagem dedicada identificada para O Tempo de Deus e o Tempo dos Homens.
+Conclusão limitada à conta acessível no momento da consulta: não existe hospedagem dedicada identificada para O Tempo de Deus e o Tempo dos Homens. A conexão de origem GitHub foi criada em 31/12/2026 (UUID `54237a03-cf36-4b6c-93d0-b3d6d9c52a01`) para o repositório `1519068304`; isso não cria nem publica um Worker.
 
 ## Parâmetros de publicação a confirmar
 
@@ -47,6 +47,17 @@ O comando `npm run validate:deployment` foi preparado para conferir:
 - aviso explícito se a capa oficial ainda não estiver no repositório.
 
 O workflow do GitHub Actions executa esse comando junto com testes do projeto e validação da proveniência bíblica. A aprovação do workflow não substitui revisão visual, teste real em Android/iOS, verificação offline ou revisão editorial.
+
+## Estado da integração GitHub / Cloudflare
+
+- Conexão de repositório registrada: `54237a03-cf36-4b6c-93d0-b3d6d9c52a01`.
+- Repositório GitHub: `adrianogomessilva-commits/O-TEMPO-DE-DEUS-E-O-TEMPO-DOS-HOMENS` (ID `1519068304`).
+- A consulta de tokens de build não encontrou tokens existentes.
+- A tentativa de consultar grupos de permissão para tokens foi recusada pelo OAuth atual: endpoint exige os escopos `API Tokens Read` ou `API Tokens Write`.
+- Sem um `build_token_uuid`, a API não permite criar a configuração Workers Builds; portanto, o Worker e o preview continuam pendentes.
+- Não foi solicitado nem armazenado segredo, não foi criado token e não foi iniciado build.
+
+**Próximo requisito:** habilitar uma conexão Cloudflare autorizada a administrar os tokens necessários, preferencialmente um token dedicado e de privilégio mínimo, ou concluir a etapa de credencial no painel Cloudflare. Não colar segredos no chat.
 
 ## Barreiras de segurança
 
