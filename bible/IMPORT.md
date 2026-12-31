@@ -57,3 +57,10 @@ O catálogo registra a tradução e sua proveniência. **O texto integral ainda 
 - [ ] Busca, favoritos e notas testados.
 - [ ] Leitura offline testada.
 - [ ] GitHub Actions aprovado para o commit da importação.
+
+
+## Formatos distintos das duas edições
+
+- **Textus Receptus (TR):** a distribuição eBible.org oferece pacote USFM. O validador `scripts/validate-bible-corpus.cjs` está limitado a essa edição e confere o pacote USFM original, seus 66 livros e 1.189 capítulos.
+- **Nestle 1904 (N4):** a fonte oficial fixada em `a315a15e9f4d01883b62206fe441d57762f126b3` está em `textos/f4/n4/*.txt`, no formato F4. Não é USFM. Ela não deve ser submetida ao validador USFM nem convertida silenciosamente. Um validador/importador F4 separado deverá preservar marcadores como `\\v`, `\\fn`, `\\added` e seus fechamentos.
+- As duas saídas compartilham o Antigo Testamento conforme a documentação do projeto BLIVRE, mas os respectivos Novos Testamentos permanecem distintos.
