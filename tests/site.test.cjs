@@ -434,3 +434,46 @@ test('Bible workspace refreshes local notes and lists when another browser tab c
   assert.ok(workspace.includes('Dados locais atualizados por outra aba deste navegador.'));
   assert.ok(workspace.includes('tempo-de-deus-bible-workspace-v1:'));
 });
+
+
+test('BLIVRE corpus validator checks archive provenance and all 66 USFM books and 1,189 chapters', () => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const crypto = require('node:crypto');
+  const { validateBibleCorpus, USFM_BOOK_CODES } = require('../scripts/validate-bible-corpus.cjs');
+  const books = JSON.parse(read('bible/books-pt-BR.json')).books;
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'blivre-corpus-'));
+  try {
+    const archive = Buffer.from('fixture-original-source-archive');
+    fs.writeFileSync(path.join(temp, 'source-original.zip'), archive);
+    const manifest = {
+      editionId: 'blivre-ptbr-tr',
+      sourceUrl: 'https://ebible.org/porbr2018/',
+      sourceVersion: 'fixture-2026-11-28',
+      licenseId: 'CC-BY-3.0-BR',
+      attribution: 'Bíblia Livre (BLIVRE), Diego Santos, Mario Sérgio e Marco Teles',
+      archiveFile: 'source-original.zip',
+      archiveSha256: crypto.createHash('sha256').update(archive).digest('hex')
+    };
+    fs.writeFileSync(path.join(temp, 'source-manifest.json'), JSON.stringify(manifest));
+    for (const book of books) {
+      const code = USFM_BOOK_CODES[book.id - 1];
+      const lines = ['\\id ' + code];
+      for (let chapter = 1; chapter <= book.chapters; chapter++) {
+        lines.push('\\c ' + chapter, '\\v 1 texto de teste');
+      }
+      fs.writeFileSync(path.join(temp, code + '.usfm'), lines.join('\n'), 'utf8');
+    }
+    const result = validateBibleCorpus({ corpusDirectory: temp, editionId: 'blivre-ptbr-tr' });
+    assert.equal(result.books, 66);
+    assert.equal(result.chapters, 1189);
+    assert.equal(result.verseMarkers, 1189);
+    assert.match(result.corpusSha256, /^[a-f0-9]{64}$/);
+    assert.match(result.archiveSha256, /^[a-f0-9]{64}$/);
+
+    fs.unlinkSync(path.join(temp, 'REV.usfm'));
+    assert.throws(() => validateBibleCorpus({ corpusDirectory: temp, editionId: 'blivre-ptbr-tr' }), /exactly 66|Missing USFM books/);
+  } finally {
+    fs.rmSync(temp, { recursive: true, force: true });
+  }
+});
