@@ -160,7 +160,7 @@ test('Bible section displays full BLIVRE attribution and license', () => {
   for (const credit of ['Diego Santos', 'Mario Sérgio', 'Marco Teles', 'fevereiro de 2018', 'Creative Commons Atribuição 3.0 Brasil', 'CC BY 3.0 BR']) {
     assert.ok(html.includes(credit), 'missing Bible credit: ' + credit);
   }
-  assert.ok(html.includes('textos bíblicos de terceiros'));
+  assert.ok(html.includes('Textos bíblicos de terceiros seguem suas respectivas licenças e atribuições.'));
 });
 
 
