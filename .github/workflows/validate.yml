@@ -24,3 +24,5 @@ jobs:
         run: npm test
       - name: Validate Bible catalog provenance and import state
         run: npm run validate:bible
+      - name: Validate static deployment readiness
+        run: npm run validate:deployment
