@@ -33,7 +33,7 @@ requireFile('manifest.webmanifest', 'PWA manifest');
 requireFile('service-worker.js', 'Service worker');
 
 const html = read('index.html');
-for (const match of html.matchAll(/<(?:script|link)\\b[^>]*?(?:src|href)=["']([^"']+)["'][^>]*>/gi)) {
+for (const match of html.matchAll(/<(?:script|link)\b[^>]*?(?:src|href)=["']([^"']+)["'][^>]*>/gi)) {
   const tag = match[0].slice(0, match[0].indexOf('>') + 1);
   if (/rel=["'](?:manifest|stylesheet)["']/i.test(tag) || /^<script/i.test(tag)) {
     const local = resolveLocalReference(match[1]);
@@ -51,7 +51,7 @@ for (const icon of manifest.icons || []) {
 }
 
 const sw = read('service-worker.js');
-const shellMatch = sw.match(/const APP_SHELL = \\[([\\s\\S]*?)\\];/);
+const shellMatch = sw.match(/const APP_SHELL = \[([\s\S]*?)\];/);
 if (!shellMatch) {
   errors.push('Could not inspect the service-worker app shell.');
 } else {
