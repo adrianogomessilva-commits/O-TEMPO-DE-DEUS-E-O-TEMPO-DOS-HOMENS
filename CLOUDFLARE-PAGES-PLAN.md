@@ -1,55 +1,70 @@
-# Cloudflare Pages — preparação segura
+# Hospedagem Cloudflare — preparação segura
 
-**Estado em 2026-12-31:** instruções preparadas; auditoria de leitura retornou seis projetos Pages na única conta acessível, nenhum correspondente a esta obra. Nenhum recurso foi criado e nenhum deploy foi iniciado.
+**Atualizado em 2026-12-31.** O repositório está pronto para uma checagem de pré-publicação automatizada, mas ainda não há um Worker ou projeto Pages dedicado a esta plataforma. Nenhum recurso novo foi criado e nenhum deploy foi iniciado.
 
-## Registro da consulta Cloudflare (31/12/2026)
+## Decisão técnica
 
-- Consulta autenticada: uma conta Cloudflare disponível.
-- Listagem: página 1, `per_page=10`; API informou `total_count=6` e `total_pages=1`.
-- Os seis nomes retornados não incluem `o-tempo-de-deus-e-o-tempo-dos-homens`.
-- Conclusão limitada ao inventário retornado: não foi encontrado projeto Pages dedicado para esta obra nessa conta na data da consulta.
-- Nenhuma configuração, integração GitHub, DNS, Worker, domínio, banco de dados ou deploy foi alterado.
+A aplicação atual é um site estático na raiz do repositório: `index.html`, CSS, JavaScript no navegador, manifesto PWA e Service Worker. Não há etapa de compilação nem dependências de runtime no servidor.
 
-## Aplicação atual
+Para um novo projeto, a direção recomendada pela documentação atual da Cloudflare é **Workers + Static Assets**, com conexão GitHub via Workers Builds. Isso permite entregar o site estático agora e acrescentar endpoints de servidor quando forem necessários, sem introduzir um framework ou backend prematuramente.
 
-O repositório contém um site estático na raiz (index.html), CSS e JavaScript do navegador, manifesto PWA e Service Worker. O workflow do GitHub Actions valida sintaxe e testes com Node.js 20. Isso não é, por si só, uma etapa de build de produção.
+- Documentação de Static Assets: https://developers.cloudflare.com/workers/static-assets/
+- Integração GitHub / Workers Builds: https://developers.cloudflare.com/workers/ci-cd/builds/
+- Deploy de site HTML estático: https://developers.cloudflare.com/workers/static-assets/get-started/
 
-## Configuração pretendida para uma futura conexão
+Não migrar nem reaproveitar projetos de outros produtos GENIALIDADE. A hospedagem deve ter identidade, repositório e ciclo de publicação próprios.
 
-| Campo | Valor pretendido |
+## Inventário Cloudflare consultado
+
+A conta acessível retornou seis projetos Pages: `genialidade-quantico-atomico`, `genialidade-system`, `genialidade-prata`, `era-do-gelo-cripto`, `genialidade-ai-portal` e `iceh`. Nenhum é dedicado a esta obra. O inventário de Workers retornou apenas `radar-global-collector-dev`, que não pertence a este site.
+
+Conclusão limitada à conta acessível no momento da consulta: não existe hospedagem dedicada identificada para O Tempo de Deus e o Tempo dos Homens.
+
+## Parâmetros de publicação a confirmar
+
+| Campo | Valor proposto |
 |---|---|
-| Projeto | o-tempo-de-deus-e-o-tempo-dos-homens |
-| Provedor | GitHub |
-| Repositório | adrianogomessilva-commits/O-TEMPO-DE-DEUS-E-O-TEMPO-DOS-HOMENS |
-| Framework preset | None |
-| Root directory | / (raiz do repositório) |
-| Build command | vazio / sem build |
-| Build output directory | . (raiz; onde está index.html) |
-| Production branch | main |
-| Preview branch | feat/site-app-foundation |
+| Nome do Worker | `o-tempo-de-deus-e-o-tempo-dos-homens` |
+| Repositório | `adrianogomessilva-commits/O-TEMPO-DE-DEUS-E-O-TEMPO-DOS-HOMENS` |
+| Diretório de assets | raiz do repositório |
+| Build command | nenhum |
+| Branch de produção | `main`, somente após aprovação |
+| Branch de preview inicial | `feat/site-app-foundation` |
+| URL inicial | subdomínio `workers.dev` atribuído pela Cloudflare |
+| Domínio personalizado | não configurado |
 
-A configuração acima é uma proposta técnica baseada na estrutura estática atual; deve ser conferida na tela de configuração do Pages antes de salvar. A raiz só pode ser publicada depois de revisar o conteúdo completo e incorporar a capa oficial aprovada.
+Os parâmetros são uma proposta, não configuração ativa. A integração GitHub deve ser configurada para que pushes da branch de desenvolvimento gerem apenas previews. A branch `main` não deve ser promovida automaticamente enquanto o PR #1 estiver em rascunho e a publicação de produção não tiver aprovação explícita.
+
+## Pré-publicação automatizada
+
+O comando `npm run validate:deployment` foi preparado para conferir:
+
+- presença do ponto de entrada e dos arquivos essenciais;
+- dependências locais de HTML, manifesto e ícones;
+- recursos listados no cache do Service Worker;
+- idioma e caminho inicial do manifesto PWA;
+- coerência básica do estado de importação do catálogo bíblico;
+- aviso explícito se a capa oficial ainda não estiver no repositório.
+
+O workflow do GitHub Actions executa esse comando junto com testes do projeto e validação da proveniência bíblica. A aprovação do workflow não substitui revisão visual, teste real em Android/iOS, verificação offline ou revisão editorial.
 
 ## Barreiras de segurança
 
-1. Não alterar a branch de produção main.
-2. Não habilitar deploy de produção automático enquanto o PR #1 estiver em rascunho e sem aprovação.
-3. Se for criado um projeto, restringir previews à branch de desenvolvimento e verificar a URL de preview antes de qualquer promoção.
-4. Não configurar domínio personalizado, DNS, variáveis secretas, Workers ou banco de dados sem necessidade comprovada e autorização.
-5. A aprovação do GitHub Actions valida o workflow de testes; não substitui revisão visual, teste real de instalação PWA, teste offline em dispositivos nem revisão editorial.
-6. A integração Git do Pages dispara deploys automáticos quando há pushes. Confirmar branch de produção e regras de preview antes de conectar.
+1. Preservar `main`; desenvolvimento continua na branch `feat/site-app-foundation`.
+2. Não conectar produção nem ativar publicação automática na branch `main` antes da aprovação do responsável.
+3. Não criar Worker, projeto Pages, DNS, domínio, banco de dados, segredos ou bindings sem autorização explícita.
+4. Não publicar a capa ausente como se estivesse presente; o placeholder deve continuar explícito até a inclusão do arquivo oficial aprovado.
+5. Não declarar a Bíblia disponível: as edições permanecem com estado `not-imported` até a ingestão real, conferência de licença, hashes e validação integral do corpus.
+6. O primeiro endereço deve ser um preview isolado; endereço de produção só depois de revisão e autorização específicas.
 
-## Critérios antes da publicação
+## Critérios para liberar o primeiro endereço
 
-- Capa oficial recebida e incorporada no caminho correto.
-- Links, navegação, leitor e avisos de conteúdo conferidos.
-- Instalação PWA testada em Android e iOS; comportamento offline verificado.
-- Biblioteca bíblica: somente marcar como disponível depois da importação do corpus, verificação de licença, hash, estrutura dos 66 livros e testes de integridade.
-- PR revisado e aprovado pelo responsável.
-- Produção explicitamente autorizada.
+- Pré-validação do repositório aprovada no GitHub Actions.
+- Preview ligado somente à branch de desenvolvimento.
+- Revisão visual da página e dos links.
+- Teste de instalação PWA em dispositivo real.
+- Teste de navegação e cache offline, sem alegar conteúdo bíblico offline ainda inexistente.
+- Capa oficial aprovada incluída ou decisão explícita de publicar a versão com placeholder.
+- Aprovação para criar o recurso Cloudflare e iniciar o deploy de preview.
 
-## Documentação Cloudflare
-
-- Deploy de HTML estático: https://developers.cloudflare.com/pages/framework-guides/deploy-anything/
-- Integração GitHub e previews: https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/
-- Configuração de build: https://developers.cloudflare.com/pages/configuration/build-configuration/
+**Estado atual:** preparação de código e documentação; sem hospedagem criada, sem URL pública e sem deploy.
