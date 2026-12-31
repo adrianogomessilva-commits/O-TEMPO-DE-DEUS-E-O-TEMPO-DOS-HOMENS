@@ -102,7 +102,8 @@ test('Bible section identifies BLIVRE and does not claim the full text is alread
   const bibleDocs = read('bible/README.md');
   assert.ok(html.includes('id="biblia"'));
   assert.ok(html.includes('Bíblia Livre'));
-  assert.ok(html.includes('O texto integral ainda não foi incorporado'));
+  assert.ok(html.includes('A fonte textual original F4 da Bíblia Livre'));
+  assert.ok(html.includes('validação estrutural integral e a conferência editorial continuam em andamento'));
   assert.ok(bibleDocs.includes('Creative Commons Atribuição'));
   assert.ok(bibleDocs.includes('Inglês, espanhol'));
   assert.ok(bibleDocs.includes('NÃO foi importado'));
