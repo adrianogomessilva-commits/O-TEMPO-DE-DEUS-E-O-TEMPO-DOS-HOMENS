@@ -7,5 +7,12 @@
   "display": "standalone",
   "background_color": "#050b18",
   "theme_color": "#071329",
-  "icons": []
+  "icons": [
+    {
+      "src": "./icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
