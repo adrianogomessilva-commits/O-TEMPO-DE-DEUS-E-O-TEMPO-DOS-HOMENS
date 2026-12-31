@@ -35,3 +35,13 @@ test('app supports install prompt and service worker registration', () => {
   assert.match(app, /beforeinstallprompt/);
   assert.match(app, /serviceWorker\.register/);
 });
+
+test('study notebook is present and stores notes locally', () => {
+  const html = read('index.html');
+  const app = read('app.js');
+  assert.match(html, /id="caderno"/);
+  assert.match(html, /id="research-question"/);
+  assert.match(html, /data-check="source"/);
+  assert.match(app, /tempo-de-deus-notebook-v1/);
+  assert.match(app, /localStorage\.setItem/);
+});
