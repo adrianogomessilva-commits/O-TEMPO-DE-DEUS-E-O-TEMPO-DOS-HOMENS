@@ -15,6 +15,18 @@ A primeira edição cadastrada é **Bíblia Livre (BLIVRE), português do Brasil
 
 A página de distribuição identifica os autores, a edição Textus Receptus e a atualização de fonte em 28/11/2026. O repositório oficial identifica separadamente os diretórios `tr` e `n4` e publica a licença CC BY 3.0 Brasil em `LICENCA.md`. Antes de importar cada edição, confirmar novamente a licença e os metadados no arquivo efetivamente obtido.
 
+## Validador estrutural antes da importação
+
+O script `scripts/validate-bible-corpus.cjs` cria uma barreira automatizada antes de qualquer integração com o leitor. Ele recebe uma pasta de corpus e um ID explícito de edição:
+
+```bash
+npm run validate:bible-corpus -- ./caminho/para/blivre-tr blivre-ptbr-tr
+```
+
+A pasta deve conter o arquivo original da distribuição, os arquivos USFM/SFM e um `source-manifest.json` com `editionId`, `sourceUrl`, `sourceVersion`, `licenseId`, `attribution`, `archiveFile` e `archiveSha256`. O validador confirma que a edição, URL e licença correspondem ao catálogo; verifica o hash do arquivo original; exige 66 arquivos de livros, códigos USFM conhecidos, 1.189 capítulos completos e marcadores de versículos em todos os capítulos; e calcula um hash determinístico do corpus.
+
+O validador não altera o catálogo, não publica o texto e não marca uma edição como importada. Os testes usam apenas um corpus artificial de fixture para verificar o próprio validador; isso não é conteúdo bíblico real e não deve ser distribuído como tal.
+
 ## Regras de integridade
 
 1. Baixar o pacote diretamente da página oficial de distribuição; não copiar de repositórios espelho.
@@ -23,7 +35,7 @@ A página de distribuição identifica os autores, a edição Textus Receptus e 
 4. Preservar os identificadores USFM de livro, capítulo e versículo.
 5. Não normalizar pontuação, ortografia, notas ou texto sem documentar a transformação.
 6. Validar os 66 livros e a quantidade de capítulos e versículos contra a distribuição oficial.
-7. Conferir amostras de início, meio e fim de cada livro e testar acentos, caracteres especiais e versículos com sufixos.
+7. Executar o validador estrutural e conferir amostras de início, meio e fim de cada livro; testar acentos, caracteres especiais e versículos com sufixos.
 8. Gerar o índice de pesquisa a partir do texto validado, sem substituir o arquivo-fonte.
 9. Incluir a atribuição e o URI da licença na interface e junto a qualquer pacote distribuído.
 10. Manter outras edições e idiomas em identificadores separados.
@@ -37,6 +49,8 @@ O catálogo registra a tradução e sua proveniência. **O texto integral ainda 
 - [ ] Pacote oficial baixado e arquivado sem alteração.
 - [ ] Licença da cópia exata confirmada.
 - [ ] SHA-256 e metadados registrados.
+- [ ] Arquivo original e manifesto de proveniência preservados e verificados.
+- [ ] Validador estrutural aprovado para a edição correta.
 - [ ] 66 livros conferidos.
 - [ ] Capítulos e versículos conferidos.
 - [ ] Leitor testado com teclado, leitor de tela e telas pequenas.
