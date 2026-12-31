@@ -51,9 +51,10 @@ A notação simbólica histórica **P = 0, A = 0, F = 0** e a frase **“Tudo é
 - Área pessoal permite favoritos, destaques, anotações e histórico por edição, armazenados localmente no dispositivo. Pesquisa por palavras e sincronização entre dispositivos permanecem desativadas até existir corpus licenciado e infraestrutura de sincronização validada.
 - O catálogo, a estrutura de referências e os arquivos básicos da interface entram no cache do PWA; isso não significa que o texto bíblico esteja disponível offline.
 - Capa oficial ainda aguarda inclusão do arquivo original aprovado.
-- Não há projeto Cloudflare Pages dedicado identificado na consulta dos seis projetos listados; nenhum projeto foi criado e nenhum deploy foi iniciado.
+- Nenhum recurso Cloudflare dedicado a esta plataforma foi encontrado na conta consultada. A hospedagem planejada foi atualizada para Workers Static Assets; nenhum Worker foi criado e nenhum deploy foi iniciado.
+- Pré-validação de hospedagem disponível por `npm run validate:deployment`, integrada ao GitHub Actions. O comando verifica arquivos essenciais, dependências locais, manifesto PWA, cache do Service Worker e estado do catálogo bíblico.
 
-O desenvolvimento continua em branch própria, mantendo publicação em produção desativada até revisão, testes e autorização.
+O desenvolvimento continua em branch própria, mantendo publicação em produção desativada até revisão, testes e autorização. O plano de hospedagem está documentado em `CLOUDFLARE-PAGES-PLAN.md` (direção atual: Workers Static Assets).
 
 
 ## Biblioteca bíblica: recursos implementados e limites
