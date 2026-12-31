@@ -130,8 +130,9 @@
             <div class="bible-backup-tools" aria-label="Backup da biblioteca pessoal">
               <button class="gold-button" id="export-bible-data" type="button">Exportar meus dados</button>
               <label for="import-bible-file">Importar backup JSON</label>
-              <input id="import-bible-file" type="file" accept="application/json,.json">
-              <small>O backup reúne anotações, favoritos, marcações e histórico desta edição. A importação combina os registros e substitui apenas referências repetidas.</small>
+              <input id="import-bible-file" type="file" accept="application/json,.json" aria-describedby="bible-backup-help">
+              <small id="bible-backup-help">O backup reúne anotações, favoritos, marcações e histórico desta edição. A importação combina os registros e substitui apenas referências repetidas.</small>
+              <p class="backup-privacy" role="note">Privacidade: o arquivo pode conter suas anotações pessoais. Ele não é criptografado pelo aplicativo; guarde-o em local privado e não o compartilhe publicamente.</p>
             </div>
           </div>
           <div class="workspace-card">
