@@ -45,6 +45,7 @@ function validateBibleCatalog(catalog, registry) {
     if (typeof item.attribution !== 'string' || item.attribution.trim().length < 20) add(id + ': missing attribution');
     if (typeof item.newTestamentTextualBasis !== 'string' || !item.newTestamentTextualBasis.trim()) add(id + ': missing New Testament textual basis');
     if (item.license?.spdxLikeId !== record.license) add(id + ': catalog and registry license mismatch');
+    if (item.newTestamentTextualBasis !== record.new_testament_textual_basis) add(id + ': textual basis mismatch between catalog and registry');
     if (item.license?.url !== record.license_url) add(id + ': catalog and registry license URL mismatch');
     if (item.source?.project !== record.source_repository) add(id + ': catalog and registry source repository mismatch');
     if (item.source?.distribution !== record.distribution_source) add(id + ': catalog and registry distribution source mismatch');
