@@ -361,6 +361,15 @@ test('F4 reader validates the pinned source manifest before fetching books', () 
   assert.ok(reader.includes("seen.has(e.file)"));
 });
 
+test('Bible text search stops at 100 results and reports whether all books were scanned', () => {
+  const reader = read('bible/reader-ui.js');
+  assert.ok(reader.includes('if(results.length>=100){limitReached=true;break;}'));
+  assert.ok(reader.includes('100-results.length'));
+  assert.ok(reader.includes('Pesquisa interrompida após '+"'+scanned+'"+' de 66 livros; pode haver mais resultados.'));
+  assert.ok(reader.includes('Pesquisa concluída nos 66 livros.'));
+  assert.ok(!reader.includes('shown.length'));
+});
+
 test('offline Bible download confirms service-worker control and all 66 cached F4 files', () => {
   const reader = read('bible/reader-ui.js');
   const manifest = JSON.parse(read('bible/source-manifest.json'));
