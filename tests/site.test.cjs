@@ -223,7 +223,7 @@ test('Bible edition selector loads catalog metadata without pretending verses ar
 test('service worker precaches Bible edition metadata for offline catalog access', () => {
   const sw = read('service-worker.js');
   assert.ok(sw.includes("'./bible/catalog.json'"));
-  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v7'"));
+  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v8'"));
   assert.ok(sw.includes('cache.addAll(APP_SHELL)'));
 });
 
@@ -321,7 +321,7 @@ test('Bible workspace provides reference lookup, local favorites, highlights, no
 
 test('service worker caches only the Bible reference structure and workspace module, not unverified Bible text', () => {
   const sw = read('service-worker.js');
-  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v7'"));
+  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v8'"));
   assert.ok(sw.includes("'./bible/books-pt-BR.json'"));
   assert.ok(sw.includes("'./bible/workspace.js'"));
   assert.ok(sw.includes("'./bible/reference-parser.js'"));
@@ -362,7 +362,7 @@ test('Bible reference parser and workspace syntax are checked in CI and parser i
   const sw = read('service-worker.js');
   assert.ok(workflow.includes('node --check bible/reference-parser.js'));
   assert.ok(workflow.includes('node --check bible/workspace.js'));
-  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v7'"));
+  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v8'"));
   assert.ok(sw.includes("'./bible/reference-parser.js'"));
 });
 
@@ -393,4 +393,17 @@ test('Bible workspace validates and sanitizes local records before rendering', (
   assert.ok(workspace.includes('item.note.slice(0, 10000)'));
   assert.ok(workspace.includes('.filter(isValidReference)'));
   assert.ok(workspace.includes('.slice(0, 30)'));
+});
+
+
+test('Bible personal notes expose and enforce the 10,000-character limit', () => {
+  const html = read('index.html');
+  const workspace = read('bible/workspace.js');
+  assert.ok(html.includes('maxlength="10000"'));
+  assert.ok(html.includes('aria-describedby="bible-note-counter"'));
+  assert.ok(html.includes('id="bible-note-counter"'));
+  assert.ok(workspace.includes('const MAX_NOTE_LENGTH = 10000'));
+  assert.ok(workspace.includes("noteInput.addEventListener('input', updateNoteCounter)"));
+  assert.ok(workspace.includes('noteInput.value.slice(0, MAX_NOTE_LENGTH)'));
+  assert.ok(workspace.includes("toLocaleString('pt-BR')"));
 });
