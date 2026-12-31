@@ -125,3 +125,18 @@ test('site provides a keyboard skip link and reduced-motion support', () => {
   assert.ok(css.includes(':focus-visible'));
   assert.ok(css.includes('prefers-reduced-motion:reduce'));
 });
+
+
+test('study notebook automatically saves edited questions and study dimension', () => {
+  const app = read('app.js');
+  assert.ok(app.includes("question?.addEventListener('input', saveNotebookAutomatically)"));
+  assert.ok(app.includes("dimension?.addEventListener('change', saveNotebookAutomatically)"));
+  assert.ok(app.includes('Alterações salvas automaticamente neste dispositivo.'));
+});
+
+test('all in-page navigation targets exist', () => {
+  const html = read('index.html');
+  const ids = new Set([...html.matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]));
+  const targets = [...html.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
+  for (const target of targets) assert.ok(ids.has(target), 'missing in-page target: #' + target);
+});
