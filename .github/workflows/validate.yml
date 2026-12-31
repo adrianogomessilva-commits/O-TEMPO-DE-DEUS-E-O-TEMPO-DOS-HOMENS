@@ -19,6 +19,8 @@ jobs:
           node --check app.js
           node --check bible/reference-parser.js
           node --check bible/workspace.js
+          node --check bible/f4-reader.js
+          node --check bible/reader-ui.js
           node --check scripts/validate-bible-corpus.cjs
           node --check service-worker.js
       - name: Run project tests

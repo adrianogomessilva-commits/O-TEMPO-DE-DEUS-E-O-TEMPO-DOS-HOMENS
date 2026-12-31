@@ -215,7 +215,7 @@ test('Bible edition selector loads catalog metadata without pretending verses ar
   assert.ok(html.includes('id="bible-catalog-status"'));
   assert.ok(app.includes("fetch('./bible/catalog.json')"));
   assert.ok(app.includes('renderTranslationDetails'));
-  assert.ok(app.includes('Texto integral ainda não importado'));
+  assert.ok(app.includes('Texto original F4 disponível'));
   assert.ok(app.includes('entry.id === translationSelect.value'));
   assert.equal(catalog.translations.every(item => item.importStatus === 'not-imported'), true);
   assert.ok(!app.includes('innerHTML = item.'));
@@ -224,7 +224,7 @@ test('Bible edition selector loads catalog metadata without pretending verses ar
 test('service worker precaches Bible edition metadata for offline catalog access', () => {
   const sw = read('service-worker.js');
   assert.ok(sw.includes("'./bible/catalog.json'"));
-  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v9'"));
+  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v10'"));
   assert.ok(sw.includes('cache.addAll(APP_SHELL)'));
 });
 
@@ -236,7 +236,7 @@ test('Bible library reports browser connectivity without claiming offline Bible 
   assert.ok(app.includes("window.addEventListener('online', updateConnectionStatus)"));
   assert.ok(app.includes("window.addEventListener('offline', updateConnectionStatus)"));
   assert.ok(app.includes('navigator.onLine'));
-  assert.ok(app.includes('o texto integral da Bíblia ainda não está disponível para leitura offline'));
+  assert.ok(app.includes('os livros bíblicos já baixados neste dispositivo continuam disponíveis'));
   assert.ok(app.includes("connectionStatus.dataset.connection = 'offline'"));
   assert.ok(app.includes("connectionStatus.dataset.connection = 'online'"));
 });
@@ -315,24 +315,35 @@ test('Bible workspace provides reference lookup, local favorites, highlights, no
   assert.ok(workspace.includes('item.favorite'));
   assert.ok(workspace.includes('item.highlight'));
   assert.ok(workspace.includes('note: noteInput.value.trim()'));
-  assert.ok(html.includes('Pesquisa textual indisponível'));
+  assert.ok(html.includes('Pesquisar nos 66 livros'));
+  assert.ok(html.includes('id="download-bible-offline"'));
+  assert.ok(html.includes('src="./bible/f4-reader.js"'));
+  assert.ok(html.includes('src="./bible/reader-ui.js"'));
+  assert.ok(workspace.includes('bible:reference-selected'));
   assert.ok(html.includes('Sincronização entre dispositivos ainda não está conectada'));
   assert.ok(workspace.includes('O texto do versículo não está carregado'));
 });
 
-test('service worker caches only the Bible reference structure and workspace module, not unverified Bible text', () => {
+test('service worker caches the app shell and only the pinned BLIVRE TR F4 source for offline reading', () => {
   const sw = read('service-worker.js');
   assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v9'"));
   assert.ok(sw.includes("'./bible/books-pt-BR.json'"));
   assert.ok(sw.includes("'./bible/workspace.js'"));
   assert.ok(sw.includes("'./bible/reference-parser.js'"));
   assert.ok(sw.includes("'./bible/catalog.json'"));
+  assert.ok(sw.includes("'./bible/f4-reader.js'"));
+  assert.ok(sw.includes("'./bible/source-manifest.json'"));
+  assert.ok(sw.includes("https://raw.githubusercontent.com"));
+  assert.ok(sw.includes('a315a15e9f4d01883b62206fe441d57762f126b3'));
+  assert.ok(sw.includes("response.type === 'cors'"));
 });
 
 
 test('CI workflow syntax-checks the integrated Bible workspace module', () => {
   const workflow = read('.github/workflows/validate.yml');
   assert.ok(workflow.includes('node --check bible/workspace.js'));
+  assert.ok(workflow.includes('node --check bible/f4-reader.js'));
+  assert.ok(workflow.includes('node --check bible/reader-ui.js'));
   assert.ok(workflow.includes('npm test'));
   assert.ok(workflow.includes('npm run validate:bible'));
 });
