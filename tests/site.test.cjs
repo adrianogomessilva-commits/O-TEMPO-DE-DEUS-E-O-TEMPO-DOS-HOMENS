@@ -82,3 +82,15 @@ test('PWA manifest declares an install icon that exists', () => {
   assert.ok(manifest.icons.some(icon => icon.src === './icons/app-icon.svg'));
   assert.ok(read('icons/app-icon.svg').includes('<svg'));
 });
+
+
+test('Bible section identifies BLIVRE and does not claim the full text is already installed', () => {
+  const html = read('index.html');
+  const bibleDocs = read('bible/README.md');
+  assert.ok(html.includes('id="biblia"'));
+  assert.ok(html.includes('Bíblia Livre'));
+  assert.ok(html.includes('O texto integral ainda não foi incorporado'));
+  assert.ok(bibleDocs.includes('Creative Commons Atribuição'));
+  assert.ok(bibleDocs.includes('Outras línguas'));
+  assert.ok(bibleDocs.includes('NÃO foi importado'));
+});
