@@ -2,20 +2,21 @@
 
 **Um momento finito e um momento infinito**
 
-Obra editorial, educacional e digital da área **ARTES**, integrante da **GENIALIDADE PRODUÇÕES**.
+Plataforma digital **O Tempo de Deus e o Tempo dos Homens**, com site e aplicativo próprios. A obra literária homônima é apenas uma amostra editorial catalogada em **GENIALIDADE PRODUÇÕES → ARTES**.
 
 - **Autor:** Adriano Gomes da Silva
 - **Ano da edição de desenvolvimento:** 2026
 - **Créditos bíblicos:** Bíblia Livre (BLIVRE), Diego Santos, Mario Sérgio e Marco Teles, fevereiro de 2018, CC BY 3.0 Brasil. A atribuição integral consta em `bible/README.md` e na seção Bíblia do site.
 - **Frase conceitual:** Deus revelando o oculto e o escondido
 
-## Produtos do projeto
+## Identidade e escopo da plataforma
 
-1. **Livro** — obra principal, com preservação das ideias e textos autorais.
-2. **Site oficial** — apresentação da obra, autor, editora, fundamentos e conteúdos.
-3. **Aplicativo** — ambiente interativo de leitura, estudo, reflexão e exploração dos temas.
+- **Nome do site:** O Tempo de Deus e o Tempo dos Homens.
+- **Nome do aplicativo:** O Tempo de Deus e o Tempo dos Homens.
+- **GENIALIDADE PRODUÇÕES:** organização à qual a obra literária de demonstração está vinculada.
+- **ARTES:** contém somente a amostra editorial — o livro homônimo — catalogada em GENIALIDADE PRODUÇÕES → ARTES.
 
-A obra está catalogada em **GENIALIDADE PRODUÇÕES → ARTES**. O site e o aplicativo são experiências digitais vinculadas a essa área; não constituem uma editora ou selo independente.
+O site e o aplicativo são a plataforma digital mais ampla. Seu escopo inclui Bíblia e biblioteca de traduções, livros e publicações, estudos e conteúdos, Artes e outras áreas e funcionalidades. O livro é uma amostra de conteúdo, não o limite nem o nome institucional da plataforma.
 
 ## Identidade visual
 
@@ -41,10 +42,10 @@ A notação simbólica histórica **P = 0, A = 0, F = 0** e a frase **“Tudo é
 
 ## Estado do desenvolvimento — 31/12/2026
 
-- Site responsivo e base PWA em desenvolvimento na branch `feat/site-app-foundation`.
+- Site responsivo e base PWA da plataforma em desenvolvimento na branch `feat/site-app-foundation`.
 - PR #1 permanece aberto como rascunho; a branch `main` não foi alterada.
 - GitHub Actions #57 e #58 concluídas com sucesso para o commit `c209e42`.
-- Biblioteca BLIVRE cadastrada com créditos e licença; o corpus bíblico integral ainda não foi importado.
+- Módulo inicial da biblioteca bíblica BLIVRE cadastrado com créditos e licença; o corpus bíblico integral ainda não foi importado.
 - Capa oficial ainda aguarda inclusão do arquivo original aprovado.
 - Não há projeto Cloudflare Pages dedicado identificado na consulta dos seis projetos listados; nenhum projeto foi criado e nenhum deploy foi iniciado.
 
