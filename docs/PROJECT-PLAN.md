@@ -24,7 +24,7 @@ O site e o aplicativo formam uma única plataforma digital, com áreas integrada
 ## Bíblia e multilíngue
 
 - Primeira tradução cadastrada: Bíblia Livre (BLIVRE), português brasileiro, edição Textus Receptus.
-- A variante Nestle 1904 permanece identificada separadamente; nunca misturar textos ou metadados de edições distintas.
+- A variante Nestle 1904 permanece identificada separadamente; sua origem está fixada no repositório BLIVRE, diretório `textos/f4/n4`, commit `a315a15e9f4d01883b62206fe441d57762f126b3` (versão 2025.1.0). A distribuição `porbr2018` do eBible.org é a origem registrada para Textus Receptus. Nunca misturar textos ou metadados de edições distintas.
 - O catálogo atual registra proveniência e licença, mas **não significa que o corpus integral esteja importado**.
 - Antes de ativar a leitura: obter o pacote oficial, preservar o original, confirmar a licença da cópia exata, registrar SHA-256 e versão, validar os 66 livros e conferir capítulos, versículos, codificação e navegação.
 - Inglês, espanhol e outros idiomas serão adicionados como traduções independentes, após verificação de fonte e direitos.
@@ -53,8 +53,8 @@ O site e o aplicativo formam uma única plataforma digital, com áreas integrada
 
 - Fundação visual responsiva, manifesto PWA, Service Worker, caderno local e catálogo de traduções estão na branch `feat/site-app-foundation`.
 - PR #1 está aberto como rascunho; `main` permanece preservada.
-- GitHub Actions #84 terminou com sucesso: validação de sintaxe JavaScript e testes automatizados.
-- O texto integral da BLIVRE ainda não foi importado; leitor bíblico funcional, pesquisa e leitura offline do corpus permanecem pendentes.
+- GitHub Actions #91 terminou com sucesso para a correção autoral. Após o ajuste da proveniência das edições BLIVRE, as execuções de validação dos commits intermediários tiveram uma falha esperada de teste de metadados desatualizado; o commit final `24a1635bb87273a9fcd088b3102c89e05458e7ab` passou nas execuções #52984425196 e #52984436866.
+- O texto integral da BLIVRE ainda não foi importado; leitor bíblico funcional, pesquisa e leitura offline do corpus permanecem pendentes. A proveniência TR/N4 foi separada e testada, mas o corpus, hashes e contagens canônicas ainda precisam ser obtidos e validados.
 - A imagem original da capa aprovada ainda precisa ser incorporada em `assets/capa-oficial.jpg`.
 - Nenhum projeto Cloudflare Pages dedicado foi identificado na auditoria registrada; nenhum deploy foi iniciado.
 
