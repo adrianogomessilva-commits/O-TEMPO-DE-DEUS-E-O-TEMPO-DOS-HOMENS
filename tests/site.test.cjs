@@ -45,3 +45,19 @@ test('study notebook is present and stores notes locally', () => {
   assert.match(app, /tempo-de-deus-notebook-v1/);
   assert.match(app, /localStorage\.setItem/);
 });
+
+test('installation guidance supports native prompt and manual mobile steps', () => {
+  const html = read('index.html');
+  const app = read('app.js');
+  assert.match(html, /id="install-app"/);
+  assert.match(html, /Adicionar à Tela de Início/);
+  assert.match(html, /Instalar app/);
+  assert.match(app, /beforeinstallprompt/);
+  assert.match(app, /display-mode: standalone/);
+});
+
+test('PWA manifest declares an install icon that exists', () => {
+  const manifest = JSON.parse(read('manifest.webmanifest'));
+  assert.ok(manifest.icons.some(icon => icon.src === './icons/app-icon.svg'));
+  assert.match(read('icons/app-icon.svg'), /<svg/);
+});
