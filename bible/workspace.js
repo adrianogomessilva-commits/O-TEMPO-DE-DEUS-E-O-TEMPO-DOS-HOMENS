@@ -11,6 +11,7 @@
   const noteInput = document.getElementById('bible-personal-note');
   const noteCounter = document.getElementById('bible-note-counter');
   const MAX_NOTE_LENGTH = 10000;
+  const MAX_RECORDS = 5000;
   const updateNoteCounter = () => {
     if (noteCounter && noteInput) noteCounter.textContent = noteInput.value.length.toLocaleString('pt-BR') + ' / 10.000 caracteres';
   };
@@ -55,7 +56,8 @@
         }
       } else {
         if (isPlainObject(parsed.records)) {
-          for (const [key, item] of Object.entries(parsed.records)) {
+          const storedEntries = Object.entries(parsed.records);
+          for (const [key, item] of storedEntries.slice(0, MAX_RECORDS)) {
             if (!isPlainObject(item) || !isValidReference(item) || key !== referenceKey(item)) continue;
             const note = typeof item.note === 'string' ? item.note.slice(0, 10000) : '';
             const favorite = item.favorite === true;
@@ -64,6 +66,9 @@
               records[key] = { bookId: item.bookId, chapter: item.chapter, verse: item.verse || null, note, favorite, highlight,
                 ...(typeof item.updatedAt === 'string' ? { updatedAt: item.updatedAt } : {}) };
             }
+          }
+          if (storedEntries.length > MAX_RECORDS && personalStatus) {
+            personalStatus.textContent = 'O armazenamento excede 5.000 registros; somente os primeiros 5.000 foram carregados.';
           }
         }
         if (Array.isArray(parsed.history)) {
@@ -180,6 +185,10 @@
     noteInput.value = noteInput.value.slice(0, MAX_NOTE_LENGTH);
     updateNoteCounter();
     const previousRecord = records[key];
+    if (!previousRecord && Object.keys(records).length >= MAX_RECORDS) {
+      if (personalStatus) personalStatus.textContent = 'Limite de 5.000 referências pessoais atingido. Exporte um backup antes de remover ou reorganizar registros.';
+      return;
+    }
     const record = { ...current, note: noteInput.value.trim(), favorite: favoriteInput.checked, highlight: highlightInput.checked, updatedAt: new Date().toISOString() };
     if (!record.note && !record.favorite && !record.highlight) delete records[key];
     else records[key] = record;
@@ -265,9 +274,13 @@
         bookId: item.bookId, chapter: item.chapter, verse: item.verse || null
       }));
       if (!window.confirm('Importar este backup para a edição atual? Os registros serão combinados; referências repetidas serão substituídas pelos dados importados.')) return;
+      const mergedRecords = { ...records, ...importedRecords };
+      if (Object.keys(mergedRecords).length > MAX_RECORDS) {
+        throw new Error('A combinação ultrapassaria o limite de 5.000 registros. Exporte os dados e reduza o conjunto antes de importar.');
+      }
       const previousRecords = records;
       const previousHistory = history;
-      records = { ...records, ...importedRecords };
+      records = mergedRecords;
       history = [...importedHistory, ...history]
         .filter((item, index, all) => all.findIndex(other => referenceKey(other) === referenceKey(item)) === index)
         .slice(0, 30);
