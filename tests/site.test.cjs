@@ -324,3 +324,11 @@ test('service worker caches only the Bible reference structure and workspace mod
   assert.ok(sw.includes("'./bible/workspace.js'"));
   assert.ok(sw.includes("'./bible/catalog.json'"));
 });
+
+
+test('CI workflow syntax-checks the integrated Bible workspace module', () => {
+  const workflow = read('.github/workflows/validate.yml');
+  assert.ok(workflow.includes('node --check bible/workspace.js'));
+  assert.ok(workflow.includes('npm test'));
+  assert.ok(workflow.includes('npm run validate:bible'));
+});
