@@ -21,10 +21,15 @@
     .replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9]/g, '');
   function resolveReference(input, books) {
     const value = normalize(input);
+    const explicitJob = /^jó(?:\\s|\\d|:)/i.test(String(input).trim());
     const candidates = [];
     for (const book of books || []) {
       const names = [book.name, ...(aliases[book.id] || [])];
-      for (const name of names) candidates.push({ book, alias: normalize(name) });
+      for (const name of names) {
+        const alias = normalize(name);
+        if (book.id === 18 && alias === 'jo' && !explicitJob) continue;
+        candidates.push({ book, alias });
+      }
     }
     candidates.sort((a, b) => b.alias.length - a.alias.length);
     for (const candidate of candidates) {
