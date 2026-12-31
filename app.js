@@ -2,7 +2,6 @@
 (() => {
   'use strict';
 
-  const installKey = 'tempo-de-deus-install-dismissed';
   const notebookKey = 'tempo-de-deus-notebook-v1';
   let deferredInstallPrompt = null;
 
@@ -53,45 +52,52 @@
     if (checkStatus) checkStatus.textContent = saved ? 'Checklist atualizado neste dispositivo.' : 'Não foi possível salvar o progresso local.';
   }));
 
-  // Offer installation when the browser supports the PWA install prompt.
+  // PWA installation: native prompt when available, clear platform guidance otherwise.
+  const installButton = document.getElementById('install-app');
+  const installStatus = document.getElementById('install-status');
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (isStandalone && installStatus) installStatus.textContent = 'O aplicativo já está instalado neste dispositivo.';
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
     deferredInstallPrompt = event;
-    if (localStorage.getItem(installKey) === '1') return;
-
-    let button = document.getElementById('install-app');
-    if (!button) {
-      button = document.createElement('button');
-      button.id = 'install-app';
-      button.type = 'button';
-      button.className = 'install-button';
-      button.textContent = 'Instalar aplicativo';
-      button.setAttribute('aria-label', 'Instalar aplicativo O Tempo de Deus e o Tempo dos Homens');
-      document.querySelector('.topbar')?.append(button);
-    }
-    button.hidden = false;
-    button.addEventListener('click', async () => {
-      if (!deferredInstallPrompt) return;
-      button.disabled = true;
-      try {
-        await deferredInstallPrompt.prompt();
-        const choice = await deferredInstallPrompt.userChoice;
-        if (choice?.outcome === 'accepted') button.textContent = 'Aplicativo instalado';
-        else button.disabled = false;
-      } catch (error) {
-        console.warn('A instalação não foi concluída:', error);
-        button.disabled = false;
-      } finally {
-        deferredInstallPrompt = null;
+    if (installButton) installButton.hidden = false;
+    if (installStatus) installStatus.textContent = 'Aplicativo pronto para instalação. Toque no botão acima.';
+  });
+  installButton?.addEventListener('click', async () => {
+    if (!deferredInstallPrompt) {
+      const ua = navigator.userAgent || '';
+      const isIOS = /iphone|ipad|ipod/i.test(ua);
+      const isAndroid = /android/i.test(ua);
+      if (installStatus) {
+        installStatus.textContent = isIOS
+          ? 'No Safari: toque em Compartilhar e escolha “Adicionar à Tela de Início”.'
+          : isAndroid
+            ? 'No Chrome: abra o menu ⋮ e escolha “Instalar app” ou “Adicionar à tela inicial”.'
+            : 'No Chrome ou Edge: procure “Instalar” no menu do navegador ou na barra de endereço.';
       }
-    }, { once: true });
+      document.querySelector('.install-help')?.setAttribute('open', '');
+      return;
+    }
+    installButton.disabled = true;
+    try {
+      await deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (installStatus) installStatus.textContent = choice?.outcome === 'accepted'
+        ? 'Instalação aceita. Procure o aplicativo na tela inicial.'
+        : 'Instalação não concluída. Você pode tentar novamente pelo menu do navegador.';
+    } catch (error) {
+      console.warn('A instalação não foi concluída:', error);
+      if (installStatus) installStatus.textContent = 'Não foi possível abrir a instalação. Use as instruções manuais.';
+    } finally {
+      deferredInstallPrompt = null;
+      installButton.disabled = false;
+    }
   });
 
   window.addEventListener('appinstalled', () => {
     const button = document.getElementById('install-app');
-    if (button) {
-      button.textContent = 'Aplicativo instalado';
-      button.disabled = true;
-    }
+    if (button) { button.textContent = 'Aplicativo instalado'; button.disabled = true; }
+    const status = document.getElementById('install-status');
+    if (status) status.textContent = 'O aplicativo foi instalado neste dispositivo.';
   });
 })();
