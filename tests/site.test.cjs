@@ -129,6 +129,7 @@ test('Bible catalog and translation registry use matching stable edition IDs', (
   assert.equal(tr.newTestamentTextualBasis, 'Textus Receptus');
   assert.equal(n4.newTestamentTextualBasis, 'Nestle 1904 (texto crítico)');
   assert.ok(n4.source.distribution.includes('/textos/f4/n4'));
+  assert.equal(n4.source.formatTarget, 'F4');
   assert.equal(n4.source.version, '2025.1.0 (Git commit a315a15e9f4d01883b62206fe441d57762f126b3)');
 });
 
