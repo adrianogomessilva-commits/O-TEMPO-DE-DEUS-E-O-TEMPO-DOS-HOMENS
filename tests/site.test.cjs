@@ -465,6 +465,10 @@ test('BLIVRE corpus validator checks archive provenance and all 66 USFM books an
       }
       fs.writeFileSync(path.join(temp, code + '.usfm'), lines.join('\n'), 'utf8');
     }
+    assert.throws(
+      () => validateBibleCorpus({ corpusDirectory: temp, editionId: 'blivre-ptbr-n4' }),
+      /USFM validator currently supports only/
+    );
     const result = validateBibleCorpus({ corpusDirectory: temp, editionId: 'blivre-ptbr-tr' });
     assert.equal(result.books, 66);
     assert.equal(result.chapters, 1189);
