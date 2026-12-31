@@ -403,7 +403,7 @@ test('Bible personal notes expose and enforce the 10,000-character limit', () =>
   assert.ok(html.includes('aria-describedby="bible-note-counter"'));
   assert.ok(html.includes('id="bible-note-counter"'));
   assert.ok(workspace.includes('const MAX_NOTE_LENGTH = 10000'));
-  assert.ok(workspace.includes("noteInput.addEventListener('input', updateNoteCounter)"));
+  assert.ok(workspace.includes("noteInput?.addEventListener('input', updateNoteCounter)"));
   assert.ok(workspace.includes('noteInput.value.slice(0, MAX_NOTE_LENGTH)'));
   assert.ok(workspace.includes("toLocaleString('pt-BR')"));
 });
