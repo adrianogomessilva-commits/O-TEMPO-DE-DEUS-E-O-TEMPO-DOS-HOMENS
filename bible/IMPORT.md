@@ -40,9 +40,17 @@ O validador não altera o catálogo, não publica o texto e não marca uma ediç
 9. Incluir a atribuição e o URI da licença na interface e junto a qualquer pacote distribuído.
 10. Manter outras edições e idiomas em identificadores separados.
 
+## Leitor F4 conectado — Textus Receptus
+
+O leitor atual usa os arquivos-fonte F4 reais de `textos/f4/tr/*.txt` no repositório oficial BLIVRE, fixados no commit `a315a15e9f4d01883b62206fe441d57762f126b3`. O manifesto `bible/source-manifest.json` mapeia os 66 livros. Os arquivos são carregados sob demanda da origem fixada; o parser `bible/f4-reader.js` mantém o formato F4, separa notas de rodapé e fornece texto para navegação e pesquisa.
+
+**Importante:** esses arquivos F4 não são o pacote USFM do eBible.org. O leitor não os converte nem os submete ao validador USFM. A edição Nestle 1904 continua em `textos/f4/n4` e não é conectada ao leitor TR.
+
+A interface permite pesquisar palavras nos 66 livros e baixar os arquivos para o cache do Service Worker. O cache aceita apenas os arquivos `.txt` do caminho TR no commit fixado. A leitura offline só pode ser considerada confirmada depois de baixar todos os livros e testar o dispositivo sem conexão.
+
 ## Situação atual
 
-O catálogo registra a tradução e sua proveniência. **O texto integral ainda não foi importado**. Hash, data efetiva de importação, contagens canônicas e testes de leitura permanecem pendentes. Não exibir versículos fictícios nem marcar a tradução como disponível antes da validação.
+O texto original F4 está conectado ao leitor, com fonte e licença identificadas. **A edição ainda não está marcada como integralmente importada e validada.** Permanecem pendentes a validação estrutural dos 66 arquivos F4 reais, a comparação de contagens canônicas de capítulos e versículos, a revisão editorial, o arquivamento de um pacote original com SHA-256 e os testes reais de acessibilidade/offline. Os testes do parser usam fixtures e não comprovam a integridade do corpus integral.
 
 ## Critérios de conclusão
 

@@ -1,7 +1,7 @@
 # Verificação da fonte de distribuição — BLIVRE
 
 **Verificado em:** 2026-12-31  
-**Estado:** fonte identificada; pacote ainda não importado nem validado no aplicativo.
+**Estado:** fonte identificada; leitor F4 TR conectado; validação integral do corpus e teste offline real ainda pendentes.
 
 ## Registro da edição publicada no eBible.org
 
@@ -26,6 +26,14 @@ Uma página antiga de detalhes do eBible.org, consultada em resultados arquivado
 
 A página de distribuição `porbr2018` descreve a edição Textus Receptus. A edição `n4` existe separadamente no repositório oficial, em `textos/f4/n4`, no commit `a315a15e9f4d01883b62206fe441d57762f126b3` (versão 2025.1.0). O repositório também contém `LICENCA.md` com CC BY 3.0 Brasil. O registro da versão-fonte não substitui o download, hash e validação do corpus; não misturar as duas.
 
+## Fonte F4 usada pelo leitor TR
+
+O leitor usa os arquivos originais do diretório `textos/f4/tr/` do repositório `https://github.com/blivre/BibliaLivre`, fixados no commit `a315a15e9f4d01883b62206fe441d57762f126b3`. A árvore desse commit contém 66 arquivos de livros F4, com tamanho total informado pela árvore Git de 4.497.821 bytes. O manifesto do aplicativo fixa o commit e mapeia os arquivos por ID canônico de livro.
+
+Esse é o formato F4 original, não o pacote USFM `porbr2018_usfm.zip` do eBible.org. O leitor mantém F4 e não faz conversão silenciosa. A licença do repositório BLIVRE (`LICENCA.md`) é CC BY 3.0 Brasil e a atribuição integral é exibida no aplicativo. O texto é obtido sob demanda do endereço raw do commit fixado; o Service Worker só permite cache desse caminho TR específico.
+
+A conexão do leitor e os testes automatizados não equivalem à validação integral dos 66 arquivos. O aplicativo ainda não registra SHA-256 de um pacote original arquivado, não compara contagens canônicas de versículos nem conclui revisão editorial. A variante N4 permanece separada e sem leitor conectado.
+
 ## Próximas verificações obrigatórias
 
 1. Obter o pacote oficial sem alterar seu conteúdo textual.
@@ -34,7 +42,7 @@ A página de distribuição `porbr2018` descreve a edição Textus Receptus. A e
 4. Conferir os 66 livros, capítulos e versículos contra o índice oficial, sem assumir que a lista de livros prova a integridade do corpus local.
 5. Validar UTF-8, acentos, referências, marcadores e consistência de navegação.
 6. Guardar atribuição e licença junto da edição no aplicativo.
-7. Só então marcar a edição como importada e validada; até lá, manter `metadata-verified-text-not-imported`.
+7. Só então marcar a edição como importada e validada; até lá, manter o estado de validação pendente mesmo com o leitor F4 conectado.
 
 ## Créditos
 
