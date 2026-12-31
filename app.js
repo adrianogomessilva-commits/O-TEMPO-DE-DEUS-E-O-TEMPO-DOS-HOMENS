@@ -126,6 +126,22 @@
       });
   }
 
+  // Connectivity status is informational; browser online state does not prove internet reachability.
+  const connectionStatus = document.getElementById('connection-status');
+  const updateConnectionStatus = () => {
+    if (!connectionStatus) return;
+    if (navigator.onLine) {
+      connectionStatus.textContent = 'O navegador informa que há conexão. A disponibilidade de cada fonte externa ainda depende do serviço.';
+      connectionStatus.dataset.connection = 'online';
+    } else {
+      connectionStatus.textContent = 'Você está offline. O catálogo e os arquivos básicos do aplicativo podem estar no cache; o texto integral da Bíblia ainda não está disponível para leitura offline.';
+      connectionStatus.dataset.connection = 'offline';
+    }
+  };
+  window.addEventListener('online', updateConnectionStatus);
+  window.addEventListener('offline', updateConnectionStatus);
+  updateConnectionStatus();
+
   // PWA installation: native prompt when available, clear platform guidance otherwise.
   const installButton = document.getElementById('install-app');
   const installStatus = document.getElementById('install-status');
