@@ -125,6 +125,7 @@ function validateBibleCorpus({ repositoryRoot = path.resolve(__dirname, '..'), c
     const bookId = USFM_BOOK_CODES.indexOf(code) + 1;
     const expectedBook = expectedBooks.find(book => book.id === bookId);
     const chapters = new Map();
+    const lastVerseNumber = new Map();
     let currentChapter = null;
 
     for (const line of content.split(/\r?\n/)) {
@@ -136,15 +137,24 @@ function validateBibleCorpus({ repositoryRoot = path.resolve(__dirname, '..'), c
         }
         if (chapters.has(chapter)) fail(relative + ': duplicate chapter marker ' + chapter + '.');
         chapters.set(chapter, new Set());
+        lastVerseNumber.set(chapter, 0);
         currentChapter = chapter;
       }
       const verseMatches = [...line.matchAll(/\\v\s+(\d+[a-z]?(?:[-–]\d+[a-z]?)?)(?=\s|$)/gi)];
       for (const match of verseMatches) {
         if (currentChapter === null) fail(relative + ': verse marker appears before a chapter marker.');
         const verse = match[1].toLowerCase();
+        const range = verse.match(/^(\d+)[a-z]?(?:[-–](\d+)[a-z]?)?$/i);
+        const firstNumber = Number(range[1]);
+        const lastNumber = Number(range[2] || range[1]);
+        const previousNumber = lastVerseNumber.get(currentChapter) || 0;
+        if (lastNumber < firstNumber || firstNumber < previousNumber || firstNumber > previousNumber + 1) {
+          fail(relative + ': verse sequence has a gap or reversal in chapter ' + currentChapter + ' at ' + verse + '.');
+        }
         const verses = chapters.get(currentChapter);
         if (verses.has(verse)) fail(relative + ': duplicate verse marker ' + currentChapter + ':' + verse + '.');
         verses.add(verse);
+        lastVerseNumber.set(currentChapter, Math.max(previousNumber, lastNumber));
         verseMarkerTotal++;
       }
     }
