@@ -223,7 +223,7 @@ test('Bible edition selector loads catalog metadata without pretending verses ar
 test('service worker precaches Bible edition metadata for offline catalog access', () => {
   const sw = read('service-worker.js');
   assert.ok(sw.includes("'./bible/catalog.json'"));
-  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v5'"));
+  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v6'"));
   assert.ok(sw.includes('cache.addAll(APP_SHELL)'));
 });
 
@@ -314,7 +314,7 @@ test('Bible workspace provides reference lookup, local favorites, highlights, no
   assert.ok(workspace.includes('note: noteInput.value.trim()'));
   assert.ok(html.includes('Pesquisa textual indisponível'));
   assert.ok(html.includes('Sincronização entre dispositivos ainda não está conectada'));
-  assert.ok(html.includes('O texto do versículo não está carregado'));
+  assert.ok(workspace.includes('O texto do versículo não está carregado'));
 });
 
 test('service worker caches only the Bible reference structure and workspace module, not unverified Bible text', () => {
