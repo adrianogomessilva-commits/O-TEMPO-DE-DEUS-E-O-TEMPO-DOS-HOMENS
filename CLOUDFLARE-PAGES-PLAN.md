@@ -59,6 +59,23 @@ O workflow do GitHub Actions executa esse comando junto com testes do projeto e 
 
 **Próximo requisito:** habilitar uma conexão Cloudflare autorizada a administrar os tokens necessários, preferencialmente um token dedicado e de privilégio mínimo, ou concluir a etapa de credencial no painel Cloudflare. Não colar segredos no chat.
 
+## Confirmação técnica do fluxo de preview (31/12/2026)
+
+A documentação oficial consultada confirma que Workers Builds separa a configuração de preview da configuração de produção:
+
+- Builds de preview são executados em branches diferentes da branch de produção.
+- O comando padrão de preview é `npx wrangler preview`, que cria/atualiza um Preview e fornece uma URL.
+- A URL de preview em `workers.dev` precisa estar habilitada explicitamente (`preview_urls: true` na configuração Wrangler ou pelo painel); ela é separada da URL de produção.
+- Para criar a configuração Workers Builds, o endpoint exige a permissão **Workers CI Write**. A criação/gestão do build token exige também fluxo de credencial Cloudflare próprio; o endpoint de token requer `cloudflare_token_id`, `build_token_name` e `build_token_secret`.
+- O upload direto de Worker é uma alternativa distinta e exige **Workers Scripts Write**; não será usado como atalho sem revisar o isolamento entre versão e tráfego de produção.
+
+Referências oficiais:
+- https://developers.cloudflare.com/workers/ci-cd/builds/configuration/
+- https://developers.cloudflare.com/workers/previews/custom-domains/
+- https://developers.cloudflare.com/workers/ci-cd/builds/
+
+**Decisão mantida:** preferir Workers Builds com branch de produção explicitamente definida e preview habilitado; não criar configuração incompleta nem expor uma versão como produção. O OAuth atualmente conectado permite inventário de Workers, mas não concedeu os escopos necessários para completar o fluxo de credenciais/builds. Nenhuma tentativa de contornar permissões será feita.
+
 ## Barreiras de segurança
 
 1. Preservar `main`; desenvolvimento continua na branch `feat/site-app-foundation`.
