@@ -102,6 +102,40 @@
           <p>Os dados de origem, licença e estado de importação serão apresentados aqui.</p>
         </div>
       </div>
+      <section class="bible-workspace" id="leitor-biblico" aria-labelledby="bible-workspace-title">
+        <div class="workspace-heading"><p class="eyebrow">AMBIENTE PESSOAL DE LEITURA</p><h3 id="bible-workspace-title">Navegação e organização bíblica</h3>
+        <p>O catálogo estrutural apresenta os 66 livros e a quantidade de capítulos de cada um. Ele permite organizar referências, mas não contém o texto dos versículos.</p></div>
+        <div class="bible-navigation">
+          <div><label for="bible-book">Livro</label><select id="bible-book"><option value="">Carregando livros…</option></select></div>
+          <div><label for="bible-chapter">Capítulo</label><select id="bible-chapter" disabled><option value="">Selecione um livro</option></select></div>
+          <button class="gold-button" id="open-bible-reference" type="button" disabled>Abrir referência</button>
+        </div>
+        <p id="bible-navigation-status" class="save-status" role="status" aria-live="polite">Carregando apenas a estrutura de referências.</p>
+        <div class="bible-reference-search">
+          <div><label for="bible-reference-query">Localizar referência</label><input id="bible-reference-query" type="search" placeholder="Ex.: João 3:16 ou Salmos 23" autocomplete="off"></div>
+          <button class="gold-button" id="find-bible-reference" type="button">Localizar</button>
+          <div><label for="bible-word-search">Pesquisar palavras no texto bíblico</label><input id="bible-word-search" type="search" placeholder="Pesquisa textual indisponível" disabled aria-describedby="bible-word-search-status"><small id="bible-word-search-status">Será ativada quando houver corpus integral importado e validado para a edição escolhida.</small></div>
+        </div>
+        <div class="bible-current-reference" id="bible-current-reference" aria-live="polite"><strong>Nenhuma referência selecionada</strong><p>Selecione livro e capítulo ou localize uma referência.</p></div>
+        <div class="bible-personal-tools">
+          <div class="workspace-card">
+            <h4>Minha leitura</h4>
+            <label for="bible-personal-note">Anotação desta referência</label>
+            <textarea id="bible-personal-note" rows="4" placeholder="Escreva uma observação pessoal sobre a referência selecionada…" disabled></textarea>
+            <label class="check-row"><input id="bible-favorite" type="checkbox" disabled> Adicionar aos favoritos</label>
+            <label class="check-row"><input id="bible-highlight" type="checkbox" disabled> Marcar como destaque</label>
+            <button class="gold-button" id="save-bible-personal" type="button" disabled>Salvar anotação e marcações</button>
+            <p class="save-status" id="bible-personal-status" role="status" aria-live="polite">As informações serão salvas somente neste dispositivo.</p>
+          </div>
+          <div class="workspace-card">
+            <h4>Minha biblioteca pessoal</h4>
+            <div><strong>Favoritos</strong><ul id="bible-favorites"><li>Nenhum favorito salvo.</li></ul></div>
+            <div><strong>Marcações</strong><ul id="bible-highlights"><li>Nenhuma marcação salva.</li></ul></div>
+            <div><strong>Histórico recente</strong><ol id="bible-history"><li>Nenhuma referência aberta.</li></ol></div>
+            <p class="save-status">Dados locais por edição. Sincronização entre dispositivos ainda não está conectada.</p>
+          </div>
+        </div>
+      </section>
       <div class="bible-roadmap"><span>PORTUGUÊS</span><i></i><span>INGLÊS</span><i></i><span>ESPANHOL</span><i></i><span>OUTROS IDIOMAS</span></div>
       <p class="bible-note">Cada tradução terá seu próprio texto, licença, versão e identificação. Nenhuma tradução será misturada com outra. A biblioteca será gratuita para leitura, respeitando os direitos e créditos de cada edição.</p>
     </section>
@@ -134,5 +168,6 @@
   </main>
   <footer><span>O TEMPO DE DEUS E O TEMPO DOS HOMENS</span><span>DO SIMPLES AO MÁGICO. DO MÁGICO À PRÓPRIA GENIALIDADE.</span></footer>
   <script src="./app.js" defer></script>
+  <script src="./bible/workspace.js" defer></script>
 </body>
 </html>
