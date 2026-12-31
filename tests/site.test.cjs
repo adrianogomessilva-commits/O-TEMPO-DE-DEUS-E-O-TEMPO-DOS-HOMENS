@@ -219,3 +219,10 @@ test('Bible edition selector loads catalog metadata without pretending verses ar
   assert.equal(catalog.translations.every(item => item.importStatus === 'not-imported'), true);
   assert.ok(!app.includes('innerHTML = item.'));
 });
+
+test('service worker precaches Bible edition metadata for offline catalog access', () => {
+  const sw = read('service-worker.js');
+  assert.ok(sw.includes("'./bible/catalog.json'"));
+  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v5'"));
+  assert.ok(sw.includes('cache.addAll(APP_SHELL)'));
+});
