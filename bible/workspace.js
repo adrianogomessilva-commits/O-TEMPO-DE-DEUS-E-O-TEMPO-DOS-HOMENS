@@ -116,22 +116,8 @@
     chapterSelect.value = String(selectedChapter || 1);
     openButton.disabled = false;
   };
-  const resolveReference = input => {
-    const value = normalize(input);
-    const ordered = [...books].sort((a, b) => normalize(b.name).length - normalize(a.name).length);
-    for (const book of ordered) {
-      const name = normalize(book.name);
-      if (!value.startsWith(name)) continue;
-      const suffix = value.slice(name.length).trim();
-      const match = suffix.match(/^(\d+)(?:\s*:\s*(\d+))?$/);
-      if (!match) continue;
-      const chapter = Number(match[1]);
-      const verse = match[2] ? Number(match[2]) : null;
-      if (chapter < 1 || chapter > book.chapters || (verse !== null && verse < 1)) return { error: 'Capítulo fora da estrutura cadastrada ou referência inválida.' };
-      return { ref: { bookId: book.id, chapter, verse } };
-    }
-    return { error: 'Referência não reconhecida. Use o nome do livro e capítulo, por exemplo: João 3:16.' };
-  };
+  const resolveReference = input => referenceParser.resolveReference(input, books);
+
   bookSelect?.addEventListener('change', () => {
     const book = books.find(item => item.id === Number(bookSelect.value));
     if (book) populateChapters(book, 1);
