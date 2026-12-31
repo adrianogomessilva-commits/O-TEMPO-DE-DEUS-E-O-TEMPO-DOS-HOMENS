@@ -34,3 +34,27 @@
 .translation-details a{display:inline-block;color:#f2d68f;margin-top:8px}
 .translation-details p{margin:8px 0}
 @media(max-width:760px){.translation-catalog{grid-template-columns:1fr;padding:18px}.translation-details{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}}
+
+
+/* Integrated Bible reference workspace. */
+.bible-workspace{margin:36px 0;padding:26px;border:1px solid var(--line);background:linear-gradient(145deg,#0d1b31,#071020)}
+.workspace-heading h3{font:22px Cinzel,serif;color:#f2d68f;margin:5px 0 12px}
+.workspace-heading p:not(.eyebrow){max-width:850px;color:var(--muted);font-size:13px}
+.bible-navigation{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:14px;margin:24px 0 12px}
+.bible-navigation label,.bible-reference-search label{display:block;color:#e8d9b2;font-size:12px;margin-bottom:7px}
+.bible-navigation select,.bible-reference-search input{width:100%;min-width:0;padding:12px;background:#050d1c;color:#f8f4e9;border:1px solid #a78d514d;font:14px 'DM Sans',sans-serif}
+.bible-navigation button,.bible-reference-search button{background:transparent;cursor:pointer;justify-content:center}
+.bible-navigation button:disabled,.bible-navigation select:disabled{opacity:.55;cursor:not-allowed}
+.bible-reference-search{display:grid;grid-template-columns:1.3fr auto 1fr;gap:14px;align-items:end;margin:22px 0}
+.bible-reference-search small{display:block;color:#aebbd0;font-size:10px;line-height:1.5;margin-top:7px}
+.bible-reference-search input:disabled{opacity:.55;cursor:not-allowed}
+.bible-current-reference{padding:18px;border-left:2px solid var(--gold);background:#101f36;margin:20px 0;color:var(--muted);font-size:13px}
+.bible-current-reference strong{display:block;color:#f2d68f;font:18px Cinzel,serif}
+.bible-personal-tools{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.bible-personal-tools .workspace-card{min-width:0}
+.bible-personal-tools h4{font:18px Cinzel,serif;color:#f2d68f;margin:0}
+.bible-personal-tools ul,.bible-personal-tools ol{padding-left:22px;color:var(--muted);font-size:12px}
+.bible-personal-tools li{padding:4px 0}
+.reference-link{padding:0;border:0;background:none;color:#f2d68f;text-decoration:underline;cursor:pointer;font:inherit}
+.bible-personal-tools li small{display:block;color:#93a1b5;font-size:10px}
+@media(max-width:760px){.bible-workspace{padding:18px}.bible-navigation,.bible-reference-search,.bible-personal-tools{grid-template-columns:1fr}.bible-navigation button,.bible-reference-search button{width:100%}}
