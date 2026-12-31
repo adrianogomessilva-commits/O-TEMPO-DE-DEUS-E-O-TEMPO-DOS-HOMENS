@@ -27,6 +27,14 @@
   const editionId = () => editionSelect?.value || 'edition-not-selected';
   const storageKey = () => storagePrefix + editionId();
   const referenceKey = ref => [ref.bookId, ref.chapter, ref.verse || ''].join(':');
+  const isPlainObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  const isValidReference = ref => {
+    if (!isPlainObject(ref) || !Number.isSafeInteger(ref.bookId) || !Number.isSafeInteger(ref.chapter)) return false;
+    const book = books.find(item => item.id === ref.bookId);
+    return Boolean(book && ref.chapter >= 1 && ref.chapter <= book.chapters &&
+      (ref.verse === null || ref.verse === undefined ||
+        (Number.isSafeInteger(ref.verse) && ref.verse >= 1)));
+  };
   const labelFor = ref => {
     const book = books.find(item => item.id === ref.bookId);
     return book ? book.name + ' ' + ref.chapter + (ref.verse ? ':' + ref.verse : '') : 'Referência indisponível';
@@ -34,8 +42,32 @@
   const readStore = () => {
     try {
       const parsed = JSON.parse(localStorage.getItem(storageKey()) || '{}');
-      records = parsed.records && typeof parsed.records === 'object' ? parsed.records : {};
-      history = Array.isArray(parsed.history) ? parsed.history.filter(item => item && Number.isInteger(item.bookId) && Number.isInteger(item.chapter)) : [];
+      records = {};
+      history = [];
+      if (!isPlainObject(parsed) || parsed.schemaVersion !== 1) {
+        if (localStorage.getItem(storageKey()) !== null && personalStatus) {
+          personalStatus.textContent = 'Os dados locais têm um formato antigo ou inválido; a área foi aberta sem carregar registros não reconhecidos.';
+        }
+      } else {
+        if (isPlainObject(parsed.records)) {
+          for (const [key, item] of Object.entries(parsed.records)) {
+            if (!isPlainObject(item) || !isValidReference(item) || key !== referenceKey(item)) continue;
+            const note = typeof item.note === 'string' ? item.note.slice(0, 10000) : '';
+            const favorite = item.favorite === true;
+            const highlight = item.highlight === true;
+            if (note || favorite || highlight) {
+              records[key] = { bookId: item.bookId, chapter: item.chapter, verse: item.verse || null, note, favorite, highlight,
+                ...(typeof item.updatedAt === 'string' ? { updatedAt: item.updatedAt } : {}) };
+            }
+          }
+        }
+        if (Array.isArray(parsed.history)) {
+          history = parsed.history.filter(isValidReference)
+            .map(item => ({ bookId: item.bookId, chapter: item.chapter, verse: item.verse || null }))
+            .filter((item, index, all) => all.findIndex(other => referenceKey(other) === referenceKey(item)) === index)
+            .slice(0, 30);
+        }
+      }
     } catch (error) {
       records = {}; history = [];
       if (personalStatus) personalStatus.textContent = 'Não foi possível ler o armazenamento local deste dispositivo.';
