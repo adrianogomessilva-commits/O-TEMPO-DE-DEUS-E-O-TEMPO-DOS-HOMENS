@@ -1,10 +1,11 @@
-const CACHE_NAME = 'tempo-de-deus-shell-v2';
+const CACHE_NAME = 'tempo-de-deus-shell-v3';
 const APP_SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
-  './manifest.webmanifest'
+  './manifest.webmanifest',
+  './icons/app-icon.svg'
 ];
 
 self.addEventListener('install', event => {
