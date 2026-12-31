@@ -136,7 +136,7 @@ test('study notebook automatically saves edited questions and study dimension', 
 
 test('all in-page navigation targets exist', () => {
   const html = read('index.html');
-  const ids = new Set([...html.matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]));
+  const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
   const targets = [...html.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
   for (const target of targets) assert.ok(ids.has(target), 'missing in-page target: #' + target);
 });
