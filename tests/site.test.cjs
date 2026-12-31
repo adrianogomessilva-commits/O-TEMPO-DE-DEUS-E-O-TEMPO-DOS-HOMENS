@@ -116,14 +116,18 @@ test('Bible translation registry keeps BLIVRE editions and licensing metadata se
     registry.translations.map(item => item.new_testament_textual_basis).sort(),
     ['Nestle 1904 (texto crítico)', 'Textus Receptus'].sort()
   );
+  const [tr, n4] = registry.translations;
   for (const edition of registry.translations) {
     assert.equal(edition.license, 'CC-BY-3.0-BR');
     assert.ok(edition.license_url.includes('creativecommons.org/licenses/by/3.0/br'));
     assert.ok(edition.attribution.includes('Diego Santos'));
     assert.equal(edition.status, 'metadata-verified-text-not-imported');
-    assert.equal(edition.source_version, null);
     assert.equal(edition.source_sha256, null);
   }
+  assert.equal(tr.source_version, null);
+  assert.ok(tr.distribution_source.includes('ebible.org/porbr2018'));
+  assert.equal(n4.source_version, '2025.1.0 (Git commit a315a15e9f4d01883b62206fe441d57762f126b3)');
+  assert.ok(n4.distribution_source.includes('/textos/f4/n4'));
   assert.deepEqual(registry.future_languages, ['en', 'es']);
   assert.equal(registry.policy.never_mix_translations, true);
 });
