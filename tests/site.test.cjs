@@ -223,7 +223,7 @@ test('Bible edition selector loads catalog metadata without pretending verses ar
 test('service worker precaches Bible edition metadata for offline catalog access', () => {
   const sw = read('service-worker.js');
   assert.ok(sw.includes("'./bible/catalog.json'"));
-  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v6'"));
+  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v7'"));
   assert.ok(sw.includes('cache.addAll(APP_SHELL)'));
 });
 
@@ -305,6 +305,8 @@ test('Bible workspace provides reference lookup, local favorites, highlights, no
     assert.ok(html.includes('id="' + id + '"'), 'missing workspace control: ' + id);
   }
   assert.ok(workspace.includes("fetch('./bible/books-pt-BR.json')"));
+  assert.ok(workspace.includes('window.BibleReferenceParser'));
+  assert.ok(html.includes('src="./bible/reference-parser.js"'));
   assert.ok(workspace.includes('localStorage.setItem(storageKey()'));
   assert.ok(workspace.includes('tempo-de-deus-bible-workspace-v1:'));
   assert.ok(workspace.includes('resolveReference'));
@@ -322,6 +324,7 @@ test('service worker caches only the Bible reference structure and workspace mod
   assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v6'"));
   assert.ok(sw.includes("'./bible/books-pt-BR.json'"));
   assert.ok(sw.includes("'./bible/workspace.js'"));
+  assert.ok(sw.includes("'./bible/reference-parser.js'"));
   assert.ok(sw.includes("'./bible/catalog.json'"));
 });
 
@@ -331,4 +334,34 @@ test('CI workflow syntax-checks the integrated Bible workspace module', () => {
   assert.ok(workflow.includes('node --check bible/workspace.js'));
   assert.ok(workflow.includes('npm test'));
   assert.ok(workflow.includes('npm run validate:bible'));
+});
+
+
+test('Bible reference parser resolves canonical names, abbreviations and compact references', () => {
+  const { resolveReference } = require('../bible/reference-parser.js');
+  const books = JSON.parse(read('bible/books-pt-BR.json')).books;
+  const cases = [
+    ['João 3:16', { bookId: 43, chapter: 3, verse: 16 }],
+    ['Jo 3:16', { bookId: 43, chapter: 3, verse: 16 }],
+    ['1João3:16', { bookId: 62, chapter: 3, verse: 16 }],
+    ['1 Jo 3:16', { bookId: 62, chapter: 3, verse: 16 }],
+    ['Sl 23', { bookId: 19, chapter: 23, verse: null }],
+    ['Salmos 23', { bookId: 19, chapter: 23, verse: null }],
+    ['Gn1:1', { bookId: 1, chapter: 1, verse: 1 }],
+    ['2Co 5:17', { bookId: 47, chapter: 5, verse: 17 }],
+    ['Jó 1:1', { bookId: 18, chapter: 1, verse: 1 }]
+  ];
+  for (const [input, expected] of cases) assert.deepEqual(resolveReference(input, books).ref, expected, input);
+  assert.ok(resolveReference('João 22:1', books).error);
+  assert.ok(resolveReference('João 3:0', books).error);
+  assert.ok(resolveReference('Livro inventado 1:1', books).error);
+});
+
+test('Bible reference parser and workspace syntax are checked in CI and parser is precached', () => {
+  const workflow = read('.github/workflows/validate.yml');
+  const sw = read('service-worker.js');
+  assert.ok(workflow.includes('node --check bible/reference-parser.js'));
+  assert.ok(workflow.includes('node --check bible/workspace.js'));
+  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v7'"));
+  assert.ok(sw.includes("'./bible/reference-parser.js'"));
 });
