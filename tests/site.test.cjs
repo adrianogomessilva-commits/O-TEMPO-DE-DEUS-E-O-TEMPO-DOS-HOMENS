@@ -326,7 +326,7 @@ test('Bible workspace provides reference lookup, local favorites, highlights, no
 
 test('service worker caches the app shell and only the pinned BLIVRE TR F4 source for offline reading', () => {
   const sw = read('service-worker.js');
-  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v9'"));
+  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v10'"));
   assert.ok(sw.includes("'./bible/books-pt-BR.json'"));
   assert.ok(sw.includes("'./bible/workspace.js'"));
   assert.ok(sw.includes("'./bible/reference-parser.js'"));
@@ -374,7 +374,7 @@ test('Bible reference parser and workspace syntax are checked in CI and parser i
   const sw = read('service-worker.js');
   assert.ok(workflow.includes('node --check bible/reference-parser.js'));
   assert.ok(workflow.includes('node --check bible/workspace.js'));
-  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v9'"));
+  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v10'"));
   assert.ok(sw.includes("'./bible/reference-parser.js'"));
 });
 
