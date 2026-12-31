@@ -500,3 +500,22 @@ test('BLIVRE corpus validator checks archive provenance and all 66 USFM books an
     fs.rmSync(temp, { recursive: true, force: true });
   }
 });
+
+
+test('Bible personal workspace exposes edition-scoped JSON backup and safe merge import', () => {
+  const html = read('index.html');
+  const workspace = read('bible/workspace.js');
+  for (const id of ['export-bible-data', 'import-bible-file']) assert.ok(html.includes('id="' + id + '"'));
+  assert.ok(html.includes('accept="application/json,.json"'));
+  assert.ok(workspace.includes("const BACKUP_FORMAT = 'tempo-de-deus-bible-workspace-export'")); 
+  assert.ok(workspace.includes('payload.editionId !== editionId()'));
+  assert.ok(workspace.includes('const MAX_BACKUP_BYTES = 1024 * 1024'));
+  assert.ok(workspace.includes('Object.keys(payload.records).length > 5000'));
+  assert.ok(workspace.includes('window.confirm('));
+  assert.ok(workspace.includes('records = { ...records, ...importedRecords }'));
+  assert.ok(workspace.includes('if (!writeStore())'));
+  assert.ok(workspace.includes('records = previousRecords;'));
+  assert.ok(workspace.includes('history = previousHistory;'));
+  assert.ok(workspace.includes('URL.createObjectURL(blob)'));
+  assert.ok(html.includes('substitui apenas referências repetidas'));
+});
