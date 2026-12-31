@@ -44,8 +44,8 @@ A notação simbólica histórica **P = 0, A = 0, F = 0** e a frase **“Tudo é
 
 - Site responsivo e base PWA da plataforma em desenvolvimento na branch `feat/site-app-foundation`.
 - PR #1 permanece aberto como rascunho; a branch `main` não foi alterada.
-- GitHub Actions #57 e #58 concluídas com sucesso para o commit `c209e42`.
-- Módulo inicial da biblioteca bíblica BLIVRE cadastrado com créditos e licença; o corpus bíblico integral ainda não foi importado.
+- GitHub Actions #91 e as validações subsequentes concluídas com sucesso para o commit final `24a1635bb87273a9fcd088b3102c89e05458e7ab`.
+- Módulo inicial da biblioteca bíblica BLIVRE cadastrado com créditos, licença e origens separadas para Textus Receptus (`porbr2018`) e Nestle 1904 (`textos/f4/n4`, versão 2025.1.0); o corpus bíblico integral ainda não foi importado.
 - Capa oficial ainda aguarda inclusão do arquivo original aprovado.
 - Não há projeto Cloudflare Pages dedicado identificado na consulta dos seis projetos listados; nenhum projeto foi criado e nenhum deploy foi iniciado.
 
