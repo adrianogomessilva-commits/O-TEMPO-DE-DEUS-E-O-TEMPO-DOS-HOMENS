@@ -485,7 +485,7 @@ test('BLIVRE corpus validator checks archive provenance and all 66 USFM books an
     );
     fs.writeFileSync(genesisPath, validGenesis, 'utf8');
 
-    fs.writeFileSync(genesisPath, validGenesis.replace('\\\\c 1', '\\\\c 50'));
+    fs.writeFileSync(genesisPath, validGenesis.replace('\\c 1', '\\c 50'));
     assert.throws(
       () => validateBibleCorpus({ corpusDirectory: temp, editionId: 'blivre-ptbr-tr' }),
       /chapter markers are out of order or incomplete/
