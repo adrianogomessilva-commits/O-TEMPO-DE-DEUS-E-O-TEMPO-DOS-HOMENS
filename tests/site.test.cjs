@@ -340,6 +340,15 @@ test('service worker caches the app shell and only the pinned BLIVRE TR F4 sourc
 });
 
 
+test('Bible library status distinguishes live F4 reader from pending corpus validation', () => {
+  const html = read('index.html');
+  assert.ok(html.includes('<h3>Leitor conectado à fonte</h3>'));
+  assert.ok(html.includes('carrega capítulos sob demanda'));
+  assert.ok(html.includes('Leitura e pesquisa estão conectadas à fonte F4'));
+  assert.ok(html.includes('A validação estrutural integral do corpus e a conferência editorial continuam pendentes.'));
+  assert.ok(!html.includes('Não há versículos carregados nesta versão.'));
+});
+
 test('offline Bible download confirms service-worker control and all 66 cached F4 files', () => {
   const reader = read('bible/reader-ui.js');
   const manifest = JSON.parse(read('bible/source-manifest.json'));
