@@ -33,6 +33,16 @@ requireFile('manifest.webmanifest', 'PWA manifest');
 requireFile('service-worker.js', 'Service worker');
 
 const html = read('index.html');
+const readme = read('README.md');
+if (!/GENIALIDADE PRODUÇÕES/.test(readme) || !/ARTES/.test(readme)) {
+  errors.push('Project identity must preserve the GENIALIDADE PRODUÇÕES → ARTES editorial placement.');
+}
+if (/independente da GENIALIDADE PRODUÇÕES|projeto editorial e digital independente/i.test(readme)) {
+  errors.push('Project documentation must not describe this work as independent from GENIALIDADE PRODUÇÕES.');
+}
+if (!/GENIALIDADE PRODUÇÕES/.test(html) || !/ARTES/.test(html)) {
+  errors.push('The public site must visibly identify GENIALIDADE PRODUÇÕES and its ARTES area.');
+}
 for (const match of html.matchAll(/<(?:script|link)\b[^>]*?(?:src|href)=["']([^"']+)["'][^>]*>/gi)) {
   const tag = match[0].slice(0, match[0].indexOf('>') + 1);
   if (/rel=["'](?:manifest|stylesheet)["']/i.test(tag) || /^<script/i.test(tag)) {
