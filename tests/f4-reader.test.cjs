@@ -26,3 +26,17 @@ test('reference parser rejects unknown books, invalid chapters and zero verses',
 test('reference normalization ignores accents and punctuation',()=>{
   assert.equal(normalize('Cânticos 2:1'),'canticos2:1');
 });
+
+test('reference parser resolves the canonical first and last chapter of all 66 catalog books',()=>{
+  for(const book of books){
+    const first=resolveReference(book.name+' 1',books);
+    assert.deepEqual(first.ref,{bookId:book.id,chapter:1,verse:null},'first chapter: '+book.name);
+    const last=resolveReference(book.name+' '+book.chapters,books);
+    assert.deepEqual(last.ref,{bookId:book.id,chapter:book.chapters,verse:null},'last chapter: '+book.name);
+  }
+});
+test('reference parser rejects a chapter immediately beyond every book boundary',()=>{
+  for(const book of books){
+    assert.ok(resolveReference(book.name+' '+(book.chapters+1),books).error,'invalid chapter: '+book.name);
+  }
+});
