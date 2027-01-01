@@ -137,7 +137,7 @@ test('F4 reader resolves cross-chapter spans from observed source markers and re
  const result=resolveVerseSpan(parsed,3,17,4,2);
  assert.deepEqual(result.chapters.map(group=>[group.chapter,group.verses.map(v=>v.number)]),[[3,[17,18]],[4,[1,2]]]);
  assert.match(resolveVerseSpan(parsed,3,17,5,2).error,/capítulo 5 está ausente/);
- const gap=parseBook(['\\v Jo.3.16','Dezesseis.','\\v Jo.3.18','Dezoito.','\\v Jo.4.1','Um.','\\v Jo.4.2','Dois.'].join('\\n'));
+ const gap=parseBook(['\\v Jo.3.16','Dezesseis.','\\v Jo.3.18','Dezoito.','\\v Jo.4.1','Um.','\\v Jo.4.2','Dois.'].join('\n'));
  assert.match(resolveVerseSpan(gap,3,16,4,2).error,/lacuna/);
  assert.match(resolveVerseSpan(parsed,3,19,4,2).error,/inicial não encontrado/);
  assert.match(resolveVerseSpan(parsed,3,17,4,3).error,/final não encontrado/);
