@@ -90,7 +90,7 @@ test('Bible reader passes parsed verse intervals through to source validation',(
   const ui=require('node:fs').readFileSync(require('node:path').join(__dirname,'../bible/reader-ui.js'),'utf8');
   const workspace=require('node:fs').readFileSync(require('node:path').join(__dirname,'../bible/workspace.js'),'utf8');
   assert.ok(ui.includes('resolveVerseRange(parsed,ref.chapter,ref.range.start,ref.range.end)'));
-  assert.ok(ui.includes('displayedVerses=result.verses'));
+  assert.ok(ui.includes('selected=result.verses'));
   assert.ok(workspace.includes('resolveReferenceRange(queryInput.value, books)'));
   assert.ok(workspace.includes('...(range ? { range } : {})'));
 });
@@ -133,7 +133,7 @@ test('reference span parser recognizes same-chapter and cross-chapter endpoints 
 
 test('F4 reader resolves cross-chapter spans from observed source markers and rejects missing chapters or gaps',()=>{
  const {resolveVerseSpan}=require('../bible/f4-reader.js');
- const parsed=parseBook(['\\v Jo.3.16','Dezesseis.','\\v Jo.3.17','Dezessete.','\\v Jo.3.18','Dezoito.','\\v Jo.4.1','Um.','\\v Jo.4.2','Dois.'].join('\\n'));
+ const parsed=parseBook(['\\v Jo.3.16','Dezesseis.','\\v Jo.3.17','Dezessete.','\\v Jo.3.18','Dezoito.','\\v Jo.4.1','Um.','\\v Jo.4.2','Dois.'].join('\n'));
  const result=resolveVerseSpan(parsed,3,17,4,2);
  assert.deepEqual(result.chapters.map(group=>[group.chapter,group.verses.map(v=>v.number)]),[[3,[17,18]],[4,[1,2]]]);
  assert.match(resolveVerseSpan(parsed,3,17,5,2).error,/capítulo 4 está ausente/);
