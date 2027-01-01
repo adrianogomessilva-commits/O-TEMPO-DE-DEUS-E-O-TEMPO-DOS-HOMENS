@@ -98,18 +98,18 @@ test('Bible reader passes parsed verse intervals through to source validation',(
 
 test('F4 chapter bound audit reports observed numbering and gaps',()=>{
   const {inspectChapterBounds}=require('../bible/f4-reader.js');
-  const complete=parseBook(['\\v Gn.1.1','Um.','\\v Gn.1.2','Dois.','\\v Gn.1.3','Três.'].join('\\n'));
+  const complete=parseBook(['\\v Gn.1.1','Um.','\\v Gn.1.2','Dois.','\\v Gn.1.3','Três.'].join('\n'));
   assert.deepEqual(inspectChapterBounds(complete,1),{first:1,last:3,markerCount:3,distinctVerseCount:3,missing:[],continuous:true});
-  const gap=parseBook(['\\v Gn.1.1','Um.','\\v Gn.1.3','Três.'].join('\\n'));
+  const gap=parseBook(['\\v Gn.1.1','Um.','\\v Gn.1.3','Três.'].join('\n'));
   assert.deepEqual(inspectChapterBounds(gap,1),{first:1,last:3,markerCount:2,distinctVerseCount:2,missing:[2],continuous:false});
   assert.match(inspectChapterBounds(gap,2).error,/Capítulo ausente/);
 });
 
 test('F4 range includes all subverse markers and refuses numbering gaps',()=>{
   const {resolveVerseRange}=require('../bible/f4-reader.js');
-  const parsed=parseBook(['\\v Gn.1.1','Um.','\\v Gn.1.2','Dois.','\\v Gn.1.3a','Três A.','\\v Gn.1.3b','Três B.','\\v Gn.1.4','Quatro.'].join('\\n'));
+  const parsed=parseBook(['\\v Gn.1.1','Um.','\\v Gn.1.2','Dois.','\\v Gn.1.3a','Três A.','\\v Gn.1.3b','Três B.','\\v Gn.1.4','Quatro.'].join('\n'));
   const range=resolveVerseRange(parsed,1,2,3);
   assert.deepEqual(range.verses.map(v=>v.verseLabel),['2','3a','3b']);
-  const gap=parseBook(['\\v Gn.1.1','Um.','\\v Gn.1.3','Três.'].join('\\n'));
+  const gap=parseBook(['\\v Gn.1.1','Um.','\\v Gn.1.3','Três.'].join('\n'));
   assert.match(resolveVerseRange(gap,1,1,3).error,/lacuna/);
 });
