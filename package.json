@@ -8,7 +8,8 @@
     "validate:bible": "node scripts/validate-bible-catalog.cjs",
     "validate:deployment": "node scripts/validate-deployment-readiness.cjs",
     "validate:bible-corpus": "node scripts/validate-bible-corpus.cjs",
-    "validate:bible-f4-corpus": "node scripts/validate-bible-f4-corpus.cjs"
+    "validate:bible-f4-corpus": "node scripts/validate-bible-f4-corpus.cjs",
+    "audit:bible-f4-source": "node scripts/audit-pinned-bible-f4-source.cjs"
   },
   "engines": {
     "node": ">=20"
