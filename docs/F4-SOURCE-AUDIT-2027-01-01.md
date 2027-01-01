@@ -21,12 +21,12 @@
 - Marcadores encontrados: 1–18 e 20–43.
 - Marcador ausente na fonte F4 fixada: **Marcos 5:19**.
 
-A auditoria registra a ausência do marcador 19 no arquivo original. Não cria nem presume o texto do versículo, não desloca os marcadores seguintes e não declara a fonte completa sem ressalva. A ocorrência precisa ser comparada com uma segunda fonte independente e, se confirmada como falha da distribuição, documentada separadamente de qualquer decisão editorial.
+A auditoria registra a ausência do marcador 19 no arquivo original. Não cria nem presume o texto do versículo, não desloca os marcadores seguintes e não declara a fonte completa sem ressalva. Uma conferência pontual em fontes independentes confirma que Marcos 5:19 existe na numeração bíblica corrente: Bíblia Online apresenta o versículo nas edições ACF e ARA, e eBible.org também o apresenta em uma edição portuguesa. Isso confirma a divergência de numeração no arquivo F4, mas não valida os limites dos outros 1.188 capítulos nem autoriza inserir texto no corpus. O achado fica aberto para revisão da fonte e comparação integral.
 
 ## Limites desta auditoria
 - É uma auditoria estrutural dos marcadores da fonte, não uma revisão teológica, textual ou de tradução.
 - Os 31.101 marcadores representam o que foi encontrado na distribuição F4 fixada; não são tratados como um total canônico universal.
-- A comparação independente dos limites ainda está pendente.
+- A comparação independente integral dos limites dos 1.189 capítulos ainda está pendente; a verificação externa até aqui é somente pontual para Marcos 5:19.
 - A importação integral da edição para o aplicativo continua pendente e separada desta auditoria.
 - A fonte original e sua licença/atribuição permanecem identificadas no manifesto do projeto.
 
