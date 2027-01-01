@@ -66,7 +66,7 @@
   // Verse existence is deliberately left to the source-backed F4 reader.
   function resolveReferenceSpan(input, books) {
     const raw = String(input).trim();
-    const match = raw.match(/^(.*?)\\s*(\\d+)\\s*:\\s*(\\d+)\\s*[-–—]\\s*(?:(\\d+)\\s*:\\s*)?(\\d+)$/);
+    const match = raw.match(/^(.*?)\s*(\d+)\s*:\s*(\d+)\s*[-–—]\s*(?:(\d+)\s*:\s*)?(\d+)$/);
     if (!match) return { error: 'Intervalo inválido. Use livro capítulo:versículo inicial-final ou capítulo:versículo final.' };
     const start = resolveReference(match[1] + ' ' + match[2] + ':' + match[3], books);
     if (!start.ref) return start;
