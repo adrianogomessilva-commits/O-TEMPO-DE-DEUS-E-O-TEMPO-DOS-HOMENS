@@ -7,6 +7,8 @@
   const navigationStatus = document.getElementById('bible-navigation-status');
   const queryInput = document.getElementById('bible-reference-query');
   const findButton = document.getElementById('find-bible-reference');
+  const previousChapterButton = document.getElementById('bible-previous-chapter');
+  const nextChapterButton = document.getElementById('bible-next-chapter');
   const currentPanel = document.getElementById('bible-current-reference');
   const noteInput = document.getElementById('bible-personal-note');
   const noteCounter = document.getElementById('bible-note-counter');
@@ -142,6 +144,9 @@
       populateChapters(book, current.chapter);
     }
     showCurrent();
+    const index = books.findIndex(item => item.id === current.bookId);
+    if (previousChapterButton) previousChapterButton.disabled = current.chapter === 1 && index === 0;
+    if (nextChapterButton) nextChapterButton.disabled = current.chapter === book?.chapters && index === books.length - 1;
     window.dispatchEvent(new CustomEvent("bible:reference-selected", { detail: { ...current } }));
     if (addHistory) {
       const previousHistory = history;
@@ -172,6 +177,20 @@
     const book = books.find(item => item.id === Number(bookSelect.value));
     if (book) selectReference({ bookId: book.id, chapter: Number(chapterSelect.value) }, true);
   });
+  const moveChapter = direction => {
+    if (!current) return;
+    const index = books.findIndex(item => item.id === current.bookId);
+    const book = books[index];
+    if (!book) return;
+    if (direction < 0 && current.chapter > 1) selectReference({ bookId: book.id, chapter: current.chapter - 1 }, true);
+    else if (direction > 0 && current.chapter < book.chapters) selectReference({ bookId: book.id, chapter: current.chapter + 1 }, true);
+    else {
+      const adjacent = books[index + direction];
+      if (adjacent) selectReference({ bookId: adjacent.id, chapter: direction > 0 ? 1 : adjacent.chapters }, true);
+    }
+  };
+  previousChapterButton?.addEventListener('click', () => moveChapter(-1));
+  nextChapterButton?.addEventListener('click', () => moveChapter(1));
   findButton?.addEventListener('click', () => {
     const result = resolveReference(queryInput.value);
     if (result.ref) selectReference(result.ref, true);
