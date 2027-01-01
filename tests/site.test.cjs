@@ -35,7 +35,7 @@ test('local study notebook sanitizes malformed, stale and oversized browser stor
 });
 
 test('site references the original cover asset path', () => {
-  assert.ok(read('index.html').includes('assets/capa-frente-tempo-de-deus.jpg'));
+  assert.ok(read('index.html').includes('assets/capa-frente-tempo-de-deus.webp'));
   assert.ok(read('index.html').includes('class=\"cover-frame hero-cover\"'));
 });
 
@@ -234,7 +234,7 @@ test('book website preserves its place in GENIALIDADE PRODUÇÕES → ARTES', ()
   const manifest = JSON.parse(read('manifest.webmanifest'));
   assert.ok(html.includes('<title>O Tempo de Deus e o Tempo dos Homens</title>'));
   assert.ok(html.includes('class="cover-frame hero-cover"'));
-  assert.ok(html.includes('assets/capa-frente-tempo-de-deus.jpg'));
+  assert.ok(html.includes('assets/capa-frente-tempo-de-deus.webp'));
   assert.ok(html.includes('Esta é a obra central deste site e aplicativo:'));
   assert.ok(html.includes('GENIALIDADE PRODUÇÕES'));
   assert.ok(html.includes('GENIALIDADE PRODUÇÕES · ARTES'));
@@ -473,7 +473,7 @@ test('deployment preflight is wired into package scripts and CI', () => {
   assert.ok(preflight.includes('PWA icon'));
   assert.ok(read('manifest.webmanifest').includes('./icons/app-icon.svg'));
   assert.ok(preflight.includes('APP_SHELL'));
-  assert.ok(preflight.includes('assets/capa-frente-tempo-de-deus.jpg'));
+  assert.ok(preflight.includes('assets/capa-frente-tempo-de-deus.webp'));
   assert.ok(preflight.includes('contentHash'));
 });
 
@@ -680,7 +680,7 @@ test('offline Bible reader uses the same versioned cache as the service worker',
 
 test('hero cover declares intrinsic dimensions and high-priority decoding to reduce layout shift', () => {
   const html = read('index.html');
-  assert.ok(html.includes('width="722" height="1024"'));
+  assert.ok(html.includes('width="1083" height="1536"'));
   assert.ok(html.includes('fetchpriority="high"'));
   assert.ok(html.includes('decoding="async"'));
 });
