@@ -14,6 +14,17 @@ test('site identifies the book project independently', () => {
   assert.ok(html.includes('Esta é a obra central deste site e aplicativo:'));
 });
 
+test('service worker limits offline caching to the app scope and pinned Bible source', () => {
+  const sw = read('service-worker.js');
+  assert.ok(sw.includes("if (request.method !== 'GET') return;"));
+  assert.ok(sw.includes("url.origin !== APP_SCOPE.origin"));
+  assert.ok(sw.includes("!url.pathname.startsWith(APP_SCOPE.pathname)"));
+  assert.ok(sw.includes("url.origin === 'https://raw.githubusercontent.com'"));
+  assert.ok(sw.includes("a315a15e9f4d01883b62206fe441d57762f126b3"));
+  assert.ok(sw.includes("response.type === 'cors'"));
+  assert.ok(sw.includes("key.startsWith('tempo-de-deus-')"));
+});
+
 test('local study notebook sanitizes malformed, stale and oversized browser storage', () => {
   const app = read('app.js');
   assert.ok(app.includes("parsed && typeof parsed === 'object' && !Array.isArray(parsed)"));
