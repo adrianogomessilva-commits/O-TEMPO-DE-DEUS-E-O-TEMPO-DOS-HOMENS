@@ -30,7 +30,7 @@ O leitor carrega arquivos F4 originais sob demanda, fixados por commit. A ediç�
 
 ## Capa
 
-A apresentação principal usa somente a parte frontal da capa original aprovada. O caminho esperado é `assets/capa-frente-tempo-de-deus.jpg`. O arquivo de imagem ainda precisa ser incluído no repositório; até lá, o site mostra um fallback identificado e não simula que a imagem está publicada.
+A apresentação principal usa somente a parte frontal da capa original aprovada. O caminho esperado é `assets/capa-frente-tempo-de-deus.webp`. O arquivo original recebido está em formato WebP (1083 × 1536 px) e ainda precisa ser incluído no repositório; até lá, o site mantém um fallback identificado e não simula que a imagem está publicada.
 
 ## Desenvolvimento e segurança
 
