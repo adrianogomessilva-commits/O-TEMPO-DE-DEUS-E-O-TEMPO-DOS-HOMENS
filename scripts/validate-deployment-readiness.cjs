@@ -71,7 +71,7 @@ if (!shellMatch) {
   }
 }
 
-if (!exists('assets/capa-frente-tempo-de-deus.jpg')) {
+if (!exists('assets/capa-frente-tempo-de-deus.webp')) {
   warnings.push('Approved cover image is not present yet; the site must retain its explicit visual placeholder.');
 }
 
