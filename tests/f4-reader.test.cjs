@@ -130,3 +130,24 @@ test('reference span parser recognizes same-chapter and cross-chapter endpoints 
   assert.ok(resolveReferenceSpan('João 3:16-2:2',books).error);
   assert.ok(resolveReferenceSpan('João 3:16-3:15',books).error);
 });
+
+test('F4 reader resolves cross-chapter spans from observed source markers and rejects missing chapters or gaps',()=>{
+ const {resolveVerseSpan}=require('../bible/f4-reader.js');
+ const parsed=parseBook(['\\v Jo.3.16','Dezesseis.','\\v Jo.3.17','Dezessete.','\\v Jo.3.18','Dezoito.','\\v Jo.4.1','Um.','\\v Jo.4.2','Dois.'].join('\\n'));
+ const result=resolveVerseSpan(parsed,3,17,4,2);
+ assert.deepEqual(result.chapters.map(group=>[group.chapter,group.verses.map(v=>v.number)]),[[3,[17,18]],[4,[1,2]]]);
+ assert.match(resolveVerseSpan(parsed,3,17,5,2).error,/capítulo 4 está ausente/);
+ const gap=parseBook(['\\v Jo.3.16','Dezesseis.','\\v Jo.3.18','Dezoito.','\\v Jo.4.1','Um.','\\v Jo.4.2','Dois.'].join('\\n'));
+ assert.match(resolveVerseSpan(gap,3,16,4,2).error,/lacuna/);
+ assert.match(resolveVerseSpan(parsed,3,19,4,2).error,/inicial não encontrado/);
+ assert.match(resolveVerseSpan(parsed,3,17,4,3).error,/final não encontrado/);
+});
+test('Bible reader and workspace pass cross-chapter endpoints to source-backed rendering',()=>{
+ const fs=require('node:fs'),path=require('node:path');
+ const ui=fs.readFileSync(path.join(__dirname,'../bible/reader-ui.js'),'utf8');
+ const workspace=fs.readFileSync(path.join(__dirname,'../bible/workspace.js'),'utf8');
+ assert.ok(ui.includes('resolveVerseSpan(parsed,ref.chapter,ref.verse,ref.endRef.chapter,ref.endRef.verse)'));
+ assert.ok(ui.includes("heading.textContent='Capítulo '+group.chapter"));
+ assert.ok(workspace.includes('resolveReferenceSpan(queryInput.value, books)'));
+ assert.ok(workspace.includes('...(endRef ? { endRef } : {})'));
+});
