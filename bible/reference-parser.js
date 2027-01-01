@@ -47,7 +47,22 @@
     }
     return { error: 'Referência não reconhecida. Use o nome ou abreviação do livro e capítulo, por exemplo: João 3:16 ou Sl 23.' };
   }
-  const api = Object.freeze({ normalize, resolveReference });
+  function adjacentChapter(ref, books, direction) {
+    if (!ref || !Array.isArray(books) || ![-1, 1].includes(direction)) return null;
+    const index = books.findIndex(book => book.id === ref.bookId);
+    if (index < 0 || !Number.isSafeInteger(ref.chapter)) return null;
+    const book = books[index];
+    if (ref.chapter < 1 || ref.chapter > book.chapters) return null;
+    if (direction === 1) {
+      if (ref.chapter < book.chapters) return { bookId: book.id, chapter: ref.chapter + 1, verse: null };
+      const next = books[index + 1];
+      return next ? { bookId: next.id, chapter: 1, verse: null } : null;
+    }
+    if (ref.chapter > 1) return { bookId: book.id, chapter: ref.chapter - 1, verse: null };
+    const previous = books[index - 1];
+    return previous ? { bookId: previous.id, chapter: previous.chapters, verse: null } : null;
+  }
+  const api = Object.freeze({ normalize, resolveReference, adjacentChapter });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (root) root.BibleReferenceParser = api;
 })(typeof window !== 'undefined' ? window : globalThis);
