@@ -85,3 +85,5 @@
 .arts-feature-copy h3{font:500 clamp(22px,3vw,31px) Cinzel,serif;color:#f2d68f;margin:15px 0}
 .arts-feature-copy p{max-width:680px;color:var(--muted);font-size:14px}
 @media(max-width:760px){.platform-visual{min-height:350px;max-width:310px}.arts-feature{grid-template-columns:1fr;gap:24px}.arts-feature .cover-frame{max-width:290px}.arts-feature-copy{text-align:left}}
+.hero-cover{max-width:360px;width:100%;justify-self:center;align-self:center}
+@media(max-width:760px){.hero-cover{max-width:300px}}
