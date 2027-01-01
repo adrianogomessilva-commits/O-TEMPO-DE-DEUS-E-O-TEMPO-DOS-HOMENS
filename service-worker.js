@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tempo-de-deus-shell-v14';
+const CACHE_NAME = 'tempo-de-deus-shell-v13';
 const APP_SHELL = [
   './',
   './index.html',
