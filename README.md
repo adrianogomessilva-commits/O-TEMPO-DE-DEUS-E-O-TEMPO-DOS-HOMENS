@@ -79,5 +79,13 @@ O desenvolvimento continua em branch própria, mantendo publicação em produç�
 - A inspeção complementar da fonte fixa BLIVRE TR encontrou os 66 arquivos, códigos internos esperados, 1.189 capítulos e 31.101 marcadores de versículos. Essa inspeção não substitui a importação, arquivamento do pacote original com SHA-256, validação independente de sequência/conteúdo ou revisão editorial; o estado permanece `not-imported`.
 - O cache PWA foi atualizado para `tempo-de-deus-shell-v11`, e o leitor offline foi alinhado à mesma versão. Na ativação, o Service Worker remove caches antigos que começam com `tempo-de-deus-`, preservando o armazenamento local separado do aplicativo.
 - Um teste de regressão garante que o leitor offline abra exatamente o cache declarado pelo Service Worker.
-- GitHub Actions #53177420222 aprovou sintaxe, testes, catálogo bíblico e pré-validação de hospedagem para a revisão que alinhou o leitor à versão `v11`. Uma execução adicional após o novo teste de alinhamento está pendente.
+- GitHub Actions #53177490964 e #53177495596 concluíram com sucesso para o commit `0779a6c4ba16efd91cbcecc70f32bac2f8515951`, incluindo o teste que compara a versão do cache do leitor com a do Service Worker.
 - `main` continua preservada; PR #1 permanece aberto como rascunho; nenhuma publicação foi iniciada.
+
+## Auditoria Cloudflare — 01/01/2027
+
+- A lista de tokens de Workers Builds retornou zero tokens de build disponíveis.
+- A lista Pages retornou seis projetos existentes, todos vinculados a outros repositórios/aplicativos; nenhum é dedicado a esta plataforma.
+- A conexão de repositório GitHub para o projeto continua registrada no plano, mas, sem token de build disponível, nenhum Worker/preview foi criado nem qualquer publicação iniciada.
+- Não reutilizar `genialidade-system`, `genialidade-prata` ou outro projeto existente. A plataforma requer ambiente próprio e configuração validada.
+- Próximo requisito operacional: disponibilizar um token de build autorizado por Workers CI Write; depois revisar a configuração de preview isolada antes de qualquer publicação.
