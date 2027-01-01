@@ -17,10 +17,11 @@ Apresentar a obra e oferecer um ambiente de leitura, estudo e investigação. A 
 
 1. Preservar a obra e a capa original aprovada; usar somente a parte frontal da capa no site.
 2. Concluir o leitor bíblico com proveniência, licença e identificação individual de cada tradução.
-3. Implementar navegação por livros/capítulos, pesquisa, favoritos, destaques, anotações e histórico.
+3. Implementar e validar navegação por livros/capítulos, pesquisa, favoritos, destaques, anotações e histórico.
 4. Concluir armazenamento offline com testes em navegador e aparelho real.
 5. Ampliar estudos e caderno de investigação, com fontes e definições rastreáveis.
-6. Preparar sincronização segura somente após o armazenamento local estar validado.
+6. Sincronização segura somente após o armazenamento local estar validado.
+7. Desenvolver a sequência de sete imagens com fundamentação bíblica, limites interpretativos e identidade artística consistente.
 
 ## 4. Estado bíblico
 
@@ -29,10 +30,11 @@ A edição BLIVRE Textus Receptus está conectada aos arquivos F4 originais fixa
 ## 5. Preservação e publicação
 
 - Trabalhar somente em feat/site-app-foundation até revisão.
-- Manter main protegida e sem merge automático.
-- Manter PR #1 como rascunho.
-- Não publicar em produção sem revisão e autorização explícita.
-- Cloudflare: nenhum projeto dedicado, token de build, Worker ou preview foi confirmado nesta etapa. Não reutilizar recursos de outros projetos.
+- Manter main preservada e sem merge automático.
+- PR #1 permanece aberta, em rascunho e sem merge.
+- Cloudflare Pages **tempo-de-deus-preview** está conectado ao repositório e configurado para previews da branch feat/site-app-foundation.
+- Deploys de produção do projeto tempo-de-deus-preview estão desativados. Não ativar produção sem autorização explícita.
+- O preview é ambiente de avaliação e não deve ser descrito como site oficial publicado.
 
 ## 6. Critérios para preview
 
@@ -41,7 +43,15 @@ A edição BLIVRE Textus Receptus está conectada aos arquivos F4 originais fixa
 - Preview isolado na branch de desenvolvimento, sem ligação automática com produção.
 - Revisão visual, navegação e instalação PWA em dispositivo real.
 - Teste offline concluído e limitações do corpus claramente exibidas.
+- Verificar que o conteúdo e a documentação do preview correspondem ao commit anunciado.
 
 ## 7. Estado atual
 
-A base do site, PWA, leitor conectado à fonte e ferramentas pessoais de estudo existem em desenvolvimento. A capa frontal está preparada localmente, mas ainda precisa ser enviada ao repositório. O corpus bíblico integral não foi importado. Não há URL pública nem publicação de produção.
+- O site, a base PWA, o leitor conectado à fonte e as ferramentas pessoais de estudo existem na branch de desenvolvimento.
+- A PR #1 continua em rascunho, sem merge.
+- O preview Cloudflare mais recente verificado nesta atualização é https://10b3f26c.tempo-de-deus-preview.pages.dev, gerado a partir do commit 577ee2a33eb33fdc6553af4c3437ac22967fcb73; as etapas de build e deploy terminaram com sucesso.
+- O projeto de preview tem os deploys de produção desativados.
+- A capa frontal está preparada, mas ainda precisa ser incluída no repositório em assets/capa-frente-tempo-de-deus.jpg.
+- O corpus bíblico integral não foi importado nem validado localmente.
+- A revisão visual em dispositivos reais e o teste offline em aparelho real permanecem pendentes.
+- A estrutura das sete referências visuais está documentada; a sétima, Bússola Cósmica da Redenção, foi aprovada conceitualmente, mas a arte final ainda não foi criada nem incorporada ao site.
