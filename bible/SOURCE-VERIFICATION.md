@@ -47,3 +47,16 @@ A conexão do leitor e os testes automatizados não equivalem à validação int
 ## Créditos
 
 Bíblia Livre (BLIVRE), Copyright © Diego Santos, Mario Sérgio e Marco Teles. Fonte: https://sites.google.com/site/biblialivre/ — fevereiro de 2018. Licença Creative Commons Atribuição 3.0 Brasil: https://creativecommons.org/licenses/by/3.0/br/. Reprodução permitida desde que devidamente mencionados fonte e autores.
+
+
+## Leitura complementar dos arquivos F4 — 01/01/2027
+
+Foi feita uma inspeção direta dos 66 arquivos da edição Textus Receptus no commit-fonte fixado `a315a15e9f4d01883b62206fe441d57762f126b3`, sem copiar o texto para o repositório do aplicativo:
+
+- Os 66 arquivos responderam e apresentaram um único marcador `\\ubs-code`, correspondente ao código esperado do livro.
+- A contagem de capítulos de cada arquivo corresponde à estrutura de referência do catálogo: 66 livros e 1.189 capítulos.
+- Foram identificados 31.101 marcadores `\\v` nos arquivos consultados.
+- Não foram encontrados rótulos de versículos com sufixos alfabéticos nesta amostra completa.
+- O arquivo de Salmos contém 116 marcadores `\\psalm-title`. O parser agora associa cada título ao Salmo seguinte e a interface o apresenta antes dos versículos.
+
+**Limite desta inspeção:** ela confirma disponibilidade dos arquivos, códigos, capítulos e marcadores encontrados, mas não equivale à importação local do corpus, à validação independente de sequência e conteúdo versículo por versículo, ao arquivamento do pacote original com SHA-256 ou à revisão editorial. O estado de importação permanece `not-imported`.
