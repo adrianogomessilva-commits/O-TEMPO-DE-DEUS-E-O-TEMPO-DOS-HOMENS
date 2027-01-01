@@ -701,3 +701,28 @@ test('book cover fallback is explicit while the original binary is unavailable',
   assert.ok(html.includes('onerror="this.hidden=true;this.nextElementSibling.hidden=false"'));
   assert.ok(html.includes('A capa frontal original ainda não foi incluída neste preview.'));
 });
+
+
+test('primary interface keeps unique IDs and accessible names for controls and images', () => {
+  const html = read('index.html');
+  const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(new Set(ids).size, ids.length, 'HTML IDs must be unique');
+
+  const buttons = [...html.matchAll(/<button\\b[^>]*>[\\s\\S]*?<\\/button>/gi)].map(match => match[0]);
+  assert.ok(buttons.length > 0, 'expected interactive buttons');
+  for (const button of buttons) {
+    const text = button.replace(/<[^>]*>/g, '').trim();
+    assert.ok(text || /\\baria-label="[^"]+"/i.test(button), 'button needs an accessible name: ' + button);
+  }
+
+  const images = [...html.matchAll(/<img\\b[^>]*>/gi)].map(match => match[0]);
+  assert.ok(images.length > 0, 'expected meaningful images');
+  for (const image of images) {
+    assert.match(image, /\\balt="[^"]+"/i, 'image needs alternative text: ' + image);
+  }
+
+  const newTabLinks = [...html.matchAll(/<a\\b[^>]*target="_blank"[^>]*>/gi)].map(match => match[0]);
+  for (const link of newTabLinks) {
+    assert.match(link, /\\brel="[^"]*noopener[^"]*"/i, 'new-tab link needs noopener protection: ' + link);
+  }
+});
