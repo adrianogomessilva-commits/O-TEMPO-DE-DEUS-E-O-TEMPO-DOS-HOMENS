@@ -562,9 +562,9 @@ test('BLIVRE corpus validator checks archive provenance and all 66 USFM books an
     fs.writeFileSync(path.join(temp, 'source-manifest.json'), JSON.stringify(manifest));
     for (const book of books) {
       const code = USFM_BOOK_CODES[book.id - 1];
-      const lines = ['\id ' + code];
+      const lines = ['\\id ' + code];
       for (let chapter = 1; chapter <= book.chapters; chapter++) {
-        lines.push('\c ' + chapter, '\v 1 texto de teste');
+        lines.push('\\c ' + chapter, '\\v 1 texto de teste');
       }
       fs.writeFileSync(path.join(temp, code + '.usfm'), lines.join('\n'), 'utf8');
     }
@@ -581,20 +581,20 @@ test('BLIVRE corpus validator checks archive provenance and all 66 USFM books an
 
     const genesisPath = path.join(temp, 'GEN.usfm');
     const validGenesis = fs.readFileSync(genesisPath, 'utf8');
-    fs.writeFileSync(genesisPath, validGenesis.replace('\v 1 texto de teste', '\v 1a texto de teste\n\v 2-3 texto de teste'));
+    fs.writeFileSync(genesisPath, validGenesis.replace('\\v 1 texto de teste', '\\v 1a texto de teste\n\v 2-3 texto de teste'));
     const suffixAndRangeResult = validateBibleCorpus({ corpusDirectory: temp, editionId: 'blivre-ptbr-tr' });
     assert.equal(suffixAndRangeResult.books, 66);
     assert.equal(suffixAndRangeResult.chapters, 1189);
     assert.equal(suffixAndRangeResult.verseMarkers, 1190);
     fs.writeFileSync(genesisPath, validGenesis, 'utf8');
-    fs.writeFileSync(genesisPath, validGenesis.replace('\v 1 texto de teste', '\v 1 texto de teste\n\v 3 texto de teste'));
+    fs.writeFileSync(genesisPath, validGenesis.replace('\\v 1 texto de teste', '\\v 1 texto de teste\n\v 3 texto de teste'));
     assert.throws(
       () => validateBibleCorpus({ corpusDirectory: temp, editionId: 'blivre-ptbr-tr' }),
       /verse sequence has a gap or reversal/
     );
     fs.writeFileSync(genesisPath, validGenesis, 'utf8');
 
-    fs.writeFileSync(genesisPath, validGenesis.replace('\c 1', '\c 50'));
+    fs.writeFileSync(genesisPath, validGenesis.replace('\\c 1', '\\c 50'));
     assert.throws(
       () => validateBibleCorpus({ corpusDirectory: temp, editionId: 'blivre-ptbr-tr' }),
       /chapter markers are out of order or incomplete/
