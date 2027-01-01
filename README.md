@@ -2,15 +2,16 @@
 
 **Um momento finito e um momento infinito**
 
-Projeto editorial e digital independente de **Adriano Gomes da Silva**. Este repositório contém o site responsivo, a base do aplicativo instalável (PWA), o leitor bíblico e ferramentas de estudo relacionadas à obra.
+Obra de **GENIALIDADE PRODUÇÕES**, na área de **ARTES**, de autoria de **Adriano Gomes da Silva**. Este repositório contém o site responsivo, a base do aplicativo instalável (PWA), o leitor bíblico e ferramentas de estudo relacionadas à obra.
 
 ## Identidade e separação
 
 - **Nome do projeto:** O Tempo de Deus e o Tempo dos Homens.
 - **Autor:** Adriano Gomes da Silva.
-- **Natureza:** obra literária com site e aplicativo próprios.
+- **Vínculo editorial:** GENIALIDADE PRODUÇÕES → ARTES.
+- **Natureza:** obra literária integrada à área de Artes, com site e aplicativo dedicados.
 - **Prioridade de conteúdo:** Bíblia, leitura, estudos e investigação dos conceitos da obra.
-- Este projeto é independente da GENIALIDADE PRODUÇÕES. Não compartilhar marca, identidade visual, repositórios ou infraestrutura entre os dois projetos.
+- O site e o aplicativo são produtos digitais da obra dentro da estrutura de GENIALIDADE PRODUÇÕES; não representam uma editora ou organização independente.
 
 ## O que está implementado
 
