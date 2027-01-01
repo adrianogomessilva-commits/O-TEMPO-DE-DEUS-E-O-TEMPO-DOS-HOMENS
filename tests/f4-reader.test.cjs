@@ -176,10 +176,17 @@ test('F4 corpus audit records chapter boundaries from original verse markers',()
 
 test('F4 corpus audit rejects missing chapter and verse sequences',()=>{
   const {inspectF4Book}=require('../scripts/validate-bible-f4-corpus.cjs');
-  assert.throws(()=>inspectF4Book([
+  const gap=inspectF4Book([
     '\\v Gn.1.1 Primeiro.',
     '\\v Gn.1.3 Terceiro.'
-  ].join('\n'),1,'gen.txt'),/gap or reversal/);
+  ].join('\n'),1,'gen.txt');
+  assert.deepEqual(gap[0].missingVerses,[2]);
+  assert.equal(gap[0].hasNumberingGap,true);
+  assert.throws(()=>inspectF4Book([
+    '\\v Gn.1.1 Primeiro.',
+    '\\v Gn.1.3 Terceiro.',
+    '\\v Gn.1.2 Reversão.'
+  ].join('\n'),1,'gen.txt'),/numeric verse reversal/);
   assert.throws(()=>inspectF4Book([
     '\\v Gn.1.1 Primeiro.',
     '\\v Gn.3.1 Terceiro capítulo.'
