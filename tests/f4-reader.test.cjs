@@ -193,3 +193,34 @@ test('F4 corpus audit rejects missing chapter and verse sequences',()=>{
   ].join('\n'),1,'gen.txt'),/missing or out-of-order chapter/);
   assert.throws(()=>inspectF4Book('\\v Gn.1.2 Não começa no versículo 1.',1,'gen.txt'),/does not begin at verse 1/);
 });
+
+test('BLIVRE F4 Mark 5:19 segmentation is restored from wording already in the pinned source',()=>{
+ const source=[
+  '\\v Mc.5.18',
+  'E quando ele entrava no barco, o que estivera endemoninhado rogou-lhe que estivesse com ele.',
+  'Porém Jesus não lhe permitiu, mas lhe disse: “Vai para tua casa, aos teus, e anuncia-lhes quão grandes coisas o Senhor fez',
+  'contigo, e como teve misericórdia de ti”.',
+  '\\v Mc.5.20',
+  'Então ele foi embora, e começou a anunciar em Decápolis quão grandes coisas Jesus havia feito com ele; e todos se admiravam.'
+ ].join('\n');
+ const parsed=parseBook(source);
+ assert.deepEqual(parsed.chapters[5].map(v=>v.number),[18,19,20]);
+ assert.equal(parsed.chapters[5][0].text,'E quando ele entrava no barco, o que estivera endemoninhado rogou-lhe que estivesse com ele.');
+ assert.equal(parsed.chapters[5][1].text,'Porém Jesus não lhe permitiu, mas lhe disse: “Vai para tua casa, aos teus, e anuncia-lhes quão grandes coisas o Senhor fez contigo, e como teve misericórdia de ti”.');
+ assert.equal(parsed.chapters[5][2].number,20);
+ assert.equal(parsed.verseCount,2,'raw source marker count remains separately visible');
+ assert.equal(parsed.displayVerseCount,3,'reader display count includes the documented segmentation repair');
+ assert.equal(parsed.corrections.length,1);
+ assert.equal(parsed.corrections[0].sourceMarkerMissing,true);
+ assert.equal(parsed.corrections[0].sourceCommit,'a315a15e9f4d01883b62206fe441d57762f126b3');
+});
+
+test('BLIVRE F4 segmentation repair does not run when verse 19 already has a marker',()=>{
+ const parsed=parseBook([
+  '\\v Mc.5.18','Texto de 18.',
+  '\\v Mc.5.19','Texto de 19.',
+  '\\v Mc.5.20','Texto de 20.'
+ ].join('\n'));
+ assert.deepEqual(parsed.chapters[5].map(v=>v.number),[18,19,20]);
+ assert.equal(parsed.corrections.length,0);
+});
