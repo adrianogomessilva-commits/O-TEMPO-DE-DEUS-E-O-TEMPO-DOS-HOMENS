@@ -21,6 +21,15 @@ function parseBook(source){
  if(!verseCount)throw new Error('Arquivo F4 sem marcadores de versículos reconhecíveis.');
  return {chapters,metadata,verseCount};
 }
+function resolveVerseRange(parsed,chapter,start,end){
+ const verses=parsed?.chapters?.[chapter];
+ if(!Array.isArray(verses)||!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start<1||end<start)
+  return {error:'Intervalo inválido ou capítulo ausente na fonte selecionada.'};
+ const first=verses.findIndex(v=>v.number===start),last=verses.findIndex(v=>v.number===end);
+ if(first<0||last<0||last<first)
+  return {error:'Um dos limites do intervalo não existe neste capítulo da edição selecionada.'};
+ return {verses:verses.slice(first,last+1)};
+}
 function searchBook(parsed,query,bookId,bookName,limit){const needle=normalize(query);if(needle.length<2)return[];const out=[];for(const[ch,verses]of Object.entries(parsed.chapters))for(const v of verses)if(normalize(v.text).includes(needle)){out.push({bookId,bookName,chapter:Number(ch),verse:v.number,text:v.text});if(out.length>=(limit||100))return out;}return out;}
-const api={parseBook,searchBook,normalize};root.BibleF4Reader=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
+const api={parseBook,searchBook,resolveVerseRange,normalize};root.BibleF4Reader=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
