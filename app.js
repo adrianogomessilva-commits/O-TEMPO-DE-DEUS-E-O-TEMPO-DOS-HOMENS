@@ -88,7 +88,7 @@
     licenseLine.textContent = 'Licença: ' + license;
     const stateLine = document.createElement('p');
     stateLine.textContent = item.id === 'blivre-ptbr-tr'
-      ? 'Texto F4 original disponível em fonte oficial fixada por commit e carregado sob demanda. A comparação independente confirmou os limites finais dos 1.189 capítulos; ainda há investigação de lacunas internas, revisão editorial e importação integral pendentes. O resultado não certifica todo o texto.'
+      ? 'Texto original F4 disponível em fonte oficial fixada por commit e carregado sob demanda. A comparação independente confirmou os limites finais dos 1.189 capítulos; ainda há investigação de lacunas internas, revisão editorial e importação integral pendentes. O resultado não certifica todo o texto.'
       : item.importStatus === 'imported-and-verified'
         ? 'Corpus importado; a validação de leitura deve ser confirmada separadamente.'
         : 'Metadados cadastrados. Texto integral desta variante ainda não está conectado ao leitor.';
