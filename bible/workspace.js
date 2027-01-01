@@ -3,6 +3,7 @@
   'use strict';
   const bookSelect = document.getElementById('bible-book');
   const chapterSelect = document.getElementById('bible-chapter');
+  const verseSelect = document.getElementById('bible-verse');
   const openButton = document.getElementById('open-bible-reference');
   const navigationStatus = document.getElementById('bible-navigation-status');
   const previousChapterButton = document.getElementById('bible-previous-chapter');
@@ -167,6 +168,7 @@
   };
   const populateChapters = (book, selectedChapter) => {
     chapterSelect.replaceChildren();
+    if (verseSelect) { verseSelect.replaceChildren(); const placeholder = document.createElement('option'); placeholder.value = ''; placeholder.textContent = 'Todos os versículos do capítulo'; verseSelect.append(placeholder); verseSelect.disabled = true; }
     for (let number = 1; number <= book.chapters; number++) {
       const option = document.createElement('option');
       option.value = String(number); option.textContent = 'Capítulo ' + number;
@@ -176,15 +178,50 @@
     chapterSelect.value = String(selectedChapter || 1);
     openButton.disabled = false;
   };
+  const populateVerses = detail => {
+    if (!verseSelect || !detail || !Array.isArray(detail.verses)) return;
+    verseSelect.replaceChildren();
+    const all = document.createElement('option');
+    all.value = '';
+    all.textContent = 'Todos os versículos do capítulo';
+    verseSelect.append(all);
+    const seen = new Set();
+    detail.verses.forEach(item => {
+      if (!Number.isSafeInteger(item.number) || seen.has(item.number)) return;
+      seen.add(item.number);
+      const option = document.createElement('option');
+      option.value = String(item.number);
+      option.textContent = 'Versículo ' + (item.label || item.number);
+      verseSelect.append(option);
+    });
+    verseSelect.disabled = seen.size === 0;
+    if (current && current.bookId === detail.bookId && current.chapter === detail.chapter && current.verse) {
+      verseSelect.value = String(current.verse);
+    }
+  };
+  window.addEventListener('bible:chapter-loaded', event => populateVerses(event.detail));
   const resolveReference = input => referenceParser.resolveReference(input, books);
 
   bookSelect?.addEventListener('change', () => {
     const book = books.find(item => item.id === Number(bookSelect.value));
     if (book) populateChapters(book, 1);
   });
+  chapterSelect?.addEventListener('change', () => {
+    const book = books.find(item => item.id === Number(bookSelect.value));
+    if (book) selectReference({ bookId: book.id, chapter: Number(chapterSelect.value) }, true);
+  });
   openButton?.addEventListener('click', () => {
     const book = books.find(item => item.id === Number(bookSelect.value));
     if (book) selectReference({ bookId: book.id, chapter: Number(chapterSelect.value) }, true);
+  });
+  verseSelect?.addEventListener('change', () => {
+    const book = books.find(item => item.id === Number(bookSelect.value));
+    const verse = Number(verseSelect.value);
+    if (book && Number.isSafeInteger(verse) && verse > 0) {
+      selectReference({ bookId: book.id, chapter: Number(chapterSelect.value), verse }, true);
+    } else if (book) {
+      selectReference({ bookId: book.id, chapter: Number(chapterSelect.value) }, true);
+    }
   });
   const moveChapter = direction => {
     if (!current) return;
