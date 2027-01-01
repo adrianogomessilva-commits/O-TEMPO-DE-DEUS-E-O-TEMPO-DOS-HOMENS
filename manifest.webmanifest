@@ -1,7 +1,7 @@
 {
-  "name": "GENIALIDADE PRODUÇÕES",
-  "short_name": "GENIALIDADE",
-  "description": "Plataforma integrada de Bíblia, biblioteca de traduções, livros, estudos, conhecimento e Artes.",
+  "name": "O Tempo de Deus e o Tempo dos Homens",
+  "short_name": "O Tempo de Deus",
+  "description": "Site e aplicativo da obra O Tempo de Deus e o Tempo dos Homens, com Bíblia, estudos e caderno de pesquisa.",
   "lang": "pt-BR",
   "start_url": "./",
   "display": "standalone",
