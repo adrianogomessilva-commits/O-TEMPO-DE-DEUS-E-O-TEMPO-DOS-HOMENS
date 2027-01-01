@@ -89,3 +89,11 @@
 @media(max-width:760px){.hero-cover{max-width:300px}}
 
 .bible-chapter-navigation{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0}.bible-chapter-navigation button{background:transparent;cursor:pointer}.bible-chapter-navigation button:disabled{opacity:.45;cursor:not-allowed}
+
+
+/* Simple Bible navigation: book, chapter and optional verse are the primary controls. */
+.bible-intro,.translation-catalog,.bible-reference-search,.bible-offline-tools,.bible-personal-tools,.bible-chapter-navigation{display:none!important}
+.bible-navigation-simple{grid-template-columns:1fr 1fr 1fr;align-items:end}
+.bible-navigation-simple button{grid-column:1/-1;justify-self:start}
+.bible-navigation-simple select{min-height:48px}
+@media(max-width:760px){.bible-navigation-simple{grid-template-columns:1fr}.bible-navigation-simple button{grid-column:auto;width:100%}}
