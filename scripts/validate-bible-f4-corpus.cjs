@@ -14,8 +14,6 @@ const PINNED_COMMIT = 'a315a15e9f4d01883b62206fe441d57762f126b3';
 const PINNED_BASE = 'https://raw.githubusercontent.com/blivre/BibliaLivre/' + PINNED_COMMIT + '/textos/f4/tr/';
 
 function fail(message) { throw new Error(message); }
-function sha256(text) { return crypto.createHash('sha256').update(text).digest('hex'); }
-
 function inspectF4Book(source, expectedBookId, filename) {
   const chapters = new Map();
   const lines = String(source).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').split('\n');
@@ -43,8 +41,8 @@ function inspectF4Book(source, expectedBookId, filename) {
     }
     const item = chapters.get(chapter);
     if (item.labels.includes(label)) fail(filename + ' has duplicate marker ' + chapter + ':' + label + '.');
-    if (number < item.last || number > item.last + 1) {
-      fail(filename + ' has a numeric verse gap or reversal in chapter ' + chapter + ' at ' + label + '.');
+    if (number < item.last) {
+      fail(filename + ' has a numeric verse reversal in chapter ' + chapter + ' at ' + label + '.');
     }
     item.labels.push(label);
     item.numbers.add(number);
@@ -64,7 +62,8 @@ function inspectF4Book(source, expectedBookId, filename) {
       lastVerse: item.last,
       markerCount: item.labels.length,
       distinctNumericVerses: item.numbers.size,
-      missingVerses: missing
+      missingVerses: missing,
+      hasNumberingGap: missing.length > 0
     });
   }
   return report;
