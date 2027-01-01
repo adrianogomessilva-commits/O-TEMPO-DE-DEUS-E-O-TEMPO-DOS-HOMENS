@@ -17,9 +17,28 @@ function parseBook(source){
   if(/^\\(?:name-long|name-short|abbreviation|ubs-code)$/.test(line)||/^\\\*(?:name-long|name-short|abbreviation|ubs-code)$/.test(line)||/^\\[A-Za-z][A-Za-z0-9_-]*$/.test(line)||/^\\\*[A-Za-z][A-Za-z0-9_-]*$/.test(line))continue;
   if(current)current.parts.push(raw);
  }
- finishVerse();const verseCount=Object.values(chapters).reduce((s,c)=>s+c.length,0);
+ finishVerse();const verseCount=Object.values(chapters).reduce((s,c)=>s+c.length,0);const corrections=[];
+ // Verified segmentation repair: the pinned BLIVRE F4 source has the complete
+ // wording of Mark 5:19 after the sentence for 5:18, but omits the \v Mc.5.19
+ // marker. Split only this exact known boundary; never fetch or invent wording.
+ const mark5=chapters[5];
+ if(bookCode==='Mc'&&Array.isArray(mark5)&&!mark5.some(v=>v.number===19)){
+  const verse18=mark5.find(v=>v.number===18);
+  const boundary='Porém Jesus não lhe permitiu, mas lhe disse:';
+  const at=verse18?.text.indexOf(boundary)??-1;
+  if(at>0){
+   const original=verse18.text;
+   const preceding=clean(original.slice(0,at));
+   const recovered=clean(original.slice(at));
+   if(preceding.endsWith('.')&&recovered.startsWith(boundary)){
+    verse18.text=preceding;
+    mark5.splice(mark5.indexOf(verse18)+1,0,{bookCode:'Mc',chapter:5,number:19,verseLabel:'19',text:recovered,footnotes:[]});
+    corrections.push({id:'blivre-f4-mc-5-19-segmentation',bookCode:'Mc',chapter:5,verse:19,kind:'source-text-segmentation',sourceMarkerMissing:true,wordingSource:'same pinned F4 source, formerly attached to verse 18',sourceCommit:'a315a15e9f4d01883b62206fe441d57762f126b3'});
+   }
+  }
+ }
  if(!verseCount)throw new Error('Arquivo F4 sem marcadores de versículos reconhecíveis.');
- return {chapters,metadata,verseCount};
+ return {chapters,metadata,verseCount,displayVerseCount:Object.values(chapters).reduce((s,c)=>s+c.length,0),corrections};
 }
 function inspectChapterBounds(parsed,chapter){
  const verses=parsed?.chapters?.[chapter];
