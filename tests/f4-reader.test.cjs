@@ -1,3 +1,5 @@
+const {resolveReference,normalize}=require('../bible/reference-parser.js');
+const books=require('../bible/books-pt-BR.json').books;
 const test=require('node:test');const assert=require('node:assert/strict');const{parseBook,searchBook}=require('../bible/f4-reader.js');
 test('F4 parser reads verses and preserves added text',()=>{const p=parseBook(['\\name-long','Gênesis','\\*name-long','\\v Gn.1.1','No princípio criou Deus os céus e a terra.','\\v Gn.1.2','A terra estava vazia.','\\added','palavra acrescentada','\\*added'].join('\n'));assert.equal(p.verseCount,2);assert.equal(p.chapters[1][0].text,'No princípio criou Deus os céus e a terra.');assert.match(p.chapters[1][1].text,/palavra acrescentada/);});
 test('F4 parser separates footnotes',()=>{const p=parseBook(['\\v Gn.1.1','Texto do versículo','\\fn','Nota explicativa','\\*fn','\\v Gn.1.2','Outro texto'].join('\n'));assert.equal(p.chapters[1][0].text,'Texto do versículo');assert.deepEqual(p.chapters[1][0].footnotes,['Nota explicativa']);});
@@ -5,3 +7,22 @@ test('F4 search ignores accents',()=>{const p=parseBook(['\\v Gn.1.1','No princ�
 test('F4 parser rejects files without verse markers',()=>assert.throws(()=>parseBook('Arquivo sem marcadores'),/sem marcadores de versículos/));
 
 test('F4 parser assigns Psalm superscriptions to the following Psalm',()=>{const p=parseBook(['\\v Sl.2.1','Versículo anterior.','\\psalm-title','Salmo de Davi,','quando fugia de seu filho.','\\*psalm-title','\\v Sl.3.1','Senhor, como se têm multiplicado meus adversários.'].join('\n'));assert.equal(p.chapters[2][0].text,'Versículo anterior.');assert.equal(p.metadata[3],'Salmo de Davi, quando fugia de seu filho.');assert.equal(p.chapters[3][0].text,'Senhor, como se têm multiplicado meus adversários.');});
+
+test('reference parser resolves accented names and common abbreviations',()=>{
+  assert.deepEqual(resolveReference('Gênesis 1:1',books).ref,{bookId:1,chapter:1,verse:1});
+  assert.deepEqual(resolveReference('Gn 1',books).ref,{bookId:1,chapter:1,verse:null});
+  assert.deepEqual(resolveReference('Sl 23',books).ref,{bookId:19,chapter:23,verse:null});
+  assert.deepEqual(resolveReference('Jo 3:16',books).ref,{bookId:43,chapter:3,verse:16});
+});
+test('reference parser distinguishes Jó from João',()=>{
+  assert.deepEqual(resolveReference('Jó 1:1',books).ref,{bookId:18,chapter:1,verse:1});
+  assert.deepEqual(resolveReference('João 1:1',books).ref,{bookId:43,chapter:1,verse:1});
+});
+test('reference parser rejects unknown books, invalid chapters and zero verses',()=>{
+  assert.ok(resolveReference('Livro inventado 1',books).error);
+  assert.ok(resolveReference('Gênesis 51',books).error);
+  assert.ok(resolveReference('João 3:0',books).error);
+});
+test('reference normalization ignores accents and punctuation',()=>{
+  assert.equal(normalize('Cânticos 2:1'),'canticos2:1');
+});
