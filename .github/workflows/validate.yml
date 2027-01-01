@@ -28,5 +28,7 @@ jobs:
         run: npm test
       - name: Validate Bible catalog provenance and import state
         run: npm run validate:bible
+      - name: Audit all pinned original F4 files and 1,189 chapter boundaries
+        run: npm run audit:bible-f4-source
       - name: Validate static deployment readiness
         run: npm run validate:deployment
