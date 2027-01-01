@@ -37,6 +37,7 @@ function inspectF4Book(source, expectedBookId, filename) {
     if (bookCode !== code) fail(filename + ' contains mixed book codes (' + bookCode + ', ' + code + ').');
     if (!chapters.has(chapter)) {
       if (chapter !== previousChapter + 1) fail(filename + ' has a missing or out-of-order chapter before ' + chapter + '.');
+      if (number !== 1) fail(filename + ' chapter ' + chapter + ' does not begin at verse 1.');
       chapters.set(chapter, { labels: [], numbers: new Set(), first: number, last: number });
       previousChapter = chapter;
     }
