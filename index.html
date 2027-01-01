@@ -102,10 +102,11 @@
       <section class="bible-workspace" id="leitor-biblico" aria-labelledby="bible-workspace-title">
         <div class="workspace-heading"><p class="eyebrow">AMBIENTE PESSOAL DE LEITURA</p><h3 id="bible-workspace-title">Navegação e organização bíblica</h3>
         <p>O leitor apresenta o texto original da edição BLIVRE Textus Receptus, com navegação por livro, capítulo e versículo. A variante Nestle 1904 permanece separada e ainda não está conectada a este leitor.</p></div>
-        <div class="bible-navigation">
-          <div><label for="bible-book">Livro</label><select id="bible-book"><option value="">Carregando livros…</option></select></div>
-          <div><label for="bible-chapter">Capítulo</label><select id="bible-chapter" disabled><option value="">Selecione um livro</option></select></div>
-          <button class="gold-button" id="open-bible-reference" type="button" disabled>Abrir referência</button>
+        <div class="bible-navigation bible-navigation-simple">
+          <div><label for="bible-book">1. Escolha o livro</label><select id="bible-book"><option value="">Carregando livros…</option></select></div>
+          <div><label for="bible-chapter">2. Escolha o capítulo</label><select id="bible-chapter" disabled><option value="">Selecione um livro</option></select></div>
+          <div><label for="bible-verse">3. Escolha o versículo (opcional)</label><select id="bible-verse" disabled><option value="">Todos os versículos do capítulo</option></select></div>
+          <button class="gold-button" id="open-bible-reference" type="button" disabled>Abrir capítulo</button>
         </div>
         <p id="bible-navigation-status" class="save-status" role="status" aria-live="polite">Carregando apenas a estrutura de referências.</p>
         <div class="bible-reference-search">
