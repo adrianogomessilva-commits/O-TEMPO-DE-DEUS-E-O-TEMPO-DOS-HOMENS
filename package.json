@@ -2,7 +2,7 @@
   "name": "o-tempo-de-deus-e-o-tempo-dos-homens",
   "version": "0.1.0",
   "private": true,
-  "description": "Plataforma integrada GENIALIDADE PRODUÇÕES, com Bíblia, biblioteca, livros, estudos, conhecimento e Artes.",
+  "description": "Site e aplicativo da obra O Tempo de Deus e o Tempo dos Homens, com Bíblia e ferramentas de estudo.",
   "scripts": {
     "test": "node --test",
     "validate:bible": "node scripts/validate-bible-catalog.cjs",
