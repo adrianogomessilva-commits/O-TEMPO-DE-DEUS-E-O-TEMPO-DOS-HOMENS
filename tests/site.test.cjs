@@ -619,3 +619,12 @@ test('Bible backup interface clearly warns that exported notes are not encrypted
   assert.ok(css.includes('.backup-privacy'));
   assert.ok(css.includes('.bible-backup-tools input[type=file]'));
 });
+
+
+test('F4 reader renders Psalm superscriptions before the correct chapter text', () => {
+  const reader = read('bible/reader-ui.js');
+  const css = read('styles.css');
+  assert.ok(reader.includes('parsed.metadata[ref.chapter]'));
+  assert.ok(reader.includes("subtitle.className='bible-psalm-title'"));
+  assert.ok(css.includes('.bible-psalm-title'));
+});
