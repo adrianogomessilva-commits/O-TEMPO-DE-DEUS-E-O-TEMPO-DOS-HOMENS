@@ -78,7 +78,7 @@ test('reference parser resolves same-chapter verse intervals without inventing e
 
 test('F4 reader validates both interval endpoints against the real chapter',()=>{
   const {resolveVerseRange}=require('../bible/f4-reader.js');
-  const parsed=parseBook(['\\\\v Gn.1.1','Primeiro versículo.','\\\\v Gn.1.2','Segundo versículo.','\\\\v Gn.1.3','Terceiro versículo.'].join('\\n'));
+  const parsed=parseBook(['\\v Gn.1.1','Primeiro versículo.','\\v Gn.1.2','Segundo versículo.','\\v Gn.1.3','Terceiro versículo.'].join('\n'));
   assert.deepEqual(resolveVerseRange(parsed,1,1,2).verses.map(v=>v.number),[1,2]);
   assert.deepEqual(resolveVerseRange(parsed,1,2,3).verses.map(v=>v.text),['Segundo versículo.','Terceiro versículo.']);
   assert.match(resolveVerseRange(parsed,1,1,4).error,/limites do intervalo/);
