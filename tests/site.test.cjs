@@ -645,12 +645,12 @@ test('offline Bible reader uses the same versioned cache as the service worker',
   assert.ok(reader.includes("caches.open('" + match[1] + "')"), 'offline reader must open the same cache');
 });
 
-test('platform hero and Arts work are visually distinct sections', () => {
+test('book cover hero and book details section are responsive', () => {
   const html = read('index.html');
   const css = read('styles.css');
-  assert.ok(html.includes('<div class="platform-visual"'));
+  assert.ok(html.includes('<div class="cover-frame hero-cover">'));
   assert.ok(html.includes('<section class="section" id="artes">'));
-  assert.ok(css.includes('.platform-visual{'));
+  assert.ok(css.includes('.hero-cover{'));
   assert.ok(css.includes('.arts-feature{'));
   assert.ok(css.includes('.arts-feature{grid-template-columns:1fr;gap:24px}'));
 });
