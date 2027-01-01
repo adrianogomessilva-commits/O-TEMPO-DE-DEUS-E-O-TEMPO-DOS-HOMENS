@@ -645,6 +645,13 @@ test('offline Bible reader uses the same versioned cache as the service worker',
   assert.ok(reader.includes("caches.open('" + match[1] + "')"), 'offline reader must open the same cache');
 });
 
+test('hero cover declares intrinsic dimensions and high-priority decoding to reduce layout shift', () => {
+  const html = read('index.html');
+  assert.ok(html.includes('width="722" height="1024"'));
+  assert.ok(html.includes('fetchpriority="high"'));
+  assert.ok(html.includes('decoding="async"'));
+});
+
 test('book cover hero and book details section are responsive', () => {
   const html = read('index.html');
   const css = read('styles.css');
