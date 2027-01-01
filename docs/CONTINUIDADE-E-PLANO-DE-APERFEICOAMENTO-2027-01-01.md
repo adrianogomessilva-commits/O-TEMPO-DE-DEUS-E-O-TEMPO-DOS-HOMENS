@@ -61,6 +61,12 @@ A área de Estudos deve ser desenvolvida separadamente do leitor bíblico e orga
 ### Etapa E — Preservação das formulações originais
 As expressões **P=0, A=0, F=0** e **“Tudo é zero, mas tudo zero não é igual a zero”** pertencem ao material conceitual já registrado e devem ser preservadas para investigação. Não atribuir novos significados às letras, não alterar fórmulas e não apresentar uma hipótese como demonstração antes de recuperar as definições, premissas e derivações originais.
 
+### Registro da tese apresentada na arte original
+
+A imagem de capa completa recuperada contém, na contracapa, a formulação central da investigação: o tempo humano pode ser compreendido como o percurso pelo qual a realidade vai sendo revelada ao homem, enquanto sua totalidade permanece conhecida pelo Criador. O texto distingue **criar** de **revelar** e formula a pergunta: “Estamos vendo a criação acontecer, ou estamos apenas vendo a criação ser revelada?”
+
+Essa formulação deve ser preservada como tese/pergunta orientadora da obra. Não deve ser apresentada automaticamente como doutrina bíblica explícita, resultado científico ou demonstração matemática. O trabalho de Estudos deverá confrontá-la com o contexto integral das Escrituras e, separadamente, examinar seus argumentos filosóficos e matemáticos, registrando convergências, limites e objeções.
+
 ### Etapa F — Livro e experiência digital
 1. Retomar a estrutura integral do livro, capítulos, subtítulos, marcadores e progresso de leitura.
 2. Relacionar cada capítulo aos estudos e às referências bíblicas pertinentes, sem misturar comentário com texto bíblico.
