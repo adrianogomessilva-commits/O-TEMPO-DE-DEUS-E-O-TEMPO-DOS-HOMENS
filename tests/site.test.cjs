@@ -16,6 +16,7 @@ test('site identifies the book project independently', () => {
 
 test('site references the original cover asset path', () => {
   assert.ok(read('index.html').includes('assets/capa-frente-tempo-de-deus.jpg'));
+  assert.ok(read('index.html').includes('class=\"cover-frame hero-cover\"'));
 });
 
 test('document declares author and social sharing metadata without inventing a canonical URL', () => {
