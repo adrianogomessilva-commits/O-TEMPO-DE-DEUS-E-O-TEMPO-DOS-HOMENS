@@ -66,7 +66,7 @@ O desenvolvimento continua em branch própria, mantendo publicação em produç�
 - `bible/source-manifest.json` fixa a origem no commit `a315a15e9f4d01883b62206fe441d57762f126b3` e mapeia os 66 arquivos da variante TR.
 - A origem é `textos/f4/tr/*.txt` do repositório oficial BLIVRE. O leitor não converte esses arquivos para USFM; o validador USFM existente continua reservado ao pacote oficial USFM do eBible.org.
 - A pesquisa textual percorre a edição BLIVRE TR e devolve referências clicáveis. Favoritos, destaques, anotações e histórico continuam separados por edição e armazenados localmente; backup JSON permanece disponível.
-- O botão “Baixar Bíblia para leitura offline” percorre os 66 arquivos. O Service Worker (`tempo-de-deus-shell-v11`) permite cache somente para a URL raw do repositório BLIVRE no commit fixado. A disponibilidade offline depende de concluir o download e ainda precisa ser confirmada em navegador/dispositivo real.
+- O botão “Baixar Bíblia para leitura offline” percorre os 66 arquivos. O Service Worker (`tempo-de-deus-shell-v12`) permite cache somente para a URL raw do repositório BLIVRE no commit fixado. A disponibilidade offline depende de concluir o download e ainda precisa ser confirmada em navegador/dispositivo real.
 - A edição N4 continua separada e não está ligada ao leitor. Não há conversão silenciosa entre F4 e USFM nem mistura entre Textus Receptus e Nestle 1904.
 - **Limites ainda abertos:** validar estruturalmente os 66 arquivos F4 reais, comparar capítulos/versículos com índices oficiais, conferir amostras editoriais, registrar hashes SHA-256 de um pacote original arquivado, testar acessibilidade e funcionamento offline real. Os testes F4 atuais usam fixtures e não substituem a validação do corpus completo.
 - A sincronização entre dispositivos continua desativada; notas, favoritos, destaques e histórico ficam no dispositivo e navegador.
@@ -78,7 +78,7 @@ O desenvolvimento continua em branch própria, mantendo publicação em produç�
 
 - O parser F4 agora associa corretamente os cabeçalhos `\\psalm-title` ao Salmo seguinte. A interface apresenta esses cabeçalhos antes dos versículos; testes de regressão cobrem a associação e a apresentação.
 - A inspeção complementar da fonte fixa BLIVRE TR encontrou os 66 arquivos, códigos internos esperados, 1.189 capítulos e 31.101 marcadores de versículos. Essa inspeção não substitui a importação, arquivamento do pacote original com SHA-256, validação independente de sequência/conteúdo ou revisão editorial; o estado permanece `not-imported`.
-- O cache PWA foi atualizado para `tempo-de-deus-shell-v11`, e o leitor offline foi alinhado à mesma versão. Na ativação, o Service Worker remove caches antigos que começam com `tempo-de-deus-`, preservando o armazenamento local separado do aplicativo.
+- O cache PWA foi atualizado para `tempo-de-deus-shell-v12`, e o leitor offline foi alinhado à mesma versão. Na ativação, o Service Worker remove caches antigos que começam com `tempo-de-deus-`, preservando o armazenamento local separado do aplicativo.
 - Um teste de regressão garante que o leitor offline abra exatamente o cache declarado pelo Service Worker.
 - GitHub Actions #53177490964 e #53177495596 concluíram com sucesso para o commit `0779a6c4ba16efd91cbcecc70f32bac2f8515951`, incluindo o teste que compara a versão do cache do leitor com a do Service Worker.
 - `main` continua preservada; PR #1 permanece aberto como rascunho; nenhuma publicação foi iniciada.
