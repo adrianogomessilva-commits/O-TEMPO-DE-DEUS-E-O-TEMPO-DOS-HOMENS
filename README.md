@@ -1,8 +1,8 @@
-# GENIALIDADE PRODUÇÕES
+# O Tempo de Deus e o Tempo dos Homens
 
-**Uma plataforma integrada de Bíblia, conhecimento, livros, estudos e artes**
+**Uma site e aplicativo da obra de Bíblia, conhecimento, livros, estudos e artes**
 
-**GENIALIDADE PRODUÇÕES** é a plataforma digital, com site e aplicativo integrados. A obra literária **O Tempo de Deus e o Tempo dos Homens** é uma amostra de conteúdo catalogada em **GENIALIDADE PRODUÇÕES → ARTES**.
+**O Tempo de Deus e o Tempo dos Homens** é a plataforma digital, com site e aplicativo integrados. A obra literária **O Tempo de Deus e o Tempo dos Homens** é uma amostra de conteúdo catalogada em **O Tempo de Deus e o Tempo dos Homens → ARTES**.
 
 - **Autor:** Adriano Gomes da Silva
 - **Ano da edição de desenvolvimento:** 2026
@@ -11,17 +11,17 @@
 
 ## Identidade e escopo da plataforma
 
-- **Nome da plataforma:** GENIALIDADE PRODUÇÕES.
+- **Nome do projeto:** O Tempo de Deus e o Tempo dos Homens.
 - **Site e aplicativo:** interfaces integradas da mesma plataforma, não produtos editoriais independentes.
 - **Bíblia e biblioteca:** núcleo prioritário de leitura, traduções, pesquisa e organização pessoal.
 - **Livros e estudos:** áreas integradas de publicações, aprendizagem, pesquisa e conteúdos.
 - **ARTES:** área que reúne criações e obras artísticas, incluindo a amostra editorial **O Tempo de Deus e o Tempo dos Homens**.
 
-O livro homônimo não é o nome da plataforma nem do site ou aplicativo. É uma obra de demonstração dentro de **GENIALIDADE PRODUÇÕES → ARTES**. O desenvolvimento deve considerar a plataforma inteira, com as áreas integradas desde a arquitetura inicial.
+O livro homônimo não é o nome da plataforma nem do site ou aplicativo. É uma obra de demonstração dentro de **O Tempo de Deus e o Tempo dos Homens → ARTES**. O desenvolvimento deve considerar a plataforma inteira, com as áreas integradas desde a arquitetura inicial.
 
 ## Identidade visual
 
-A capa de referência aprovada pelo autor é a imagem fornecida em 31 de dezembro de 2026. A direção visual deve preservar o universo cósmico, a luz dourada, o azul profundo, a sequência visual de criação até a paisagem terrestre e a marca editorial GENIALIDADE PRODUÇÕES.
+A capa de referência aprovada pelo autor é a imagem fornecida em 31 de dezembro de 2026. A direção visual deve preservar o universo cósmico, a luz dourada, o azul profundo, a sequência visual de criação até a paisagem terrestre e a marca editorial O Tempo de Deus e o Tempo dos Homens.
 
 A imagem original deve ser incorporada como arquivo de mídia do projeto antes de qualquer publicação visual. Não redesenhar nem substituir a capa aprovada.
 
