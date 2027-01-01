@@ -67,6 +67,15 @@ test('service worker provides an isolated offline navigation fallback', () => {
   assert.ok(sw.includes('status: 503'));
 });
 
+test('service worker never fails a successful online response when cache storage is full or unavailable', () => {
+  const sw = read('service-worker.js');
+  assert.ok(sw.includes('try { await cache.put(request, response.clone()); } catch {'));
+  assert.ok(sw.includes('try { await cache.put(OFFLINE_DOCUMENT, response.clone()); } catch {'));
+  assert.ok(sw.includes('Keep online reading available when device storage is full.'));
+  assert.ok(sw.includes('Navigation must work even when offline storage is unavailable.'));
+  assert.ok(sw.includes('Do not break online assets when the cache is full.'));
+});
+
 test('service worker confines cache reads and writes to its own cache', () => {
   const sw = read('service-worker.js');
   assert.ok(sw.includes('const cache = await caches.open(CACHE_NAME)'));
