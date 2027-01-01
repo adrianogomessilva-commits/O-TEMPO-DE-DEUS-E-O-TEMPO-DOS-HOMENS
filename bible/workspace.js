@@ -200,14 +200,6 @@
   };
   previousChapterButton?.addEventListener('click', () => moveChapter(-1));
   nextChapterButton?.addEventListener('click', () => moveChapter(1));
-  previousChapterButton?.addEventListener('click', () => {
-    const previous = current && referenceParser.adjacentChapter(current, books, -1);
-    if (previous) selectReference(previous, true);
-  });
-  nextChapterButton?.addEventListener('click', () => {
-    const next = current && referenceParser.adjacentChapter(current, books, 1);
-    if (next) selectReference(next, true);
-  });
   findButton?.addEventListener('click', () => {
     const result = resolveReference(queryInput.value);
     if (result.ref) selectReference(result.ref, true);
