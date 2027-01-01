@@ -180,24 +180,28 @@
   };
   const populateVerses = detail => {
     if (!verseSelect || !detail || !Array.isArray(detail.verses)) return;
+    if (!current || current.bookId !== detail.bookId || current.chapter !== detail.chapter) return;
     verseSelect.replaceChildren();
     const all = document.createElement('option');
     all.value = '';
     all.textContent = 'Todos os versículos do capítulo';
     verseSelect.append(all);
-    const seen = new Set();
+    const grouped = new Map();
     detail.verses.forEach(item => {
-      if (!Number.isSafeInteger(item.number) || seen.has(item.number)) return;
-      seen.add(item.number);
-      const option = document.createElement('option');
-      option.value = String(item.number);
-      option.textContent = 'Versículo ' + (item.label || item.number);
-      verseSelect.append(option);
+      if (!Number.isSafeInteger(item.number) || item.number < 1) return;
+      if (!grouped.has(item.number)) grouped.set(item.number, new Set());
+      grouped.get(item.number).add(String(item.label || item.number));
     });
-    verseSelect.disabled = seen.size === 0;
-    if (current && current.bookId === detail.bookId && current.chapter === detail.chapter && current.verse) {
-      verseSelect.value = String(current.verse);
+    for (const [number, labels] of grouped) {
+      const option = document.createElement('option');
+      option.value = String(number);
+      const suffix = [...labels].some(label => label !== String(number))
+        ? ' (' + [...labels].join(', ') + ')' : '';
+      option.textContent = 'Versículo ' + number + suffix;
+      verseSelect.append(option);
     }
+    verseSelect.disabled = grouped.size === 0;
+    if (current.verse) verseSelect.value = String(current.verse);
   };
   window.addEventListener('bible:chapter-loaded', event => populateVerses(event.detail));
   const resolveReference = input => referenceParser.resolveReference(input, books);
@@ -392,14 +396,14 @@
         bookSelect.replaceChildren();
         books.forEach(book => {
           const option = document.createElement('option');
-          option.value = String(book.id); option.textContent = book.name + ' (' + book.chapters + ')';
+          option.value = String(book.id); option.textContent = book.name;
           bookSelect.append(option);
         });
         const first = books[0];
         bookSelect.value = String(first.id);
         populateChapters(first, 1);
         readStore();
-        if (navigationStatus) navigationStatus.textContent = '66 livros e estrutura de capítulos carregados. Texto bíblico integral ainda indisponível.';
+        if (navigationStatus) navigationStatus.textContent = 'Livros e capítulos disponíveis para navegação. Escolha uma passagem para carregar seus versículos.';
       })
       .catch(error => {
         console.warn('Não foi possível carregar a estrutura bíblica:', error);
