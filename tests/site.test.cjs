@@ -14,6 +14,15 @@ test('site identifies the book project independently', () => {
   assert.ok(html.includes('Esta é a obra central deste site e aplicativo:'));
 });
 
+test('local study notebook sanitizes malformed, stale and oversized browser storage', () => {
+  const app = read('app.js');
+  assert.ok(app.includes("parsed && typeof parsed === 'object' && !Array.isArray(parsed)"));
+  assert.ok(app.includes("new Set(['teologica', 'filosofica', 'matematica', 'interdisciplinar'])"));
+  assert.ok(app.includes('storedNotebook.question.slice(0, 10000)'));
+  assert.ok(app.includes('storedChecks[input.dataset.check] === true'));
+  assert.ok(app.includes("Object.fromEntries(checks.map(input => [input.dataset.check"));
+});
+
 test('site references the original cover asset path', () => {
   assert.ok(read('index.html').includes('assets/capa-frente-tempo-de-deus.jpg'));
   assert.ok(read('index.html').includes('class=\"cover-frame hero-cover\"'));
