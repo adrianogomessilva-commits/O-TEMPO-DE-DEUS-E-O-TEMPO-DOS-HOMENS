@@ -58,7 +58,9 @@ async function main() {
     chaptersAudited: result.chaptersAudited,
     verseMarkers: result.verseMarkers,
     corpusSha256: result.corpusSha256,
-    bookChapterCounts: [...new Set(result.chapters.map(item => item.bookId))].length
+    bookChapterCounts: [...new Set(result.chapters.map(item => item.bookId))].length,
+    chaptersWithNumberingGaps: result.chapters.filter(item => item.hasNumberingGap).length,
+    missingVerseMarkers: result.chapters.flatMap(item => item.missingVerses.length ? [{ bookId: item.bookId, chapter: item.chapter, missingVerses: item.missingVerses }] : [])
   };
   process.stdout.write(JSON.stringify(summary, null, 2) + '\n');
 }
