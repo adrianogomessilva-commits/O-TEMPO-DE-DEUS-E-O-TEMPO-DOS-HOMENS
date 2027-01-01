@@ -48,3 +48,15 @@ test('Bible reader reports an absent verse instead of silently displaying the ch
   assert.ok(ui.includes('não encontrado em'));
   assert.ok(ui.includes('nenhum versículo foi presumido'));
 });
+
+
+test('chapter navigation crosses book boundaries and stops at the canon edges',()=>{
+  const {adjacentChapter}=require('../bible/reference-parser.js');
+  assert.deepEqual(adjacentChapter({bookId:1,chapter:50},books,1),{bookId:2,chapter:1,verse:null});
+  assert.deepEqual(adjacentChapter({bookId:2,chapter:1},books,-1),{bookId:1,chapter:50,verse:null});
+  assert.deepEqual(adjacentChapter({bookId:43,chapter:3},books,1),{bookId:43,chapter:4,verse:null});
+  assert.deepEqual(adjacentChapter({bookId:66,chapter:22},books,1),null);
+  assert.deepEqual(adjacentChapter({bookId:1,chapter:1},books,-1),null);
+  assert.equal(adjacentChapter({bookId:999,chapter:1},books,1),null);
+  assert.equal(adjacentChapter({bookId:1,chapter:51},books,1),null);
+});
