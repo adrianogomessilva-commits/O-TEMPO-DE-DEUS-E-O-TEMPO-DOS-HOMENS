@@ -628,3 +628,12 @@ test('F4 reader renders Psalm superscriptions before the correct chapter text', 
   assert.ok(reader.includes("subtitle.className='bible-psalm-title'"));
   assert.ok(css.includes('.bible-psalm-title'));
 });
+
+
+test('offline Bible reader uses the same versioned cache as the service worker', () => {
+  const sw = read('service-worker.js');
+  const reader = read('bible/reader-ui.js');
+  const match = sw.match(/const CACHE_NAME = ['\"]([^'\"]+)['\"]/);
+  assert.ok(match, 'service worker must declare a cache name');
+  assert.ok(reader.includes("caches.open('" + match[1] + "')"), 'offline reader must open the same cache');
+});
