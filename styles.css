@@ -87,3 +87,5 @@
 @media(max-width:760px){.platform-visual{min-height:350px;max-width:310px}.arts-feature{grid-template-columns:1fr;gap:24px}.arts-feature .cover-frame{max-width:290px}.arts-feature-copy{text-align:left}}
 .hero-cover{max-width:360px;width:100%;justify-self:center;align-self:center}
 @media(max-width:760px){.hero-cover{max-width:300px}}
+
+.bible-chapter-navigation{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0}.bible-chapter-navigation button{background:transparent;cursor:pointer}.bible-chapter-navigation button:disabled{opacity:.45;cursor:not-allowed}
