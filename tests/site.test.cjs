@@ -562,9 +562,9 @@ test('BLIVRE corpus validator checks archive provenance and all 66 USFM books an
     fs.writeFileSync(path.join(temp, 'source-manifest.json'), JSON.stringify(manifest));
     for (const book of books) {
       const code = USFM_BOOK_CODES[book.id - 1];
-      const lines = ['\\id ' + code];
+      const lines = ['\id ' + code];
       for (let chapter = 1; chapter <= book.chapters; chapter++) {
-        lines.push('\\c ' + chapter, '\\v 1 texto de teste');
+        lines.push('\c ' + chapter, '\v 1 texto de teste');
       }
       fs.writeFileSync(path.join(temp, code + '.usfm'), lines.join('\n'), 'utf8');
     }
@@ -581,20 +581,20 @@ test('BLIVRE corpus validator checks archive provenance and all 66 USFM books an
 
     const genesisPath = path.join(temp, 'GEN.usfm');
     const validGenesis = fs.readFileSync(genesisPath, 'utf8');
-    fs.writeFileSync(genesisPath, validGenesis.replace('\\v 1 texto de teste', '\\v 1a texto de teste\n\\v 2-3 texto de teste'));
+    fs.writeFileSync(genesisPath, validGenesis.replace('\v 1 texto de teste', '\v 1a texto de teste\n\v 2-3 texto de teste'));
     const suffixAndRangeResult = validateBibleCorpus({ corpusDirectory: temp, editionId: 'blivre-ptbr-tr' });
     assert.equal(suffixAndRangeResult.books, 66);
     assert.equal(suffixAndRangeResult.chapters, 1189);
     assert.equal(suffixAndRangeResult.verseMarkers, 1190);
     fs.writeFileSync(genesisPath, validGenesis, 'utf8');
-    fs.writeFileSync(genesisPath, validGenesis.replace('\\v 1 texto de teste', '\\v 1 texto de teste\n\\v 3 texto de teste'));
+    fs.writeFileSync(genesisPath, validGenesis.replace('\v 1 texto de teste', '\v 1 texto de teste\n\v 3 texto de teste'));
     assert.throws(
       () => validateBibleCorpus({ corpusDirectory: temp, editionId: 'blivre-ptbr-tr' }),
       /verse sequence has a gap or reversal/
     );
     fs.writeFileSync(genesisPath, validGenesis, 'utf8');
 
-    fs.writeFileSync(genesisPath, validGenesis.replace('\\c 1', '\\c 50'));
+    fs.writeFileSync(genesisPath, validGenesis.replace('\c 1', '\c 50'));
     assert.throws(
       () => validateBibleCorpus({ corpusDirectory: temp, editionId: 'blivre-ptbr-tr' }),
       /chapter markers are out of order or incomplete/
@@ -705,24 +705,24 @@ test('book cover fallback is explicit while the original binary is unavailable',
 
 test('primary interface keeps unique IDs and accessible names for controls and images', () => {
   const html = read('index.html');
-  const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]);
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(ids).size, ids.length, 'HTML IDs must be unique');
 
-  const buttons = [...html.matchAll(/<button\\b[^>]*>[\\s\\S]*?<\\/button>/gi)].map(match => match[0]);
+  const buttons = [...html.matchAll(/<button\b[^>]*>[\s\S]*?<\/button>/gi)].map(match => match[0]);
   assert.ok(buttons.length > 0, 'expected interactive buttons');
   for (const button of buttons) {
     const text = button.replace(/<[^>]*>/g, '').trim();
-    assert.ok(text || /\\baria-label="[^"]+"/i.test(button), 'button needs an accessible name: ' + button);
+    assert.ok(text || /\baria-label="[^"]+"/i.test(button), 'button needs an accessible name: ' + button);
   }
 
-  const images = [...html.matchAll(/<img\\b[^>]*>/gi)].map(match => match[0]);
+  const images = [...html.matchAll(/<img\b[^>]*>/gi)].map(match => match[0]);
   assert.ok(images.length > 0, 'expected meaningful images');
   for (const image of images) {
-    assert.match(image, /\\balt="[^"]+"/i, 'image needs alternative text: ' + image);
+    assert.match(image, /\balt="[^"]+"/i, 'image needs alternative text: ' + image);
   }
 
-  const newTabLinks = [...html.matchAll(/<a\\b[^>]*target="_blank"[^>]*>/gi)].map(match => match[0]);
+  const newTabLinks = [...html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/gi)].map(match => match[0]);
   for (const link of newTabLinks) {
-    assert.match(link, /\\brel="[^"]*noopener[^"]*"/i, 'new-tab link needs noopener protection: ' + link);
+    assert.match(link, /\brel="[^"]*noopener[^"]*"/i, 'new-tab link needs noopener protection: ' + link);
   }
 });
