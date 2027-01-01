@@ -45,6 +45,32 @@ function resolveVerseRange(parsed,chapter,start,end){
   return {error:'O intervalo contém uma lacuna no texto-fonte (versículo '+n+'). Nenhum trecho incompleto foi apresentado.'};
  return {verses:selected};
 }
+
+function resolveVerseSpan(parsed,startChapter,startVerse,endChapter,endVerse){
+ if(!Number.isSafeInteger(startChapter)||!Number.isSafeInteger(endChapter)||
+    !Number.isSafeInteger(startVerse)||!Number.isSafeInteger(endVerse)||
+    startChapter<1||endChapter<startChapter||startVerse<1||endVerse<1||
+    (startChapter===endChapter&&endVerse<startVerse))
+  return {error:'Intervalo inválido ou destino anterior à referência inicial.'};
+ const chapters=[];
+ for(let chapter=startChapter;chapter<=endChapter;chapter++){
+  const verses=parsed?.chapters?.[chapter];
+  if(!Array.isArray(verses)||!verses.length)
+   return {error:'O capítulo '+chapter+' está ausente na fonte selecionada. Nenhum intervalo parcial foi exibido.'};
+  let first=0,last=verses.length-1;
+  if(chapter===startChapter){first=verses.findIndex(v=>v.number===startVerse);if(first<0)return {error:'Versículo inicial não encontrado na fonte selecionada.'};}
+  if(chapter===endChapter){last=-1;for(let i=verses.length-1;i>=0;i--)if(verses[i].number===endVerse){last=i;break;}if(last<0)return {error:'Versículo final não encontrado na fonte selecionada.'};}
+  if(last<first)return {error:'Os limites do intervalo não estão em ordem na fonte selecionada.'};
+  const selected=verses.slice(first,last+1);
+  const nums=[...new Set(selected.map(v=>v.number).filter(Number.isSafeInteger))].sort((a,b)=>a-b);
+  const low=chapter===startChapter?startVerse:nums[0];
+  const high=chapter===endChapter?endVerse:nums[nums.length-1];
+  for(let n=low;n<=high;n++)if(!nums.includes(n))
+   return {error:'O intervalo contém uma lacuna no capítulo '+chapter+' (versículo '+n+'). Nenhum trecho incompleto foi apresentado.'};
+  chapters.push({chapter,verses:selected});
+ }
+ return {chapters};
+}
 function searchBook(parsed,query,bookId,bookName,limit){const needle=normalize(query);if(needle.length<2)return[];const out=[];for(const[ch,verses]of Object.entries(parsed.chapters))for(const v of verses)if(normalize(v.text).includes(needle)){out.push({bookId,bookName,chapter:Number(ch),verse:v.number,text:v.text});if(out.length>=(limit||100))return out;}return out;}
-const api={parseBook,searchBook,resolveVerseRange,inspectChapterBounds,normalize};root.BibleF4Reader=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
+const api={parseBook,searchBook,resolveVerseRange,resolveVerseSpan,inspectChapterBounds,normalize};root.BibleF4Reader=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
