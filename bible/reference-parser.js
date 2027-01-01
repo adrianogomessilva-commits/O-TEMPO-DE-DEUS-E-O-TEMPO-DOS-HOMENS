@@ -51,7 +51,7 @@
     const raw = String(input).trim();
     const match = raw.match(/^(.*?)\s*\d+\s*:\s*\d+\s*[-–—]\s*(\d+)$/);
     if (!match) return resolveReference(input, books);
-    const startMatch = raw.match(/^(.*?)\\s*(\\d+)\\s*:\\s*(\\d+)\\s*[-–—]\\s*(\\d+)$/);
+    const startMatch = raw.match(/^(.*?)\s*(\d+)\s*:\s*(\d+)\s*[-–—]\s*(\d+)$/);
     if (!startMatch) return { error: 'Intervalo inválido. Use livro capítulo:versículo inicial-final, por exemplo João 3:16-21.' };
     const start = resolveReference(startMatch[1] + ' ' + startMatch[2] + ':' + startMatch[3], books);
     if (!start.ref) return start;
