@@ -113,3 +113,20 @@ test('F4 range includes all subverse markers and refuses numbering gaps',()=>{
   const gap=parseBook(['\\v Gn.1.1','Um.','\\v Gn.1.3','Três.'].join('\n'));
   assert.match(resolveVerseRange(gap,1,1,3).error,/lacuna/);
 });
+
+test('reference span parser recognizes same-chapter and cross-chapter endpoints structurally',()=>{
+  const {resolveReferenceSpan}=require('../bible/reference-parser.js');
+  assert.deepEqual(resolveReferenceSpan('João 3:16-21',books),{
+    ref:{bookId:43,chapter:3,verse:16},
+    endRef:{bookId:43,chapter:3,verse:21},
+    crossesChapter:false
+  });
+  assert.deepEqual(resolveReferenceSpan('João 3:16–4:2',books),{
+    ref:{bookId:43,chapter:3,verse:16},
+    endRef:{bookId:43,chapter:4,verse:2},
+    crossesChapter:true
+  });
+  assert.ok(resolveReferenceSpan('João 3:16-99:2',books).error);
+  assert.ok(resolveReferenceSpan('João 3:16-2:2',books).error);
+  assert.ok(resolveReferenceSpan('João 3:16-3:15',books).error);
+});
