@@ -6,7 +6,7 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 
 test('site identifies GENIALIDADE PRODUÇÕES as the integrated platform and the book as an Arts sample', () => {
   const html = read('index.html');
-  for (const phrase of ['GENIALIDADE PRODUÇÕES', 'PLATAFORMA INTEGRADA · BÍBLIA · BIBLIOTECA · CONHECIMENTO · ARTES', 'catalogada em GENIALIDADE PRODUÇÕES → ARTES', 'O Tempo de Deus e o Tempo dos Homens', 'ADRIANO GOMES DA SILVA <span>·</span> 2026']) {
+  for (const phrase of ['GENIALIDADE PRODUÇÕES', 'PLATAFORMA INTEGRADA · BÍBLIA · BIBLIOTECA · CONHECIMENTO · ARTES', 'catalogada em GENIALIDADE PRODUÇÕES → ARTES', 'O Tempo de Deus e o Tempo dos Homens', 'Autor:</strong> Adriano Gomes da Silva']) {
     assert.ok(html.includes(phrase), 'missing: ' + phrase);
   }
   assert.ok(html.includes('<p class="eyebrow">AUTOR</p>'));
@@ -642,4 +642,14 @@ test('offline Bible reader uses the same versioned cache as the service worker',
   const match = sw.match(/const CACHE_NAME = ['\"]([^'\"]+)['\"]/);
   assert.ok(match, 'service worker must declare a cache name');
   assert.ok(reader.includes("caches.open('" + match[1] + "')"), 'offline reader must open the same cache');
+});
+
+test('platform hero and Arts work are visually distinct sections', () => {
+  const html = read('index.html');
+  const css = read('styles.css');
+  assert.ok(html.includes('<div class="platform-visual"'));
+  assert.ok(html.includes('<section class="section" id="artes">'));
+  assert.ok(css.includes('.platform-visual{'));
+  assert.ok(css.includes('.arts-feature{'));
+  assert.ok(css.includes('@media(max-width:760px){.arts-feature'));
 });

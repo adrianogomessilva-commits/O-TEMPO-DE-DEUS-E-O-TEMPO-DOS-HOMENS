@@ -72,3 +72,16 @@
 .bible-offline-tools{margin:1.25rem 0;padding:1rem;border:1px solid rgba(218,184,112,.28);border-radius:12px}.bible-verses{margin-top:1rem}.bible-verse{padding:.65rem .75rem;margin:.35rem 0;border-radius:8px;line-height:1.8}.bible-verse-number{display:inline-block;min-width:1.8rem;color:var(--gold,#d8b66d);font-size:.78em}.bible-footnotes{display:block;margin:.35rem 0 0 1.8rem;color:var(--muted,#aeb8c8);line-height:1.5}.bible-verse.is-current-verse{outline:1px solid rgba(218,184,112,.65);background:rgba(218,184,112,.08)}.reader-source{font-size:.82rem;color:var(--muted,#aeb8c8)}.bible-search-results{padding-left:1.3rem}.bible-search-results li{margin:.5rem 0}
 
 .bible-psalm-title{margin:.75rem 0 1rem;padding:.65rem .85rem;border-left:2px solid var(--gold,#d8b66d);color:#e8d9b2;font-style:italic;line-height:1.6;background:rgba(218,184,112,.06);border-radius:0 8px 8px 0}
+
+
+/* GENIALIDADE PRODUÇÕES platform identity and Arts feature. */
+.platform-visual{position:relative;z-index:1;justify-self:center;width:min(100%,390px);min-height:460px;padding:42px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:25px;text-align:center;border:1px solid #dcb85d99;background:radial-gradient(ellipse at 50% 28%,#25456d 0,#102644 42%,#071329 78%);box-shadow:0 15px 70px #000b,0 0 50px #e8b94b22}
+.platform-visual span{font-size:10px;letter-spacing:.28em;color:var(--gold);font-weight:600}
+.platform-visual strong{font:600 clamp(25px,3.5vw,37px)/1.55 Cinzel,serif;letter-spacing:.12em;color:#f5e4b3;text-shadow:0 3px 22px #000}
+.platform-visual p{max-width:270px;margin:0;color:#c1ccdb;font-size:12px;line-height:1.7}
+.arts-feature{display:grid;grid-template-columns:minmax(210px,.8fr) minmax(0,1.2fr);align-items:center;gap:42px;margin-top:32px}
+.arts-feature .cover-frame{max-width:310px}
+.arts-feature-copy{padding:10px 0}
+.arts-feature-copy h3{font:500 clamp(22px,3vw,31px) Cinzel,serif;color:#f2d68f;margin:15px 0}
+.arts-feature-copy p{max-width:680px;color:var(--muted);font-size:14px}
+@media(max-width:760px){.platform-visual{min-height:350px;max-width:310px}.arts-feature{grid-template-columns:1fr;gap:24px}.arts-feature .cover-frame{max-width:290px}.arts-feature-copy{text-align:left}}
