@@ -47,6 +47,20 @@
     }
     return { error: 'Referência não reconhecida. Use o nome ou abreviação do livro e capítulo, por exemplo: João 3:16 ou Sl 23.' };
   }
+  function resolveReferenceRange(input, books) {
+    const raw = String(input).trim();
+    const match = raw.match(/^(.*?)\\s*\\d+\\s*:\\s*\\d+\\s*[-–—]\\s*(\\d+)$/);
+    if (!match) return resolveReference(input, books);
+    const startMatch = raw.match(/^(.*?)\\s*(\\d+)\\s*:\\s*(\\d+)\\s*[-–—]\\s*(\\d+)$/);
+    if (!startMatch) return { error: 'Intervalo inválido. Use livro capítulo:versículo inicial-final, por exemplo João 3:16-21.' };
+    const start = resolveReference(startMatch[1] + ' ' + startMatch[2] + ':' + startMatch[3], books);
+    if (!start.ref) return start;
+    const end = Number(startMatch[4]);
+    if (!Number.isSafeInteger(end) || end < start.ref.verse) {
+      return { error: 'O versículo final deve ser um número válido e não pode anteceder o versículo inicial.' };
+    }
+    return { ref: start.ref, range: { start: start.ref.verse, end } };
+  }
   function adjacentChapter(ref, books, direction) {
     if (!ref || !Array.isArray(books) || ![-1, 1].includes(direction)) return null;
     const index = books.findIndex(book => book.id === ref.bookId);
@@ -62,7 +76,7 @@
     const previous = books[index - 1];
     return previous ? { bookId: previous.id, chapter: previous.chapters, verse: null } : null;
   }
-  const api = Object.freeze({ normalize, resolveReference, adjacentChapter });
+  const api = Object.freeze({ normalize, resolveReference, resolveReferenceRange, adjacentChapter });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (root) root.BibleReferenceParser = api;
 })(typeof window !== 'undefined' ? window : globalThis);
