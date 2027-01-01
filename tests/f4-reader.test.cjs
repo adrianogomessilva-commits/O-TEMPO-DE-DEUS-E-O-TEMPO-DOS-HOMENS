@@ -160,3 +160,29 @@ test('Bible search detects a 101st match before presenting the first 100 as comp
  assert.ok(ui.includes('const visibleResults=results.slice(0,100)'));
  assert.ok(ui.includes('Mais de 100 resultados encontrados. Exibindo os primeiros 100'));
 });
+
+
+test('F4 corpus audit records chapter boundaries from original verse markers',()=>{
+  const {inspectF4Book}=require('../scripts/validate-bible-f4-corpus.cjs');
+  const report=inspectF4Book([
+    '\\v Gn.1.1 No princípio.',
+    '\\v Gn.1.2 A terra.',
+    '\\v Gn.2.1 Outro capítulo.'
+  ].join('\n'),1,'gen.txt');
+  assert.deepEqual(report.map(x=>[x.chapter,x.firstVerse,x.lastVerse,x.markerCount,x.missingVerses]),[
+    [1,1,2,2,[]],[2,1,1,1,[]]
+  ]);
+});
+
+test('F4 corpus audit rejects missing chapter and verse sequences',()=>{
+  const {inspectF4Book}=require('../scripts/validate-bible-f4-corpus.cjs');
+  assert.throws(()=>inspectF4Book([
+    '\\v Gn.1.1 Primeiro.',
+    '\\v Gn.1.3 Terceiro.'
+  ].join('\n'),1,'gen.txt'),/gap or reversal/);
+  assert.throws(()=>inspectF4Book([
+    '\\v Gn.1.1 Primeiro.',
+    '\\v Gn.3.1 Terceiro capítulo.'
+  ].join('\n'),1,'gen.txt'),/missing or out-of-order chapter/);
+  assert.throws(()=>inspectF4Book('\\v Gn.1.2 Não começa no versículo 1.',1,'gen.txt'),/does not begin at verse 1/);
+});
