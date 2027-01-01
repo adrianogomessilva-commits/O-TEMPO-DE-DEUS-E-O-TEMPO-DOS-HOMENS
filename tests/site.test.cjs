@@ -11,7 +11,7 @@ test('site identifies the book project independently', () => {
   }
   assert.ok(html.includes('<p class="eyebrow">AUTOR</p>'));
   assert.ok(!html.includes('AUTOR & EDITORA'));
-  assert.ok(html.includes('A obra está parte deste projeto editorial.'));
+  assert.ok(html.includes('Obra literária de reflexão sobre tempo, criação, espaço e conhecimento.'));
 });
 
 test('site references the original cover asset path', () => {
@@ -33,9 +33,9 @@ test('PWA manifest is valid and declares Brazilian Portuguese', () => {
   assert.ok(manifest.name);
   assert.equal(manifest.name, 'O Tempo de Deus e o Tempo dos Homens');
   assert.equal(manifest.short_name, 'O Tempo de Deus');
-  assert.ok(manifest.description.includes('Plataforma integrada'));
-  assert.ok(manifest.description.includes('Bíblia, biblioteca de traduções'));
-  assert.ok(manifest.description.includes('Artes'));
+  assert.ok(manifest.description.includes('Site e aplicativo da obra'));
+  assert.ok(manifest.description.includes('Bíblia'));
+  assert.ok(manifest.description.includes('caderno de pesquisa'));
 });
 
 test('service worker provides an isolated offline navigation fallback', () => {
@@ -234,7 +234,7 @@ test('Bible edition selector loads catalog metadata without pretending verses ar
 test('service worker precaches Bible edition metadata for offline catalog access', () => {
   const sw = read('service-worker.js');
   assert.ok(sw.includes("'./bible/catalog.json'"));
-  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v11'"));
+  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v12'"));
   assert.ok(sw.includes('cache.addAll(APP_SHELL)'));
 });
 
@@ -336,7 +336,7 @@ test('Bible workspace provides reference lookup, local favorites, highlights, no
 
 test('service worker caches the app shell and only the pinned BLIVRE TR F4 source for offline reading', () => {
   const sw = read('service-worker.js');
-  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v11'"));
+  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v12'"));
   assert.ok(sw.includes("'./bible/books-pt-BR.json'"));
   assert.ok(sw.includes("'./bible/workspace.js'"));
   assert.ok(sw.includes("'./bible/reference-parser.js'"));
@@ -384,7 +384,7 @@ test('offline Bible download confirms service-worker control and all 66 cached F
   const manifest = JSON.parse(read('bible/source-manifest.json'));
   assert.equal(manifest.files.length, 66);
   assert.ok(reader.includes("navigator.serviceWorker.controller"));
-  assert.ok(reader.includes("caches.open('tempo-de-deus-shell-v11')"));
+  assert.ok(reader.includes("caches.open('tempo-de-deus-shell-v12')"));
   assert.ok(reader.includes("if (!await cache.match(manifest.rawBase + entry.file))"));
   assert.ok(reader.includes('O navegador não confirmou o armazenamento offline'));
   assert.ok(reader.includes('Os 66 arquivos foram confirmados no cache'));
@@ -425,7 +425,7 @@ test('Bible reference parser and workspace syntax are checked in CI and parser i
   const sw = read('service-worker.js');
   assert.ok(workflow.includes('node --check bible/reference-parser.js'));
   assert.ok(workflow.includes('node --check bible/workspace.js'));
-  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v11'"));
+  assert.ok(sw.includes("const CACHE_NAME = 'tempo-de-deus-shell-v12'"));
   assert.ok(sw.includes("'./bible/reference-parser.js'"));
 });
 
