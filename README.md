@@ -71,3 +71,13 @@ O desenvolvimento continua em branch própria, mantendo publicação em produç�
 - A sincronização entre dispositivos continua desativada; notas, favoritos, destaques e histórico ficam no dispositivo e navegador.
 - A execução GitHub Actions #296 aprovou sintaxe, testes, proveniência do catálogo e pré-validação de hospedagem para o commit `9efc24877f63234f0809a79531e64866607d047b`. Essa aprovação automatizada não substitui validação integral do corpus nem teste físico/offline.
 
+
+
+## Atualização técnica — 01/01/2027
+
+- O parser F4 agora associa corretamente os cabeçalhos `\\psalm-title` ao Salmo seguinte. A interface apresenta esses cabeçalhos antes dos versículos; testes de regressão cobrem a associação e a apresentação.
+- A inspeção complementar da fonte fixa BLIVRE TR encontrou os 66 arquivos, códigos internos esperados, 1.189 capítulos e 31.101 marcadores de versículos. Essa inspeção não substitui a importação, arquivamento do pacote original com SHA-256, validação independente de sequência/conteúdo ou revisão editorial; o estado permanece `not-imported`.
+- O cache PWA foi atualizado para `tempo-de-deus-shell-v11`, e o leitor offline foi alinhado à mesma versão. Na ativação, o Service Worker remove caches antigos que começam com `tempo-de-deus-`, preservando o armazenamento local separado do aplicativo.
+- Um teste de regressão garante que o leitor offline abra exatamente o cache declarado pelo Service Worker.
+- GitHub Actions #53177420222 aprovou sintaxe, testes, catálogo bíblico e pré-validação de hospedagem para a revisão que alinhou o leitor à versão `v11`. Uma execução adicional após o novo teste de alinhamento está pendente.
+- `main` continua preservada; PR #1 permanece aberto como rascunho; nenhuma publicação foi iniciada.
