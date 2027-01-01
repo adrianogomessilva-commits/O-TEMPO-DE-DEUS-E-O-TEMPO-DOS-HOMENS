@@ -26,7 +26,7 @@ A auditoria registra a ausência do marcador 19 no arquivo original. Não cria n
 ## Limites desta auditoria
 - É uma auditoria estrutural dos marcadores da fonte, não uma revisão teológica, textual ou de tradução.
 - Os 31.101 marcadores representam o que foi encontrado na distribuição F4 fixada; não são tratados como um total canônico universal.
-- A comparação independente integral dos limites dos 1.189 capítulos ainda está pendente; a verificação externa até aqui é somente pontual para Marcos 5:19.
+- A comparação independente dos limites finais dos 1.189 capítulos foi concluída: 1.189 coincidem com a referência KJV fixada. Essa comparação não detecta lacunas internas; Marcos 5:19 continua registrado como ausência na fonte F4. Consulte `docs/F4-INDEPENDENT-COMPARISON-2027-01-01.md`.
 - A importação integral da edição para o aplicativo continua pendente e separada desta auditoria.
 - A fonte original e sua licença/atribuição permanecem identificadas no manifesto do projeto.
 
