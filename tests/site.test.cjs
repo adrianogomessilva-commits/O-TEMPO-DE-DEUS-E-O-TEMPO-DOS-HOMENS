@@ -694,3 +694,10 @@ test('book cover hero and book details section are responsive', () => {
   assert.ok(css.includes('.arts-feature{'));
   assert.ok(css.includes('.arts-feature{grid-template-columns:1fr;gap:24px}'));
 });
+
+test('book cover fallback is explicit while the original binary is unavailable', () => {
+  const html = read('index.html');
+  assert.ok(html.includes('assets/capa-frente-tempo-de-deus.webp'));
+  assert.ok(html.includes('onerror="this.hidden=true;this.nextElementSibling.hidden=false"'));
+  assert.ok(html.includes('A capa frontal original ainda não foi incluída neste preview.'));
+});
