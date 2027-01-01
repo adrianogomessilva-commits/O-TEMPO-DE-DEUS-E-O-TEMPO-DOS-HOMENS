@@ -151,3 +151,12 @@ test('Bible reader and workspace pass cross-chapter endpoints to source-backed r
  assert.ok(workspace.includes('resolveReferenceSpan(queryInput.value, books)'));
  assert.ok(workspace.includes('...(endRef ? { endRef } : {})'));
 });
+
+test('Bible search detects a 101st match before presenting the first 100 as complete',()=>{
+ const fs=require('node:fs'),path=require('node:path');
+ const ui=fs.readFileSync(path.join(__dirname,'../bible/reader-ui.js'),'utf8');
+ assert.ok(ui.includes('searchBook(p,q,entry.bookId,b.name,101-results.length)'));
+ assert.ok(ui.includes('const limitReached=results.length>100'));
+ assert.ok(ui.includes('const visibleResults=results.slice(0,100)'));
+ assert.ok(ui.includes('Mais de 100 resultados encontrados. Exibindo os primeiros 100'));
+});
