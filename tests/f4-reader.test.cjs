@@ -62,3 +62,35 @@ test('chapter navigation crosses book boundaries and stops at the canon edges',(
 });
 
 test('continuous Bible chapter navigation is available and respects book boundaries',()=>{const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'..','index.html'),'utf8');const workspace=require('node:fs').readFileSync(require('node:path').join(__dirname,'..','bible/workspace.js'),'utf8');const css=require('node:fs').readFileSync(require('node:path').join(__dirname,'..','styles.css'),'utf8');assert.ok(html.includes('id="bible-previous-chapter"'));assert.ok(html.includes('id="bible-next-chapter"'));assert.ok(workspace.includes("books[index + direction]"));assert.ok(workspace.includes("direction > 0 ? 1 : adjacent.chapters"));assert.ok(workspace.includes("current.chapter === 1 && index === 0"));assert.ok(workspace.includes("index === books.length - 1"));assert.ok(css.includes('.bible-chapter-navigation{'));});
+
+
+test('reference parser resolves same-chapter verse intervals without inventing endpoints',()=>{
+  const {resolveReferenceRange}=require('../bible/reference-parser.js');
+  assert.deepEqual(resolveReferenceRange('João 3:16-21',books),{
+    ref:{bookId:43,chapter:3,verse:16},range:{start:16,end:21}
+  });
+  assert.deepEqual(resolveReferenceRange('Sl 23:1–6',books),{
+    ref:{bookId:19,chapter:23,verse:1},range:{start:1,end:6}
+  });
+  assert.ok(resolveReferenceRange('João 3:21-16',books).error);
+  assert.deepEqual(resolveReferenceRange('João 3:16',books).ref,{bookId:43,chapter:3,verse:16});
+});
+
+test('F4 reader validates both interval endpoints against the real chapter',()=>{
+  const {resolveVerseRange}=require('../bible/f4-reader.js');
+  const parsed=parseBook(['\\\\v Gn.1.1','Primeiro versículo.','\\\\v Gn.1.2','Segundo versículo.','\\\\v Gn.1.3','Terceiro versículo.'].join('\\n'));
+  assert.deepEqual(resolveVerseRange(parsed,1,1,2).verses.map(v=>v.number),[1,2]);
+  assert.deepEqual(resolveVerseRange(parsed,1,2,3).verses.map(v=>v.text),['Segundo versículo.','Terceiro versículo.']);
+  assert.match(resolveVerseRange(parsed,1,1,4).error,/limites do intervalo/);
+  assert.match(resolveVerseRange(parsed,1,3,2).error,/Intervalo inválido/);
+  assert.match(resolveVerseRange(parsed,2,1,1).error,/capítulo ausente/);
+});
+
+test('Bible reader passes parsed verse intervals through to source validation',()=>{
+  const ui=require('node:fs').readFileSync(require('node:path').join(__dirname,'../bible/reader-ui.js'),'utf8');
+  const workspace=require('node:fs').readFileSync(require('node:path').join(__dirname,'../bible/workspace.js'),'utf8');
+  assert.ok(ui.includes('resolveVerseRange(parsed,ref.chapter,ref.range.start,ref.range.end)'));
+  assert.ok(ui.includes('displayedVerses=result.verses'));
+  assert.ok(workspace.includes('resolveReferenceRange(queryInput.value, books)'));
+  assert.ok(workspace.includes('...(range ? { range } : {})'));
+});
