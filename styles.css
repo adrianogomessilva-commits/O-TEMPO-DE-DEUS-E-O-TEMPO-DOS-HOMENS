@@ -106,3 +106,58 @@
 .redemption-artwork .redemption-scripture{font-size:12px!important;color:#e8d9b2!important}
 .artwork-status{display:inline-block;margin-top:12px;padding:8px 11px;border:1px solid #dcb85d66;color:#f2d68f;font-size:10px;letter-spacing:.14em}
 @media(max-width:760px){.redemption-artwork{padding:23px 19px}.redemption-artwork p:not(.eyebrow){font-size:13px}}
+
+/* Accessibility and responsive polish for the main cover and navigation. */
+:where(a,button,input,select,textarea,summary):focus-visible{
+  outline:2px solid #f2d68f;
+  outline-offset:4px;
+}
+.skip-link{
+  position:absolute;
+  left:12px;
+  top:-60px;
+  z-index:20;
+  padding:10px 14px;
+  color:#071329;
+  background:#f2d68f;
+  font-weight:700;
+}
+.skip-link:focus{top:12px}
+.hero-cover,.arts-feature .cover-frame{
+  overflow:hidden;
+  border-radius:2px;
+}
+.hero-cover img,.arts-feature .cover-frame img{
+  height:auto;
+  aspect-ratio:722 / 1024;
+  object-fit:contain;
+  background:#071329;
+}
+.hero-cover .cover-placeholder,.arts-feature .cover-placeholder{
+  min-height:0;
+  aspect-ratio:722 / 1024;
+  padding:clamp(20px,4vw,36px);
+}
+.hero-cover .cover-placeholder strong,.arts-feature .cover-placeholder strong{
+  font-size:clamp(17px,2.3vw,25px);
+}
+@media(max-width:760px){
+  .topbar nav{
+    width:100%;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    padding:3px 2px 8px;
+    scrollbar-width:thin;
+  }
+  .topbar nav a{flex:0 0 auto}
+  .hero{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
