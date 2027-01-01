@@ -61,6 +61,29 @@
     }
     return { ref: start.ref, range: { start: start.ref.verse, end } };
   }
+
+  // Structural span parser for references that cross chapter boundaries.
+  // Verse existence is deliberately left to the source-backed F4 reader.
+  function resolveReferenceSpan(input, books) {
+    const raw = String(input).trim();
+    const match = raw.match(/^(.*?)\\s*(\\d+)\\s*:\\s*(\\d+)\\s*[-–—]\\s*(?:(\\d+)\\s*:\\s*)?(\\d+)$/);
+    if (!match) return { error: 'Intervalo inválido. Use livro capítulo:versículo inicial-final ou capítulo:versículo final.' };
+    const start = resolveReference(match[1] + ' ' + match[2] + ':' + match[3], books);
+    if (!start.ref) return start;
+    const book = (books || []).find(item => item.id === start.ref.bookId);
+    const endChapter = match[4] ? Number(match[4]) : start.ref.chapter;
+    const endVerse = Number(match[5]);
+    if (!Number.isSafeInteger(endChapter) || endChapter < start.ref.chapter ||
+        endChapter > book.chapters || !Number.isSafeInteger(endVerse) || endVerse < 1 ||
+        (endChapter === start.ref.chapter && endVerse < start.ref.verse)) {
+      return { error: 'O destino do intervalo é inválido ou antecede a referência inicial.' };
+    }
+    return {
+      ref: start.ref,
+      endRef: { bookId: start.ref.bookId, chapter: endChapter, verse: endVerse },
+      crossesChapter: endChapter !== start.ref.chapter
+    };
+  }
   function adjacentChapter(ref, books, direction) {
     if (!ref || !Array.isArray(books) || ![-1, 1].includes(direction)) return null;
     const index = books.findIndex(book => book.id === ref.bookId);
@@ -76,7 +99,7 @@
     const previous = books[index - 1];
     return previous ? { bookId: previous.id, chapter: previous.chapters, verse: null } : null;
   }
-  const api = Object.freeze({ normalize, resolveReference, resolveReferenceRange, adjacentChapter });
+  const api = Object.freeze({ normalize, resolveReference, resolveReferenceRange, resolveReferenceSpan, adjacentChapter });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (root) root.BibleReferenceParser = api;
 })(typeof window !== 'undefined' ? window : globalThis);
