@@ -96,3 +96,17 @@ Referências oficiais:
 - Aprovação para criar o recurso Cloudflare e iniciar o deploy de preview.
 
 **Estado atual:** preparação de código e documentação; sem hospedagem criada, sem URL pública e sem deploy.
+
+
+## Auditoria de estado — 01/01/2027
+
+Consulta somente de leitura à conta Cloudflare conectada:
+
+- Workers Builds: a lista de tokens de build retornou `total_count: 0`.
+- Pages: a conta lista seis projetos. Nenhum está conectado ao repositório `O-TEMPO-DE-DEUS-E-O-TEMPO-DOS-HOMENS`; os seis resultados correspondem a outros aplicativos/repositórios.
+- Nenhum projeto Pages foi criado, nenhum token foi criado e nenhum Worker ou deploy foi iniciado nesta auditoria.
+- A conexão de repositório GitHub registrada anteriormente permanece no plano, mas não substitui um token de build válido nem a configuração Workers Builds.
+
+**Bloqueio operacional:** criar a configuração de build exige credencial autorizada com `Workers CI Write` e um token de build válido. Não armazenar credenciais em arquivos do repositório, não usar tokens de outros projetos e não habilitar deploy de produção como atalho.
+
+**Próximo caminho seguro:** obter a autorização/credencial apropriada; verificar a conexão do repositório e a configuração de build; preparar apenas um preview isolado ligado à branch de desenvolvimento; testar a URL e as rotas; manter `main` e produção protegidas até revisão e autorização explícita.
