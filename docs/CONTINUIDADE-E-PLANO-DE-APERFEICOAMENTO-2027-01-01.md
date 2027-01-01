@@ -27,11 +27,11 @@ Este documento organiza a continuidade do projeto sem reiniciar, substituir ou d
 ## 3. Etapas de aperfeiçoamento
 
 ### Etapa A — Imagem original e identidade visual
-1. Obter a imagem frontal original aprovada em qualidade suficiente.
-2. Confirmar que é somente a frente da capa, sem contracapa ou lombada.
-3. Incluir o arquivo original em `assets/capa-frente-tempo-de-deus.jpg`, preservando a imagem sem redesenho.
-4. Verificar proporção, nitidez, carregamento, texto alternativo, visualização em celular e desktop.
-5. Corrigir o placeholder somente depois de confirmar que o arquivo correto está presente.
+1. Fonte original recuperada na Biblioteca: `O Tempo de Deus e dos Homens.png` (imagem de capa completa, com contracapa, lombada e frente).
+2. A frente original foi isolada sem redesenho em proporção 722 × 1024; o recorte preserva a arte, o título, a autoria e a marca que aparecem no painel frontal.
+3. Arquivo preparado: `assets/capa-frente-tempo-de-deus.jpg`. A inclusão binária no repositório ainda está pendente.
+4. Depois da inclusão, verificar nitidez, carregamento, texto alternativo e visualização em celular e desktop.
+5. Corrigir o placeholder somente depois de confirmar o arquivo no repositório e no preview.
 
 ### Etapa B — Bíblia e integridade textual
 1. Preservar a BLIVRE Textus Receptus como edição conectada atual, com atribuição e licença visíveis.
