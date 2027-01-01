@@ -32,12 +32,22 @@
   const saveStatus = document.getElementById('save-status');
   const checkStatus = document.getElementById('check-status');
   const checks = [...document.querySelectorAll('[data-check]')];
-  let notebook = {};
-  try { notebook = JSON.parse(localStorage.getItem(notebookKey) || '{}'); }
-  catch (error) { console.warn('Não foi possível ler o caderno local:', error); }
-  if (question) question.value = typeof notebook.question === 'string' ? notebook.question : '';
-  if (dimension && typeof notebook.dimension === 'string') dimension.value = notebook.dimension;
-  checks.forEach(input => { input.checked = notebook.checks?.[input.dataset.check] === true; });
+  let storedNotebook = {};
+  try {
+    const parsed = JSON.parse(localStorage.getItem(notebookKey) || '{}');
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) storedNotebook = parsed;
+  } catch (error) { console.warn('Não foi possível ler o caderno local:', error); }
+  const allowedDimensions = new Set(['teologica', 'filosofica', 'matematica', 'interdisciplinar']);
+  const storedChecks = storedNotebook.checks && typeof storedNotebook.checks === 'object' && !Array.isArray(storedNotebook.checks)
+    ? storedNotebook.checks : {};
+  const notebook = {
+    question: typeof storedNotebook.question === 'string' ? storedNotebook.question.slice(0, 10000) : '',
+    dimension: allowedDimensions.has(storedNotebook.dimension) ? storedNotebook.dimension : 'teologica',
+    checks: Object.fromEntries(checks.map(input => [input.dataset.check, storedChecks[input.dataset.check] === true]))
+  };
+  if (question) question.value = notebook.question;
+  if (dimension) dimension.value = notebook.dimension;
+  checks.forEach(input => { input.checked = notebook.checks[input.dataset.check]; });
   const saveNotebook = () => {
     const data = { question: question?.value || '', dimension: dimension?.value || 'teologica',
       checks: Object.fromEntries(checks.map(input => [input.dataset.check, input.checked])) };
