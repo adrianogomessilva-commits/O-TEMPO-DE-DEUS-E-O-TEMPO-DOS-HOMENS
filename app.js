@@ -123,6 +123,7 @@
         const selected = catalog.translations[0];
         translationSelect.value = selected.id;
         renderTranslationDetails(selected);
+        window.dispatchEvent(new Event('bible:catalog-ready'));
         if (catalogStatus) catalogStatus.textContent = catalog.translations.length + ' edição(ões) cadastrada(s). O catálogo não contém o texto bíblico.';
         translationSelect.addEventListener('change', () => {
           const item = catalog.translations.find(entry => entry.id === translationSelect.value);
