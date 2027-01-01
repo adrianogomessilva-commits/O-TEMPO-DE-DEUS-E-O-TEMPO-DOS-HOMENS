@@ -12,7 +12,7 @@ Para um novo projeto, a direção recomendada pela documentação atual da Cloud
 - Integração GitHub / Workers Builds: https://developers.cloudflare.com/workers/ci-cd/builds/
 - Deploy de site HTML estático: https://developers.cloudflare.com/workers/static-assets/get-started/
 
-Não migrar nem reaproveitar projetos de outros produtos GENIALIDADE. A hospedagem deve ter identidade, repositório e ciclo de publicação próprios.
+Não migrar nem reaproveitar a infraestrutura de outros produtos GENIALIDADE. A obra pertence editorialmente à GENIALIDADE PRODUÇÕES, na área de ARTES; o site terá repositório, hospedagem e ciclo de publicação técnicos próprios.
 
 ## Inventário Cloudflare consultado
 
