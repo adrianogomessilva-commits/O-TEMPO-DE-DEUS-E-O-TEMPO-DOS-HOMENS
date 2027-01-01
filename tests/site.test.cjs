@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 
-test('site identifies the book project independently', () => {
+test('site identifies the work under GENIALIDADE PRODUÇÕES and ARTES', () => {
   const html = read('index.html');
-  for (const phrase of ['O Tempo de Deus e o Tempo dos Homens', 'OBRA LITERÁRIA · BÍBLIA · ESTUDOS · REFLEXÃO', 'Esta é a obra central deste site e aplicativo:', 'O Tempo de Deus e o Tempo dos Homens', 'Autor:</strong> Adriano Gomes da Silva']) {
+  for (const phrase of ['O Tempo de Deus e o Tempo dos Homens', 'GENIALIDADE PRODUÇÕES · ARTES · BÍBLIA · ESTUDOS · REFLEXÃO', 'Esta é a obra central deste site e aplicativo:', 'O Tempo de Deus e o Tempo dos Homens', 'Autor:</strong> Adriano Gomes da Silva']) {
     assert.ok(html.includes(phrase), 'missing: ' + phrase);
   }
   assert.ok(html.includes('<p class="eyebrow">AUTOR</p>'));
@@ -227,7 +227,7 @@ test('Bible section displays full BLIVRE attribution and license', () => {
 });
 
 
-test('book website has its own identity and is separate from GENIALIDADE PRODUÇÕES', () => {
+test('book website preserves its place in GENIALIDADE PRODUÇÕES → ARTES', () => {
   const html = read('index.html');
   const readme = read('README.md');
   const plan = read('docs/PROJECT-PLAN.md');
@@ -236,10 +236,13 @@ test('book website has its own identity and is separate from GENIALIDADE PRODUÇ
   assert.ok(html.includes('class="cover-frame hero-cover"'));
   assert.ok(html.includes('assets/capa-frente-tempo-de-deus.jpg'));
   assert.ok(html.includes('Esta é a obra central deste site e aplicativo:'));
-  assert.ok(!html.includes('GENIALIDADE PRODUÇÕES'));
+  assert.ok(html.includes('GENIALIDADE PRODUÇÕES'));
+  assert.ok(html.includes('GENIALIDADE PRODUÇÕES · ARTES'));
   assert.ok(!html.includes('class="platform-visual"'));
-  assert.ok(readme.includes('independente da GENIALIDADE PRODUÇÕES'));
-  assert.ok(plan.includes('independente da GENIALIDADE PRODUÇÕES'));
+  assert.ok(readme.includes('GENIALIDADE PRODUÇÕES'));
+  assert.ok(readme.includes('ARTES'));
+  assert.ok(plan.includes('GENIALIDADE PRODUÇÕES'));
+  assert.ok(plan.includes('ARTES'));
   assert.equal(manifest.name, 'O Tempo de Deus e o Tempo dos Homens');
   assert.equal(manifest.short_name, 'O Tempo de Deus');
 });
