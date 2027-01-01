@@ -654,5 +654,5 @@ test('platform hero and Arts work are visually distinct sections', () => {
   assert.ok(html.includes('<section class="section" id="artes">'));
   assert.ok(css.includes('.platform-visual{'));
   assert.ok(css.includes('.arts-feature{'));
-  assert.ok(css.includes('@media(max-width:760px){.arts-feature'));
+  assert.ok(css.includes('.arts-feature{grid-template-columns:1fr;gap:24px}'));
 });
