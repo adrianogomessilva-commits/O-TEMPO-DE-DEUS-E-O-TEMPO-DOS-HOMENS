@@ -31,8 +31,11 @@ test('PWA manifest is valid and declares Brazilian Portuguese', () => {
   assert.equal(manifest.lang, 'pt-BR');
   assert.equal(manifest.display, 'standalone');
   assert.ok(manifest.name);
-  assert.ok(manifest.description.includes('Plataforma digital'));
-  assert.ok(manifest.description.includes('Bíblia, biblioteca'));
+  assert.equal(manifest.name, 'GENIALIDADE PRODUÇÕES');
+  assert.equal(manifest.short_name, 'GENIALIDADE');
+  assert.ok(manifest.description.includes('Plataforma integrada'));
+  assert.ok(manifest.description.includes('Bíblia, biblioteca de traduções'));
+  assert.ok(manifest.description.includes('Artes'));
 });
 
 test('service worker provides an isolated offline navigation fallback', () => {
