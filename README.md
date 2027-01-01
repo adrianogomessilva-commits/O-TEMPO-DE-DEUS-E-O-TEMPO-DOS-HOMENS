@@ -34,7 +34,7 @@ A apresentação principal usa somente a parte frontal da capa original aprovada
 
 - Branch de trabalho: feat/site-app-foundation.
 - main permanece preservada; PR #1 fica em rascunho, sem merge.
-- Service Worker usa cache tempo-de-deus-shell-v12; teste offline em dispositivo real ainda pendente.
+- Service Worker usa cache tempo-de-deus-shell-v13; teste offline em dispositivo real ainda pendente.
 - Nenhuma publicação de produção foi iniciada.
 - Cloudflare não tem projeto dedicado confirmado nem token Workers Builds disponível; preview e deploy permanecem pendentes.
 
