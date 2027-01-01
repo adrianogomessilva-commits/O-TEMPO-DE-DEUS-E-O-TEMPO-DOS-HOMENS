@@ -22,7 +22,7 @@ function parseBook(source){
  // wording of Mark 5:19 after the sentence for 5:18, but omits the \v Mc.5.19
  // marker. Split only this exact known boundary; never fetch or invent wording.
  const mark5=chapters[5];
- if(bookCode==='Mc'&&Array.isArray(mark5)&&!mark5.some(v=>v.number===19)){
+ if(mark5?.[0]?.bookCode==='Mc'&&Array.isArray(mark5)&&!mark5.some(v=>v.number===19)){
   const verse18=mark5.find(v=>v.number===18);
   const boundary='Porém Jesus não lhe permitiu, mas lhe disse:';
   const at=verse18?.text.indexOf(boundary)??-1;
