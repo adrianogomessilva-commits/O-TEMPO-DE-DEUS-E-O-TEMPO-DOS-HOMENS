@@ -24,7 +24,6 @@
     });
   });
 
-
   // Local study notebook: notes and checklist remain on this device.
   const question = document.getElementById('research-question');
   const dimension = document.getElementById('research-dimension');
@@ -89,7 +88,7 @@
     licenseLine.textContent = 'Licença: ' + license;
     const stateLine = document.createElement('p');
     stateLine.textContent = item.id === 'blivre-ptbr-tr'
-      ? 'Texto original F4 disponível em fonte oficial fixada por commit e carregado sob demanda. A conferência estrutural integral e a validação editorial continuam pendentes; não confundir com o pacote USFM.'
+      ? 'Texto F4 original disponível em fonte oficial fixada por commit e carregado sob demanda. A comparação independente confirmou os limites finais dos 1.189 capítulos; ainda há investigação de lacunas internas, revisão editorial e importação integral pendentes. O resultado não certifica todo o texto.'
       : item.importStatus === 'imported-and-verified'
         ? 'Corpus importado; a validação de leitura deve ser confirmada separadamente.'
         : 'Metadados cadastrados. Texto integral desta variante ainda não está conectado ao leitor.';
@@ -154,11 +153,15 @@
   window.addEventListener('offline', updateConnectionStatus);
   updateConnectionStatus();
 
-  // PWA installation: native prompt when available, clear platform guidance otherwise.
+  // PWA installation: HTTPS preview is eligible to be evaluated; browser criteria still apply.
   const installButton = document.getElementById('install-app');
   const installStatus = document.getElementById('install-status');
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  if (isStandalone && installStatus) installStatus.textContent = 'O aplicativo já está instalado neste dispositivo.';
+  if (isStandalone && installStatus) {
+    installStatus.textContent = 'O aplicativo já está instalado neste dispositivo.';
+  } else if (installStatus && location.protocol === 'https:') {
+    installStatus.textContent = 'Este preview já usa HTTPS. A instalação depende dos requisitos do navegador e pode ser oferecida pelo menu ou pelo botão quando o navegador liberar a opção.';
+  }
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
     deferredInstallPrompt = event;
