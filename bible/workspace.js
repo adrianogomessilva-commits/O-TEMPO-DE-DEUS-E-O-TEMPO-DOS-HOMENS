@@ -5,6 +5,8 @@
   const chapterSelect = document.getElementById('bible-chapter');
   const openButton = document.getElementById('open-bible-reference');
   const navigationStatus = document.getElementById('bible-navigation-status');
+  const previousChapterButton = document.getElementById('bible-previous-chapter');
+  const nextChapterButton = document.getElementById('bible-next-chapter');
   const queryInput = document.getElementById('bible-reference-query');
   const findButton = document.getElementById('find-bible-reference');
   const previousChapterButton = document.getElementById('bible-previous-chapter');
@@ -136,6 +138,15 @@
     favoriteInput.checked = record.favorite === true;
     highlightInput.checked = record.highlight === true;
   };
+  const updateChapterNavigation = () => {
+    if (!referenceParser?.adjacentChapter || !current) {
+      if (previousChapterButton) previousChapterButton.disabled = true;
+      if (nextChapterButton) nextChapterButton.disabled = true;
+      return;
+    }
+    if (previousChapterButton) previousChapterButton.disabled = !referenceParser.adjacentChapter(current, books, -1);
+    if (nextChapterButton) nextChapterButton.disabled = !referenceParser.adjacentChapter(current, books, 1);
+  };
   const selectReference = (ref, addHistory) => {
     current = { bookId: ref.bookId, chapter: ref.chapter, verse: ref.verse || null };
     const book = books.find(item => item.id === current.bookId);
@@ -191,6 +202,14 @@
   };
   previousChapterButton?.addEventListener('click', () => moveChapter(-1));
   nextChapterButton?.addEventListener('click', () => moveChapter(1));
+  previousChapterButton?.addEventListener('click', () => {
+    const previous = current && referenceParser.adjacentChapter(current, books, -1);
+    if (previous) selectReference(previous, true);
+  });
+  nextChapterButton?.addEventListener('click', () => {
+    const next = current && referenceParser.adjacentChapter(current, books, 1);
+    if (next) selectReference(next, true);
+  });
   findButton?.addEventListener('click', () => {
     const result = resolveReference(queryInput.value);
     if (result.ref) selectReference(result.ref, true);
@@ -326,6 +345,7 @@
 
   editionSelect?.addEventListener('change', () => {
     current = null;
+    updateChapterNavigation();
     if (noteInput) { noteInput.value = ''; noteInput.disabled = true; updateNoteCounter(); }
     if (favoriteInput) { favoriteInput.checked = false; favoriteInput.disabled = true; }
     if (highlightInput) { highlightInput.checked = false; highlightInput.disabled = true; }
