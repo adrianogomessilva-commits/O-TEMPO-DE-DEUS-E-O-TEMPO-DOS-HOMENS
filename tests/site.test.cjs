@@ -198,24 +198,21 @@ test('Bible section displays full BLIVRE attribution and license', () => {
 });
 
 
-test('O Tempo de Deus e o Tempo dos Homens is the platform and the book remains cataloged under Arts', () => {
+test('book website has its own identity and is separate from GENIALIDADE PRODUÇÕES', () => {
   const html = read('index.html');
   const readme = read('README.md');
   const plan = read('docs/PROJECT-PLAN.md');
   const manifest = JSON.parse(read('manifest.webmanifest'));
   assert.ok(html.includes('<title>O Tempo de Deus e o Tempo dos Homens</title>'));
-  assert.ok(html.includes('aria-label="O Tempo de Deus e o Tempo dos Homens"'));
-  assert.ok(html.includes('<section class="section" id="artes">'));
-  assert.ok(html.includes('<h3>O Tempo de Deus e o Tempo dos Homens</h3>'));
-  assert.ok(html.includes('parte deste projeto editorial'));
-  assert.ok(readme.includes('Nome do projeto:** O Tempo de Deus e o Tempo dos Homens'));
-  assert.ok(readme.includes('O Tempo de Deus e o Tempo dos Homens'));
-  assert.ok(readme.includes('não é o nome da plataforma'));
-  assert.ok(plan.includes('O Tempo de Deus e o Tempo dos Homens é uma plataforma digital integrada'));
-  assert.ok(plan.includes('conteúdo demonstrativo da área ARTES'));
+  assert.ok(html.includes('class="cover-frame hero-cover"'));
+  assert.ok(html.includes('assets/capa-frente-tempo-de-deus.jpg'));
+  assert.ok(html.includes('Esta é a obra central deste site e aplicativo:'));
+  assert.ok(!html.includes('GENIALIDADE PRODUÇÕES'));
+  assert.ok(!html.includes('class="platform-visual"'));
+  assert.ok(readme.includes('independente da GENIALIDADE PRODUÇÕES'));
+  assert.ok(plan.includes('independente da GENIALIDADE PRODUÇÕES'));
   assert.equal(manifest.name, 'O Tempo de Deus e o Tempo dos Homens');
   assert.equal(manifest.short_name, 'O Tempo de Deus');
-  assert.ok(!html.includes('Plataforma digital O Tempo de Deus e o Tempo dos Homens'));
 });
 
 test('Bible edition selector loads catalog metadata without pretending verses are available', () => {
