@@ -6,7 +6,7 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 
 test('site identifies the book project independently', () => {
   const html = read('index.html');
-  for (const phrase of ['O Tempo de Deus e o Tempo dos Homens', 'OBRA LITERÁRIA · BÍBLIA · ESTUDOS · REFLEXÃO', 'parte deste projeto editorial', 'O Tempo de Deus e o Tempo dos Homens', 'Autor:</strong> Adriano Gomes da Silva']) {
+  for (const phrase of ['O Tempo de Deus e o Tempo dos Homens', 'OBRA LITERÁRIA · BÍBLIA · ESTUDOS · REFLEXÃO', 'Esta é a obra central deste site e aplicativo:', 'O Tempo de Deus e o Tempo dos Homens', 'Autor:</strong> Adriano Gomes da Silva']) {
     assert.ok(html.includes(phrase), 'missing: ' + phrase);
   }
   assert.ok(html.includes('<p class="eyebrow">AUTOR</p>'));
