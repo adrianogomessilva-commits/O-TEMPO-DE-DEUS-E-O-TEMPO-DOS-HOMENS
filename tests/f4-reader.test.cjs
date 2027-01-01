@@ -224,3 +224,22 @@ test('BLIVRE F4 segmentation repair does not run when verse 19 already has a mar
  assert.deepEqual(parsed.chapters[5].map(v=>v.number),[18,19,20]);
  assert.equal(parsed.corrections.length,0);
 });
+
+
+test('Bible book selector shows names without chapter totals and chapter selector exposes every chapter',()=>{
+ const fs=require('node:fs'),path=require('node:path');
+ const workspace=fs.readFileSync(path.join(__dirname,'../bible/workspace.js'),'utf8');
+ assert.ok(workspace.includes('option.textContent = book.name;'));
+ assert.ok(!workspace.includes("book.name + ' (' + book.chapters + ')'"));
+ assert.ok(workspace.includes('for (let number = 1; number <= book.chapters; number++)'));
+});
+test('Bible verse selector is populated from the selected chapter source and ignores stale chapter loads',()=>{
+ const fs=require('node:fs'),path=require('node:path');
+ const workspace=fs.readFileSync(path.join(__dirname,'../bible/workspace.js'),'utf8');
+ const reader=fs.readFileSync(path.join(__dirname,'../bible/reader-ui.js'),'utf8');
+ assert.ok(workspace.includes('current.bookId !== detail.bookId || current.chapter !== detail.chapter'));
+ assert.ok(workspace.includes('grouped.get(item.number).add(String(item.label || item.number))'));
+ assert.ok(reader.includes('const chapterVerses=p.chapters[e.detail.chapter]||[]'));
+ assert.ok(reader.includes("new CustomEvent('bible:chapter-loaded'"));
+ assert.ok(reader.indexOf("new CustomEvent('bible:chapter-loaded'") < reader.indexOf('render(e.detail,p)'));
+});
