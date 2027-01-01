@@ -145,7 +145,7 @@
     if (previousChapterButton) previousChapterButton.disabled = !referenceParser.adjacentChapter(current, books, -1);
     if (nextChapterButton) nextChapterButton.disabled = !referenceParser.adjacentChapter(current, books, 1);
   };
-  const selectReference = (ref, addHistory, range) => {
+  const selectReference = (ref, addHistory, range, endRef) => {
     current = { bookId: ref.bookId, chapter: ref.chapter, verse: ref.verse || null };
     const book = books.find(item => item.id === current.bookId);
     if (book) {
@@ -156,7 +156,7 @@
     const index = books.findIndex(item => item.id === current.bookId);
     if (previousChapterButton) previousChapterButton.disabled = current.chapter === 1 && index === 0;
     if (nextChapterButton) nextChapterButton.disabled = current.chapter === book?.chapters && index === books.length - 1;
-    window.dispatchEvent(new CustomEvent("bible:reference-selected", { detail: { ...current, ...(range ? { range } : {}) } }));
+    window.dispatchEvent(new CustomEvent("bible:reference-selected", { detail: { ...current, ...(range ? { range } : {}), ...(endRef ? { endRef } : {}) } }));
     if (addHistory) {
       const previousHistory = history;
       history = [current, ...history.filter(item => referenceKey(item) !== referenceKey(current))].slice(0, 30);
@@ -201,10 +201,10 @@
   previousChapterButton?.addEventListener('click', () => moveChapter(-1));
   nextChapterButton?.addEventListener('click', () => moveChapter(1));
   findButton?.addEventListener('click', () => {
-    const result = referenceParser.resolveReferenceRange
-      ? referenceParser.resolveReferenceRange(queryInput.value, books)
-      : resolveReference(queryInput.value);
-    if (result.ref) selectReference(result.ref, true, result.range);
+    const result = referenceParser.resolveReferenceSpan
+      ? referenceParser.resolveReferenceSpan(queryInput.value, books)
+      : (referenceParser.resolveReferenceRange ? referenceParser.resolveReferenceRange(queryInput.value, books) : resolveReference(queryInput.value));
+    if (result.ref) selectReference(result.ref, true, result.range, result.endRef);
     else if (navigationStatus) navigationStatus.textContent = result.error;
   });
   queryInput?.addEventListener('keydown', event => { if (event.key === 'Enter') findButton.click(); });
