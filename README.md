@@ -20,6 +20,7 @@ Obra de **GENIALIDADE PRODUÇÕES**, na área de **ARTES**, de autoria de **Adri
 - Leitor bíblico conectado à fonte BLIVRE Textus Receptus, com navegação por livros e capítulos, pesquisa de referências e palavras, favoritos, destaques, anotações e histórico local.
 - Caderno de investigação para perguntas, fontes e definições.
 - Catálogo de traduções com licença e proveniência identificadas.
+- Documento de trabalho com as sete referências visuais e bíblicas, incluindo a especificação aprovada da **Bússola Cósmica da Redenção — a Cruz Vazia e a Vitória de Cristo**.
 
 ## Bíblia: proveniência e limites
 
@@ -34,10 +35,12 @@ A apresentação principal usa somente a parte frontal da capa original aprovada
 ## Desenvolvimento e segurança
 
 - Branch de trabalho: feat/site-app-foundation.
-- main permanece preservada; PR #1 fica em rascunho, sem merge.
+- PR #1 permanece aberta em rascunho; não foi mesclada.
+- A branch main permanece preservada; nenhuma publicação de produção foi autorizada.
+- O projeto Cloudflare Pages **tempo-de-deus-preview** está configurado para previews da branch feat/site-app-foundation; os deploys de produção estão desativados.
+- Preview mais recente verificado nesta atualização: https://10b3f26c.tempo-de-deus-preview.pages.dev — commit 577ee2a33eb33fdc6553af4c3437ac22967fcb73; build e deploy concluídos com sucesso.
 - Service Worker usa cache tempo-de-deus-shell-v13; teste offline em dispositivo real ainda pendente.
-- Nenhuma publicação de produção foi iniciada.
-- Cloudflare não tem projeto dedicado confirmado nem token Workers Builds disponível; preview e deploy permanecem pendentes.
+- A URL de preview serve para avaliação técnica, não constitui publicação oficial de produção.
 
 ## Validação
 
@@ -48,3 +51,8 @@ npm run validate:bible — proveniência e estado do catálogo.
 npm run validate:deployment — pré-validação dos arquivos estáticos e PWA.
 
 A aprovação automatizada não substitui revisão editorial, teste em aparelho real, validação integral do corpus ou aprovação explícita de publicação.
+
+## Documentação de continuidade
+
+- docs/CONTINUIDADE-E-PLANO-DE-APERFEICOAMENTO-2027-01-01.md — histórico e plano cumulativo.
+- docs/AS-SETE-IMAGENS-REFERENCIAS-BIBLICAS-E-VISUAIS.md — sete referências e diretrizes da Bússola Cósmica da Redenção.
