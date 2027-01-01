@@ -22,6 +22,7 @@ jobs:
           node --check bible/f4-reader.js
           node --check bible/reader-ui.js
           node --check scripts/validate-bible-corpus.cjs
+          node --check scripts/validate-bible-f4-corpus.cjs
           node --check service-worker.js
       - name: Run project tests
         run: npm test
