@@ -597,7 +597,10 @@ test('Bible personal workspace exposes edition-scoped JSON backup and safe merge
   assert.ok(workspace.includes('const MAX_BACKUP_BYTES = 1024 * 1024'));
   assert.ok(workspace.includes('Object.keys(payload.records).length > 5000'));
   assert.ok(workspace.includes('window.confirm('));
-  assert.ok(workspace.includes('records = { ...records, ...importedRecords }'));
+  const mergeIndex = workspace.indexOf('const mergedRecords = { ...records, ...importedRecords }');
+  const limitIndex = workspace.indexOf('if (Object.keys(mergedRecords).length > MAX_RECORDS)');
+  const applyIndex = workspace.indexOf('records = mergedRecords;');
+  assert.ok(mergeIndex >= 0 && mergeIndex < limitIndex && limitIndex < applyIndex);
   assert.ok(workspace.includes('if (!writeStore())'));
   assert.ok(workspace.includes('records = previousRecords;'));
   assert.ok(workspace.includes('history = previousHistory;'));
