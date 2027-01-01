@@ -16,7 +16,7 @@ Obra de **GENIALIDADE PRODUÇÕES**, na área de **ARTES**, de autoria de **Adri
 ## O que está implementado
 
 - Site responsivo com apresentação da obra e do autor.
-- Base PWA e instruções de instalação; publicação HTTPS ainda pendente.
+- Base PWA e instruções de instalação; o ambiente de preview está disponível por HTTPS. A publicação oficial de produção permanece desativada.
 - Leitor bíblico conectado à fonte BLIVRE Textus Receptus, com navegação por livros e capítulos, pesquisa de referências e palavras, favoritos, destaques, anotações e histórico local.
 - Caderno de investigação para perguntas, fontes e definições.
 - Catálogo de traduções com licença e proveniência identificadas.
@@ -38,7 +38,7 @@ A apresentação principal usa somente a parte frontal da capa original aprovada
 - PR #1 permanece aberta em rascunho; não foi mesclada.
 - A branch main permanece preservada; nenhuma publicação de produção foi autorizada.
 - O projeto Cloudflare Pages **tempo-de-deus-preview** está configurado para previews da branch feat/site-app-foundation; os deploys de produção estão desativados.
-- Preview mais recente verificado nesta atualização: https://10b3f26c.tempo-de-deus-preview.pages.dev — commit 577ee2a33eb33fdc6553af4c3437ac22967fcb73; build e deploy concluídos com sucesso.
+- Preview mais recente verificado nesta atualização: https://9a5073f2.tempo-de-deus-preview.pages.dev — commit 618f67133f2d375084e50980e30ba791cc3a0af6; build e deploy concluídos com sucesso.
 - Service Worker usa cache tempo-de-deus-shell-v13; teste offline em dispositivo real ainda pendente.
 - A URL de preview serve para avaliação técnica, não constitui publicação oficial de produção.
 
