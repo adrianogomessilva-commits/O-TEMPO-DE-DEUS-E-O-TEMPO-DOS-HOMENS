@@ -22,16 +22,16 @@ Este documento organiza a continuidade do projeto sem reiniciar, substituir ou d
 - A auditoria estrutural registrou 66 arquivos, 1.189 capítulos e 31.101 marcadores brutos. A comparação independente dos limites finais encontrou 1.189/1.189 coincidências. Isso não prova que todos os marcadores internos e todo o texto estejam completos.
 - Marcos 5:19 tem uma correção local de segmentação documentada; a fonte F4 original não foi alterada nem completada por suposição.
 - Existe um preview Cloudflare isolado associado ao desenvolvimento. Produção continua desativada. A existência do preview não equivale a aprovação de publicação definitiva.
-- O arquivo da capa ainda não está presente no caminho esperado `assets/capa-frente-tempo-de-deus.jpg`; a interface usa um placeholder identificado.
+- A capa frontal original aprovada foi extraída e conferida em 722 × 1024 px; o arquivo WebP está preparado, mas a inclusão binária em `assets/capa-frente-tempo-de-deus.webp` na branch ainda está pendente. A interface deve manter o fallback até confirmar o arquivo e o preview.
 
 ## 3. Etapas de aperfeiçoamento
 
 ### Etapa A — Imagem original e identidade visual
 1. Fonte original recuperada na Biblioteca: `O Tempo de Deus e dos Homens.png` (imagem de capa completa, com contracapa, lombada e frente).
-2. A frente original foi isolada sem redesenho em proporção 722 × 1024; o recorte preserva a arte, o título, a autoria e a marca que aparecem no painel frontal.
-3. Arquivo preparado: `assets/capa-frente-tempo-de-deus.jpg`. A inclusão binária no repositório ainda está pendente.
-4. Depois da inclusão, verificar nitidez, carregamento, texto alternativo e visualização em celular e desktop.
-5. Corrigir o placeholder somente depois de confirmar o arquivo no repositório e no preview.
+2. A frente original foi isolada sem redesenho usando o recorte `(814, 0, 1536, 1024)` da imagem integral de 1536 × 1024 px; o resultado preserva a arte, o título, a autoria e a marca do painel frontal em 722 × 1024 px.
+3. Arquivo WebP preparado e conferido para inclusão: `assets/capa-frente-tempo-de-deus.webp` (155.694 bytes, SHA-256 `a3a1fe6a8f9e0d91741dc46d3a761c2b9dc41a7c06e845196dd176927c34deb5`). A inclusão binária na branch ainda está pendente.
+4. Depois da inclusão, executar os testes da existência/formato do arquivo, conferir o novo preview, nitidez, texto alternativo e visualização em celular e desktop.
+5. Manter o placeholder explícito até confirmar que a imagem está presente no repositório e carrega no preview.
 
 ### Etapa B — Bíblia e integridade textual
 1. Preservar a BLIVRE Textus Receptus como edição conectada atual, com atribuição e licença visíveis.

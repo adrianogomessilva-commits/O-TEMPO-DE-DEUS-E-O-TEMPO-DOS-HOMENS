@@ -110,3 +110,17 @@ Consulta somente de leitura à conta Cloudflare conectada:
 **Bloqueio operacional:** criar a configuração de build exige credencial autorizada com `Workers CI Write` e um token de build válido. Não armazenar credenciais em arquivos do repositório, não usar tokens de outros projetos e não habilitar deploy de produção como atalho.
 
 **Próximo caminho seguro:** obter a autorização/credencial apropriada; verificar a conexão do repositório e a configuração de build; preparar apenas um preview isolado ligado à branch de desenvolvimento; testar a URL e as rotas; manter `main` e produção protegidas até revisão e autorização explícita.
+
+## Estado operacional confirmado — 2027-01-01 (substitui os estados de preparação anteriores)
+
+A consulta autenticada e somente de leitura à conta Cloudflare confirmou que o projeto Pages dedicado **tempo-de-deus-preview** já existe e está conectado ao repositório correto. As declarações anteriores deste documento sobre ausência de projeto Pages e ausência de URL descrevem uma etapa histórica de preparação e não representam mais o estado atual.
+
+- Repositório GitHub: `adrianogomessilva-commits/O-TEMPO-DE-DEUS-E-O-TEMPO-DOS-HOMENS`.
+- Projeto Cloudflare Pages: `tempo-de-deus-preview` (subdomínio `tempo-de-deus-preview.pages.dev`).
+- Branch de produção configurada: `main`.
+- Previews: configuração `custom`, incluindo somente `feat/site-app-foundation`.
+- Deploys de produção: **desativados** (`production_deployments_enabled=false`).
+- Diretório raiz: `/`; diretório de saída: `.`; comando de build: vazio (site estático).
+- O último deployment consultado antes desta atualização foi um preview da branch de desenvolvimento e terminou com estado `deploy=success`. O endereço de cada deploy é versionado; consultar a lista de deployments para obter o link associado ao commit mais recente.
+
+**Decisão atual:** manter o Cloudflare Pages existente. Não criar outro projeto, não migrar para Workers por mera troca de tecnologia, não alterar DNS/domínio e não habilitar produção. A próxima validação é confirmar o estado do preview mais recente e revisar nele a capa frontal quando o binário for incluído.

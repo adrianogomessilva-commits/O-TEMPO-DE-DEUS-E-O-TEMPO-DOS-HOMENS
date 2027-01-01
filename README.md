@@ -30,7 +30,7 @@ O leitor carrega arquivos F4 originais sob demanda, fixados por commit. A ediç�
 
 ## Capa
 
-A apresentação principal usa somente a parte frontal da capa original aprovada. O caminho esperado é `assets/capa-frente-tempo-de-deus.webp`. O arquivo original recebido está em formato WebP (1083 × 1536 px) e ainda precisa ser incluído no repositório; até lá, o site mantém um fallback identificado e não simula que a imagem está publicada.
+A apresentação principal usa somente a parte frontal da capa original aprovada. O arquivo destinado ao site é `assets/capa-frente-tempo-de-deus.webp`. O painel frontal foi extraído da imagem integral de 1536 × 1024 px, sem redesenho, em proporção 722 × 1024 px e convertido para WebP. A arte está preparada e conferida; a inclusão binária na branch ainda está pendente, portanto o fallback identificado permanece ativo até a confirmação do arquivo no repositório e no preview.
 
 ## Desenvolvimento e segurança
 
@@ -45,7 +45,7 @@ A apresentação principal usa somente a parte frontal da capa original aprovada
 
 ## Validação
 
-- GitHub Actions #565 passou no commit `4d6e054d07d60a74f05deb3574d39dcee7207766`: sintaxe, testes, catálogo, auditoria F4, comparação independente e pré-validação estática.
+- O workflow `.github/workflows/validate.yml` executa em pushes e na PR #1 a verificação de sintaxe, testes, proveniência do catálogo, auditoria F4, comparação independente e pré-validação estática. Consulte o run associado ao commit em análise para o resultado mais recente.
 - `npm test` — testes automatizados.
 - `npm run validate:bible` — proveniência e estado do catálogo.
 - `npm run audit:bible-f4-source` — auditoria da fonte F4 fixada.

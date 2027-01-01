@@ -680,7 +680,7 @@ test('offline Bible reader uses the same versioned cache as the service worker',
 
 test('hero cover declares intrinsic dimensions and high-priority decoding to reduce layout shift', () => {
   const html = read('index.html');
-  assert.ok(html.includes('width="1083" height="1536"'));
+  assert.ok(html.includes('width="722" height="1024"'));
   assert.ok(html.includes('fetchpriority="high"'));
   assert.ok(html.includes('decoding="async"'));
 });

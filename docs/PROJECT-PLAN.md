@@ -49,9 +49,9 @@ A edição BLIVRE Textus Receptus está conectada aos arquivos F4 originais fixa
 
 - O site, a base PWA, o leitor conectado à fonte e as ferramentas pessoais de estudo existem na branch de desenvolvimento.
 - A PR #1 continua em rascunho, sem merge.
-- O preview Cloudflare mais recente verificado nesta atualização é https://10b3f26c.tempo-de-deus-preview.pages.dev, gerado a partir do commit 577ee2a33eb33fdc6553af4c3437ac22967fcb73; as etapas de build e deploy terminaram com sucesso.
+- O projeto Cloudflare Pages `tempo-de-deus-preview` está conectado ao repositório e publica previews isolados da branch `feat/site-app-foundation`. A URL é específica de cada commit; consultar o deployment mais recente no painel/API do projeto, em vez de manter um endereço antigo neste plano.
 - O projeto de preview tem os deploys de produção desativados.
-- A capa frontal está preparada, mas ainda precisa ser incluída no repositório em assets/capa-frente-tempo-de-deus.jpg.
+- A capa frontal original aprovada foi isolada e convertida para WebP (722 × 1024 px), sem redesenho. O arquivo foi preparado e conferido; sua inclusão binária em `assets/capa-frente-tempo-de-deus.webp` ainda está pendente.
 - O corpus bíblico integral não foi importado nem validado localmente.
 - A revisão visual em dispositivos reais e o teste offline em aparelho real permanecem pendentes.
 - A estrutura das sete referências visuais está documentada; a sétima, Bússola Cósmica da Redenção, foi aprovada conceitualmente, mas a arte final ainda não foi criada nem incorporada ao site.
