@@ -23,6 +23,7 @@ jobs:
           node --check bible/reader-ui.js
           node --check scripts/validate-bible-corpus.cjs
           node --check scripts/validate-bible-f4-corpus.cjs
+          node --check scripts/compare-bible-f4-independent.cjs
           node --check service-worker.js
       - name: Run project tests
         run: npm test
@@ -30,5 +31,7 @@ jobs:
         run: npm run validate:bible
       - name: Audit all pinned original F4 files and 1,189 chapter boundaries
         run: npm run audit:bible-f4-source
+      - name: Compare F4 chapter endpoints with independent KJV reference
+        run: npm run compare:bible-f4-independent
       - name: Validate static deployment readiness
         run: npm run validate:deployment
