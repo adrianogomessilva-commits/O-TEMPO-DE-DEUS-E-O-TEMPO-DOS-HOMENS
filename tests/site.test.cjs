@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 
-test('site identifies the approved book and author without mislabeling Genialidade Produções as publisher', () => {
+test('site identifies GENIALIDADE PRODUÇÕES as the integrated platform and the book as an Arts sample', () => {
   const html = read('index.html');
-  for (const phrase of ['O TEMPO DE DEUS', 'O TEMPO DOS HOMENS', 'Adriano Gomes da Silva', 'GENIALIDADE PRODUÇÕES', 'PLATAFORMA DIGITAL · BÍBLIA · BIBLIOTECA · ESTUDOS · CONTEÚDOS', 'catalogada em <strong>GENIALIDADE PRODUÇÕES → ARTES</strong>', 'ADRIANO GOMES DA SILVA <span>·</span> 2026', 'Edição de desenvolvimento: 2026']) {
+  for (const phrase of ['GENIALIDADE PRODUÇÕES', 'PLATAFORMA INTEGRADA · BÍBLIA · BIBLIOTECA · CONHECIMENTO · ARTES', 'catalogada em GENIALIDADE PRODUÇÕES → ARTES', 'O Tempo de Deus e o Tempo dos Homens', 'ADRIANO GOMES DA SILVA <span>·</span> 2026']) {
     assert.ok(html.includes(phrase), 'missing: ' + phrase);
   }
   assert.ok(html.includes('<p class="eyebrow">AUTOR</p>'));
@@ -20,7 +20,7 @@ test('site references the original cover asset path', () => {
 
 test('document declares author and social sharing metadata without inventing a canonical URL', () => {
   const html = read('index.html');
-  for (const meta of ['name="author" content="Adriano Gomes da Silva"', 'property="og:type" content="website"', 'property="og:locale" content="pt_BR"', 'property="og:site_name" content="O Tempo de Deus e o Tempo dos Homens"', 'name="twitter:card" content="summary"']) {
+  for (const meta of ['name="author" content="Adriano Gomes da Silva"', 'property="og:type" content="website"', 'property="og:locale" content="pt_BR"', 'property="og:site_name" content="GENIALIDADE PRODUÇÕES"', 'name="twitter:card" content="summary"']) {
     assert.ok(html.includes(meta), 'missing metadata: ' + meta);
   }
   assert.ok(!html.includes('rel="canonical"'));
@@ -194,18 +194,24 @@ test('Bible section displays full BLIVRE attribution and license', () => {
 });
 
 
-test('book is explicitly cataloged under the Arts area of Genialidade Produções', () => {
+test('GENIALIDADE PRODUÇÕES is the platform and the book remains cataloged under Arts', () => {
   const html = read('index.html');
   const readme = read('README.md');
-  assert.ok(html.includes('GENIALIDADE PRODUÇÕES → ARTES'));
-  assert.ok(html.includes('catalogada em <strong>GENIALIDADE PRODUÇÕES → ARTES</strong>'));
+  const plan = read('docs/PROJECT-PLAN.md');
+  const manifest = JSON.parse(read('manifest.webmanifest'));
+  assert.ok(html.includes('<title>GENIALIDADE PRODUÇÕES</title>'));
+  assert.ok(html.includes('aria-label="GENIALIDADE PRODUÇÕES"'));
+  assert.ok(html.includes('<section class="section" id="artes">'));
+  assert.ok(html.includes('<h3>O Tempo de Deus e o Tempo dos Homens</h3>'));
+  assert.ok(html.includes('catalogada em GENIALIDADE PRODUÇÕES → ARTES'));
+  assert.ok(readme.includes('Nome da plataforma:** GENIALIDADE PRODUÇÕES'));
   assert.ok(readme.includes('GENIALIDADE PRODUÇÕES → ARTES'));
-  assert.ok(readme.includes('Nome do site:** O Tempo de Deus e o Tempo dos Homens'));
-  assert.ok(readme.includes('Nome do aplicativo:** O Tempo de Deus e o Tempo dos Homens'));
-  assert.ok(readme.includes('O livro é uma amostra de conteúdo'));
-  assert.ok(html.includes('<title>O Tempo de Deus e o Tempo dos Homens</title>'));
-  assert.ok(html.includes('aria-label="O Tempo de Deus e o Tempo dos Homens"'));
-  assert.ok(!readme.includes('Selo editorial:'));
+  assert.ok(readme.includes('não é o nome da plataforma'));
+  assert.ok(plan.includes('GENIALIDADE PRODUÇÕES é uma plataforma digital integrada'));
+  assert.ok(plan.includes('conteúdo demonstrativo da área ARTES'));
+  assert.equal(manifest.name, 'GENIALIDADE PRODUÇÕES');
+  assert.equal(manifest.short_name, 'GENIALIDADE');
+  assert.ok(!html.includes('Plataforma digital O Tempo de Deus e o Tempo dos Homens'));
 });
 
 test('Bible edition selector loads catalog metadata without pretending verses are available', () => {

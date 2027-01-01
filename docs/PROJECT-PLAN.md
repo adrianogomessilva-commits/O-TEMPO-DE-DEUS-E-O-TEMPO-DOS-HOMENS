@@ -1,18 +1,20 @@
-# Plano integrado de desenvolvimento — O Tempo de Deus e o Tempo dos Homens
+# Plano integrado de desenvolvimento — GENIALIDADE PRODUÇÕES
 
 ## Identidade e organização
 
-- **Nome do site e do aplicativo:** O Tempo de Deus e o Tempo dos Homens.
+- **Nome da plataforma:** GENIALIDADE PRODUÇÕES.
+- **Site e aplicativo:** interfaces integradas da mesma plataforma.
+- **Obra de demonstração em ARTES:** O Tempo de Deus e o Tempo dos Homens.
 - **Autor da obra literária:** Adriano Gomes da Silva.
 - **Ano de desenvolvimento:** 2026.
 - **Subtítulo da obra:** Um momento finito e um momento infinito.
 - **Frase conceitual:** Deus revelando o oculto e o escondido.
-- **GENIALIDADE PRODUÇÕES → ARTES:** local de catalogação somente do livro homônimo, como amostra editorial/demonstração.
-- **Distinção obrigatória:** GENIALIDADE PRODUÇÕES não é o nome do site ou do aplicativo e não deve ser apresentada como editora da plataforma.
+- **GENIALIDADE PRODUÇÕES → ARTES:** área que cataloga o livro homônimo como uma amostra editorial/demonstração.
+- **Distinção obrigatória:** GENIALIDADE PRODUÇÕES é a plataforma integrada; o livro não é o nome da plataforma, do site ou do aplicativo.
 
 ## Visão da plataforma
 
-O site e o aplicativo formam uma única plataforma digital, com áreas integradas e evolução conjunta. O livro homônimo é um conteúdo demonstrativo dentro da área de Artes; não limita o escopo da plataforma.
+GENIALIDADE PRODUÇÕES é uma plataforma digital integrada, acessível por site e aplicativo. Bíblia e biblioteca são o núcleo prioritário, sem isolar livros, estudos, conhecimento e Artes em projetos independentes. O livro homônimo é apenas um conteúdo demonstrativo da área ARTES; não dá nome nem limita o escopo da plataforma.
 
 Áreas previstas:
 1. **Bíblia e biblioteca de traduções:** leitura gratuita, com idioma, edição, fonte, versão, licença, atribuição e integridade próprios para cada tradução.

@@ -2,7 +2,7 @@
   "name": "o-tempo-de-deus-e-o-tempo-dos-homens",
   "version": "0.1.0",
   "private": true,
-  "description": "Site oficial e aplicativo de estudos da obra de Adriano Gomes da Silva.",
+  "description": "Plataforma integrada GENIALIDADE PRODUÇÕES, com Bíblia, biblioteca, livros, estudos, conhecimento e Artes.",
   "scripts": {
     "test": "node --test",
     "validate:bible": "node scripts/validate-bible-catalog.cjs",

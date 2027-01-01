@@ -1,8 +1,8 @@
-# O Tempo de Deus e o Tempo dos Homens
+# GENIALIDADE PRODUÇÕES
 
-**Um momento finito e um momento infinito**
+**Uma plataforma integrada de Bíblia, conhecimento, livros, estudos e artes**
 
-Plataforma digital **O Tempo de Deus e o Tempo dos Homens**, com site e aplicativo próprios. A obra literária homônima é apenas uma amostra editorial catalogada em **GENIALIDADE PRODUÇÕES → ARTES**.
+**GENIALIDADE PRODUÇÕES** é a plataforma digital, com site e aplicativo integrados. A obra literária **O Tempo de Deus e o Tempo dos Homens** é uma amostra de conteúdo catalogada em **GENIALIDADE PRODUÇÕES → ARTES**.
 
 - **Autor:** Adriano Gomes da Silva
 - **Ano da edição de desenvolvimento:** 2026
@@ -11,12 +11,13 @@ Plataforma digital **O Tempo de Deus e o Tempo dos Homens**, com site e aplicati
 
 ## Identidade e escopo da plataforma
 
-- **Nome do site:** O Tempo de Deus e o Tempo dos Homens.
-- **Nome do aplicativo:** O Tempo de Deus e o Tempo dos Homens.
-- **GENIALIDADE PRODUÇÕES:** organização à qual a obra literária de demonstração está vinculada.
-- **ARTES:** contém somente a amostra editorial — o livro homônimo — catalogada em GENIALIDADE PRODUÇÕES → ARTES.
+- **Nome da plataforma:** GENIALIDADE PRODUÇÕES.
+- **Site e aplicativo:** interfaces integradas da mesma plataforma, não produtos editoriais independentes.
+- **Bíblia e biblioteca:** núcleo prioritário de leitura, traduções, pesquisa e organização pessoal.
+- **Livros e estudos:** áreas integradas de publicações, aprendizagem, pesquisa e conteúdos.
+- **ARTES:** área que reúne criações e obras artísticas, incluindo a amostra editorial **O Tempo de Deus e o Tempo dos Homens**.
 
-O site e o aplicativo são a plataforma digital mais ampla. Seu escopo inclui Bíblia e biblioteca de traduções, livros e publicações, estudos e conteúdos, Artes e outras áreas e funcionalidades. O livro é uma amostra de conteúdo, não o limite nem o nome institucional da plataforma.
+O livro homônimo não é o nome da plataforma nem do site ou aplicativo. É uma obra de demonstração dentro de **GENIALIDADE PRODUÇÕES → ARTES**. O desenvolvimento deve considerar a plataforma inteira, com as áreas integradas desde a arquitetura inicial.
 
 ## Identidade visual
 

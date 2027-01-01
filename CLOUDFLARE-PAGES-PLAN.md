@@ -18,7 +18,7 @@ Não migrar nem reaproveitar projetos de outros produtos GENIALIDADE. A hospedag
 
 A conta acessível retornou seis projetos Pages: `genialidade-quantico-atomico`, `genialidade-system`, `genialidade-prata`, `era-do-gelo-cripto`, `genialidade-ai-portal` e `iceh`. Nenhum é dedicado a esta obra. O inventário de Workers retornou apenas `radar-global-collector-dev`, que não pertence a este site.
 
-Conclusão limitada à conta acessível no momento da consulta: não existe hospedagem dedicada identificada para O Tempo de Deus e o Tempo dos Homens. A conexão de origem GitHub foi criada em 31/12/2026 (UUID `54237a03-cf36-4b6c-93d0-b3d6d9c52a01`) para o repositório `1519068304`; isso não cria nem publica um Worker.
+Conclusão limitada à conta acessível no momento da consulta: não existe hospedagem dedicada identificada para GENIALIDADE PRODUÇÕES. A conexão de origem GitHub foi criada em 31/12/2026 (UUID `54237a03-cf36-4b6c-93d0-b3d6d9c52a01`) para o repositório `1519068304`; isso não cria nem publica um Worker.
 
 ## Parâmetros de publicação a confirmar
 
