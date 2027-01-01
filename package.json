@@ -9,7 +9,8 @@
     "validate:deployment": "node scripts/validate-deployment-readiness.cjs",
     "validate:bible-corpus": "node scripts/validate-bible-corpus.cjs",
     "validate:bible-f4-corpus": "node scripts/validate-bible-f4-corpus.cjs",
-    "audit:bible-f4-source": "node scripts/audit-pinned-bible-f4-source.cjs"
+    "audit:bible-f4-source": "node scripts/audit-pinned-bible-f4-source.cjs",
+    "compare:bible-f4-independent": "node scripts/compare-bible-f4-independent.cjs"
   },
   "engines": {
     "node": ">=20"
