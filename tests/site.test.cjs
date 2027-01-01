@@ -440,7 +440,7 @@ test('deployment preflight is wired into package scripts and CI', () => {
   assert.ok(preflight.includes('PWA icon'));
   assert.ok(read('manifest.webmanifest').includes('./icons/app-icon.svg'));
   assert.ok(preflight.includes('APP_SHELL'));
-  assert.ok(preflight.includes('capa-oficial.jpg'));
+  assert.ok(preflight.includes('assets/capa-frente-tempo-de-deus.jpg'));
   assert.ok(preflight.includes('contentHash'));
 });
 
