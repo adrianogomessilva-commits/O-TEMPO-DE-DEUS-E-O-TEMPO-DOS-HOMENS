@@ -60,3 +60,5 @@ test('chapter navigation crosses book boundaries and stops at the canon edges',(
   assert.equal(adjacentChapter({bookId:999,chapter:1},books,1),null);
   assert.equal(adjacentChapter({bookId:1,chapter:51},books,1),null);
 });
+
+test('continuous Bible chapter navigation is available and respects book boundaries',()=>{const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'..','index.html'),'utf8');const workspace=require('node:fs').readFileSync(require('node:path').join(__dirname,'..','bible/workspace.js'),'utf8');const css=require('node:fs').readFileSync(require('node:path').join(__dirname,'..','styles.css'),'utf8');assert.ok(html.includes('id="bible-previous-chapter"'));assert.ok(html.includes('id="bible-next-chapter"'));assert.ok(workspace.includes("books[index + direction]"));assert.ok(workspace.includes("direction > 0 ? 1 : adjacent.chapters"));assert.ok(workspace.includes("current.chapter === 1 && index === 0"));assert.ok(workspace.includes("index === books.length - 1"));assert.ok(css.includes('.bible-chapter-navigation{'));});
