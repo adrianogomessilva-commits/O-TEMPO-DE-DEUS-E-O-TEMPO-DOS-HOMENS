@@ -11,7 +11,7 @@ test('site identifies the book project independently', () => {
   }
   assert.ok(html.includes('<p class="eyebrow">AUTOR</p>'));
   assert.ok(!html.includes('AUTOR & EDITORA'));
-  assert.ok(html.includes('Obra literária de reflexão sobre tempo, criação, espaço e conhecimento.'));
+  assert.ok(html.includes('Esta é a obra central deste site e aplicativo:'));
 });
 
 test('site references the original cover asset path', () => {
