@@ -9,8 +9,6 @@
   const nextChapterButton = document.getElementById('bible-next-chapter');
   const queryInput = document.getElementById('bible-reference-query');
   const findButton = document.getElementById('find-bible-reference');
-  const previousChapterButton = document.getElementById('bible-previous-chapter');
-  const nextChapterButton = document.getElementById('bible-next-chapter');
   const currentPanel = document.getElementById('bible-current-reference');
   const noteInput = document.getElementById('bible-personal-note');
   const noteCounter = document.getElementById('bible-note-counter');
