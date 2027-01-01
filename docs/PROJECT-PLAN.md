@@ -6,7 +6,8 @@
 - **Autor:** Adriano Gomes da Silva.
 - **Subtítulo:** Um momento finito e um momento infinito.
 - **Entrega digital:** site responsivo e aplicativo instalável (PWA) do próprio projeto.
-- **Separação obrigatória:** este projeto é independente da GENIALIDADE PRODUÇÕES. Não reutilizar marca, identidade, repositório, domínio ou infraestrutura de outro projeto.
+- **Vínculo editorial:** a obra integra GENIALIDADE PRODUÇÕES → ARTES, com autoria de Adriano Gomes da Silva.
+- **Separação técnica:** o site e o aplicativo têm repositório, hospedagem e ciclo de publicação próprios, sem reutilizar infraestrutura de outros produtos. Essa separação técnica não significa independência editorial ou institucional da GENIALIDADE PRODUÇÕES.
 
 ## 2. Objetivo
 
