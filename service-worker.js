@@ -52,7 +52,9 @@ self.addEventListener('fetch', event => {
       if (cached) return cached;
       try {
         const response = await fetch(request);
-        if (response.ok && response.type === 'cors') await cache.put(request, response.clone());
+        if (response.ok && response.type === 'cors') {
+          try { await cache.put(request, response.clone()); } catch { /* Keep online reading available when device storage is full. */ }
+        }
         return response;
       } catch {
         return new Response('Este livro ainda não foi baixado para leitura offline.', {
@@ -71,7 +73,9 @@ self.addEventListener('fetch', event => {
     if (request.mode === 'navigate') {
       try {
         const response = await fetch(request);
-        if (response.ok) await cache.put(OFFLINE_DOCUMENT, response.clone());
+        if (response.ok) {
+          try { await cache.put(OFFLINE_DOCUMENT, response.clone()); } catch { /* Navigation must work even when offline storage is unavailable. */ }
+        }
         return response;
       } catch {
         const offlinePage = await cache.match(OFFLINE_DOCUMENT);
@@ -89,7 +93,7 @@ self.addEventListener('fetch', event => {
 
     const response = await fetch(request);
     if (response.ok && response.type === 'basic') {
-      await cache.put(request, response.clone());
+      try { await cache.put(request, response.clone()); } catch { /* Do not break online assets when the cache is full. */ }
     }
     return response;
   })());
