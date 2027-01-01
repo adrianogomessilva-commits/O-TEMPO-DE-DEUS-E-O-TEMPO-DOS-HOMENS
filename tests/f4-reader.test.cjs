@@ -40,3 +40,11 @@ test('reference parser rejects a chapter immediately beyond every book boundary'
     assert.ok(resolveReference(book.name+' '+(book.chapters+1),books).error,'invalid chapter: '+book.name);
   }
 });
+
+test('Bible reader reports an absent verse instead of silently displaying the chapter',()=>{
+  const fs=require('node:fs');
+  const ui=fs.readFileSync(require('node:path').join(__dirname,'../bible/reader-ui.js'),'utf8');
+  assert.ok(ui.includes('!verses.some(v=>v.number===ref.verse)'));
+  assert.ok(ui.includes('não encontrado em'));
+  assert.ok(ui.includes('nenhum versículo foi presumido'));
+});
