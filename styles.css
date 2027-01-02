@@ -270,3 +270,5 @@
  .time-central-formula strong{font-size:clamp(21px,7vw,28px)}
  .time-theory-footer{flex-wrap:wrap;line-height:1.8}
 }
+
+.bible-reader-title:focus{outline:2px solid var(--gold,#d8b66d);outline-offset:4px;border-radius:4px}
