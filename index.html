@@ -33,6 +33,27 @@
         <p class="eyebrow">GENIALIDADE PRODUÇÕES · ARTES · BÍBLIA · ESTUDOS · REFLEXÃO</p>
         <h1>O Tempo de Deus e o Tempo dos Homens</h1>
         <p class="subtitle">Um momento finito e um momento infinito</p>
+        <figure class="time-cycle">
+          <svg class="time-cycle-art" viewBox="0 0 900 330" role="img" aria-labelledby="time-cycle-title time-cycle-description" xmlns="http://www.w3.org/2000/svg">
+            <title id="time-cycle-title">Curva do infinito: passado, presente e futuro</title>
+            <desc id="time-cycle-description">Uma curva contínua em forma de infinito, com o passado à esquerda, o presente no ponto de encontro central e o futuro à direita.</desc>
+            <defs>
+              <linearGradient id="time-cycle-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f8e7b3"/>
+                <stop offset=".48" stop-color="#e9c66e"/>
+                <stop offset="1" stop-color="#b98a3d"/>
+              </linearGradient>
+              <filter id="time-cycle-glow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="7" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <path class="time-cycle-halo" d="M450 165 C350 25 170 25 100 165 C30 305 280 305 450 165 C620 25 870 25 800 165 C730 305 550 305 450 165" fill="none" stroke="#e9c66e" stroke-width="17" stroke-linecap="round" opacity=".18" filter="url(#time-cycle-glow)"/>
+            <path class="time-cycle-line" d="M450 165 C350 25 170 25 100 165 C30 305 280 305 450 165 C620 25 870 25 800 165 C730 305 550 305 450 165" fill="none" stroke="url(#time-cycle-gold)" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="450" cy="165" r="9" fill="#fff0c8" stroke="#e9c66e" stroke-width="4"/>
+          </svg>
+          <figcaption><span>PASSADO</span><span>PRESENTE</span><span>FUTURO</span></figcaption>
+        </figure>
         <p class="author-line">GENIALIDADE PRODUÇÕES <span>·</span> ARTES <span>·</span> ADRIANO GOMES DA SILVA</p>
         <p class="intro">Um espaço de leitura e investigação sobre o tempo de Deus e o tempo dos homens, com a Bíblia como referência central e ferramentas de estudo e pesquisa.</p>
         <a class="gold-button" href="#biblia">Acessar a Bíblia <span aria-hidden="true">→</span></a>
