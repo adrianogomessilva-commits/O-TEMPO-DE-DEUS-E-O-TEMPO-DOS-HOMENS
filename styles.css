@@ -272,3 +272,119 @@
 }
 
 .bible-reader-title:focus{outline:2px solid var(--gold,#d8b66d);outline-offset:4px;border-radius:4px}
+
+/* Refinamento visual contínuo — edição editorial e responsiva. */
+:root{
+  --gold-soft:#f5dfa2;
+  --blue-edge:rgba(111,164,220,.28);
+  --panel-shadow:0 18px 55px rgba(0,0,0,.28);
+}
+.hero{
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 78% 42%,rgba(34,83,135,.42),transparent 43%),
+    radial-gradient(ellipse at 12% 90%,rgba(17,49,83,.28),transparent 42%),
+    linear-gradient(118deg,#050b18 0%,#0a1930 56%,#071329 100%);
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(90deg,rgba(5,11,24,.18),transparent 55%,rgba(5,11,24,.12));
+}
+.hero-copy{max-width:690px}
+.hero h1{text-wrap:balance}
+.hero .intro{line-height:1.85}
+.gold-button{
+  min-height:48px;
+  align-items:center;
+  justify-content:center;
+  border-radius:3px;
+  transition:background-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.gold-button:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(233,198,110,.12)}
+.cover-frame,.platform-visual,.redemption-artwork,.time-theory-panel,.time-unified{
+  box-shadow:var(--panel-shadow);
+}
+.cover-frame{background:linear-gradient(145deg,#102442,#050b18)}
+.concept-strip{background:linear-gradient(90deg,rgba(7,19,41,.2),rgba(233,198,110,.035),rgba(7,19,41,.2))}
+.info-grid article,.dimension-grid article,.workspace-card{
+  border-radius:5px;
+  transition:border-color .2s ease,background-color .2s ease,transform .2s ease;
+}
+.info-grid article:hover,.dimension-grid article:hover{
+  border-color:rgba(233,198,110,.58);
+  transform:translateY(-3px);
+}
+.section h2,.author h2{text-wrap:balance}
+.redemption-artwork{
+  isolation:isolate;
+  min-height:300px;
+  border-radius:8px;
+  background:
+    radial-gradient(circle at 82% 50%,rgba(54,112,174,.24),transparent 27%),
+    radial-gradient(circle at 82% 50%,transparent 0 18%,rgba(233,198,110,.12) 18.2% 18.45%,transparent 18.7% 28%,rgba(111,164,220,.18) 28.2% 28.45%,transparent 28.7%),
+    conic-gradient(from 18deg at 82% 50%,transparent 0 8deg,rgba(233,198,110,.09) 8.5deg 9deg,transparent 9.5deg 28deg,rgba(111,164,220,.09) 28.5deg 29deg,transparent 29.5deg 60deg),
+    linear-gradient(125deg,#101f38,#071020 72%);
+}
+.redemption-artwork:before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  width:min(42vw,330px);
+  aspect-ratio:1;
+  right:5%;
+  top:50%;
+  transform:translateY(-50%);
+  border:1px solid rgba(233,198,110,.2);
+  border-radius:50%;
+  box-shadow:0 0 0 14px rgba(111,164,220,.035),0 0 0 32px rgba(233,198,110,.025),inset 0 0 45px rgba(72,133,194,.09);
+  pointer-events:none;
+}
+.redemption-artwork:after{
+  content:"✦";
+  position:absolute;
+  z-index:0;
+  right:calc(5% + min(21vw,165px));
+  top:50%;
+  transform:translate(50%,-50%);
+  color:rgba(245,223,162,.48);
+  font-size:clamp(30px,5vw,58px);
+  text-shadow:0 0 28px rgba(233,198,110,.32);
+  pointer-events:none;
+}
+.redemption-artwork-copy{max-width:780px}
+.redemption-artwork .artwork-status{border-radius:3px;background:rgba(5,11,24,.5)}
+.time-theory-panel{border-radius:8px}
+.time-theory-panel h3{letter-spacing:.12em}
+.infinity-illustration{filter:drop-shadow(0 10px 24px rgba(39,120,196,.1))}
+.infinity-caption{max-width:48ch;margin-inline:auto!important}
+.time-central-formula{box-shadow:inset 0 0 35px rgba(63,121,180,.08)}
+.time-theory-footer{font-weight:600}
+.bible-workspace,.bible-intro>div,.translation-catalog{border-radius:7px}
+.bible-current-reference{border-radius:0 6px 6px 0}
+@media(max-width:760px){
+  .hero{padding-top:48px;padding-bottom:54px}
+  .hero-copy{width:100%}
+  .hero h1{font-size:clamp(32px,9vw,42px);line-height:1.18}
+  .hero .intro{font-size:14px}
+  .gold-button{width:100%;max-width:340px}
+  .redemption-artwork{min-height:0;padding-bottom:30px}
+  .redemption-artwork:before{width:210px;right:-65px;top:42px;transform:none;opacity:.65}
+  .redemption-artwork:after{right:40px;top:145px;transform:none;opacity:.7}
+  .redemption-artwork-copy{max-width:100%}
+  .time-theory-panel,.workspace-card{box-shadow:0 12px 30px rgba(0,0,0,.2)}
+}
+@media(max-width:420px){
+  .hero{padding-inline:6vw}
+  .hero h1{font-size:clamp(30px,8.5vw,36px)}
+  .cover-frame{padding:7px}
+  .redemption-artwork:before{right:-95px;opacity:.45}
+  .redemption-artwork:after{right:18px;opacity:.55}
+  .artwork-status{font-size:9px;letter-spacing:.09em}
+}
+@media(hover:none){
+  .info-grid article:hover,.dimension-grid article:hover,.gold-button:hover{transform:none;box-shadow:none}
+}
