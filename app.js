@@ -54,10 +54,12 @@
     catch (error) { console.warn('Não foi possível salvar o caderno local:', error); return false; }
   };
   const saveNotebookAutomatically = () => {
+    // Save on every edit, but do not announce every keystroke to screen readers.
+    // The explicit save button and storage failures still provide clear feedback.
     const saved = saveNotebook();
-    if (saveStatus) saveStatus.textContent = saved
-      ? 'Alterações salvas automaticamente neste dispositivo.'
-      : 'Não foi possível salvar automaticamente. Verifique as permissões de armazenamento.';
+    if (!saved && saveStatus) {
+      saveStatus.textContent = 'Não foi possível salvar automaticamente. Verifique as permissões de armazenamento.';
+    }
   };
   question?.addEventListener('input', saveNotebookAutomatically);
   dimension?.addEventListener('change', saveNotebookAutomatically);
