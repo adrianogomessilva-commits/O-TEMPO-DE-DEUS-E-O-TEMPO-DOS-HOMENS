@@ -363,6 +363,10 @@ test('Bible workspace provides reference lookup, local favorites, highlights, no
   assert.ok(html.includes('src="./bible/f4-reader.js"'));
   assert.ok(html.includes('src="./bible/reader-ui.js"'));
   assert.ok(workspace.includes('bible:reference-selected'));
+  assert.ok(workspace.includes('bible:reading-position-changed'));
+  assert.ok(workspace.includes('current = ref;'));
+  assert.ok(workspace.includes('verseSelect.value = String(ref.verse)'));
+  assert.ok(workspace.includes('updateChapterNavigation();'));
   assert.ok(html.includes('Sincronização entre dispositivos ainda não está conectada'));
   assert.ok(workspace.includes('O texto do versículo não está carregado'));
 });
