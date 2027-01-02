@@ -390,6 +390,17 @@
     readStore();
   });
 
+  openNavigationButton?.addEventListener('click', () => {
+    if (!navigationPanel) return;
+    const willOpen = navigationPanel.hidden;
+    navigationPanel.hidden = !willOpen;
+    openNavigationButton.setAttribute('aria-expanded', String(willOpen));
+    if (willOpen) {
+      const firstAvailable = bookSelect && !bookSelect.disabled ? bookSelect : navigationPanel.querySelector('select:not(:disabled)');
+      firstAvailable?.focus();
+    }
+  });
+
   if (bookSelect) {
     fetch('./bible/books-pt-BR.json')
       .then(response => { if (!response.ok) throw new Error('HTTP ' + response.status); return response.json(); })
