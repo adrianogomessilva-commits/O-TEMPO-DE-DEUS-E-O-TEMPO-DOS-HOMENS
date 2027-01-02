@@ -250,3 +250,23 @@
  .time-theory-footer{gap:10px;letter-spacing:.12em;font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.infinity-illustration *{filter:none!important}}
+
+/* Refinamentos de clareza e leitura em telas estreitas. */
+.time-central-formula .time-formula-note{font-size:11px;line-height:1.55;letter-spacing:0;color:#c8d8e9;margin:12px auto 0;max-width:54ch}
+.time-central-formula>div{align-items:center}
+.time-central-formula strong{min-width:0}
+.infinity-illustration{max-width:760px}
+.infinity-labels>div{min-width:0}
+@media(max-width:420px){
+ .time-theory-panel{padding:20px 13px}
+ .infinity-labels{gap:2px}
+ .infinity-labels>div{padding:4px 2px}
+ .infinity-labels span{font-size:9px;letter-spacing:.06em}
+ .infinity-labels strong{font-size:22px}
+ .time-values>div{padding:4px 3px}
+ .time-values span{font-size:9px;letter-spacing:.05em}
+ .time-central-formula{padding:15px 10px}
+ .time-central-formula>div{gap:2px}
+ .time-central-formula strong{font-size:clamp(21px,7vw,28px)}
+ .time-theory-footer{flex-wrap:wrap;line-height:1.8}
+}
