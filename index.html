@@ -106,7 +106,7 @@
           <div><label for="bible-book">1. Escolha o livro</label><select id="bible-book"><option value="">Carregando livros…</option></select></div>
           <div><label for="bible-chapter">2. Escolha o capítulo</label><select id="bible-chapter" disabled><option value="">Selecione um livro</option></select></div>
           <div><label for="bible-verse">3. Escolha o versículo (opcional)</label><select id="bible-verse" disabled><option value="">Todos os versículos do capítulo</option></select></div>
-          <button class="gold-button" id="open-bible-reference" type="button" disabled>Abrir capítulo</button>
+          <button class="gold-button" id="open-bible-reference" type="button" disabled>Abrir leitura</button>
         </div>
         <p id="bible-navigation-status" class="save-status" role="status" aria-live="polite">Carregando apenas a estrutura de referências.</p>
         <div class="bible-reference-search">
@@ -114,7 +114,7 @@
           <button class="gold-button" id="find-bible-reference" type="button">Localizar</button>
           <div><label for="bible-word-search">Pesquisar palavras no texto bíblico</label><input id="bible-word-search" type="search" placeholder="Ex.: princípio, criação, eternidade" aria-describedby="bible-word-search-status"><button class="gold-button" id="bible-word-search-button" type="button">Pesquisar nos 66 livros</button><small id="bible-word-search-status">Pesquisa textual da BLIVRE Textus Receptus; os arquivos são carregados sob demanda.</small></div>
         </div>
-        <div class="bible-offline-tools"><button class="gold-button" id="download-bible-offline" type="button">Baixar Bíblia para leitura offline</button><p id="bible-offline-status" class="save-status" role="status" aria-live="polite">Os livros serão armazenados no cache deste dispositivo durante o download.</p></div><nav class="bible-chapter-navigation" aria-label="Navegação contínua entre capítulos"><button class="gold-button" id="bible-previous-chapter" type="button" disabled>← Capítulo anterior</button><button class="gold-button" id="bible-next-chapter" type="button" disabled>Próximo capítulo →</button></nav><div class="bible-current-reference" id="bible-current-reference" aria-live="polite"><strong>Nenhuma referência selecionada</strong><p>Selecione livro e capítulo ou localize uma referência.</p></div>
+        <div class="bible-offline-tools"><button class="gold-button" id="download-bible-offline" type="button">Baixar Bíblia para leitura offline</button><p id="bible-offline-status" class="save-status" role="status" aria-live="polite">Os livros serão armazenados no cache deste dispositivo durante o download.</p></div><nav class="bible-chapter-navigation" aria-label="Navegação contínua entre capítulos"><button class="gold-button" id="bible-previous-chapter" type="button" disabled>← Capítulo anterior</button><button class="gold-button" id="bible-next-chapter" type="button" disabled>Próximo capítulo →</button></nav><button class="gold-button bible-show-reader" id="show-bible-reader" type="button" hidden>Mostrar leitura</button><div class="bible-current-reference" id="bible-current-reference" aria-live="polite" hidden><strong>Nenhuma referência aberta</strong><p>Escolha livro e capítulo e toque em “Abrir leitura”.</p></div>
         <div class="bible-personal-tools">
           <div class="workspace-card">
             <h4>Minha leitura</h4>
