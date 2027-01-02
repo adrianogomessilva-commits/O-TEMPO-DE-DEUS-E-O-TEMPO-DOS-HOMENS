@@ -161,3 +161,12 @@
     transition-duration:.01ms!important;
   }
 }
+
+
+/* User-controlled Bible reading and browser-based audio narration. */
+.bible-current-reference[hidden],.bible-show-reader[hidden]{display:none!important}
+.bible-show-reader{margin:16px 0}
+.bible-reader-toolbar{display:grid;gap:12px;margin-top:22px;padding-top:16px;border-top:1px solid rgba(218,184,112,.25)}
+.bible-audio-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.bible-audio-controls small{flex-basis:100%;line-height:1.5}
+.bible-reader-toolbar button{min-height:42px}
