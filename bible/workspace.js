@@ -5,6 +5,8 @@
   const chapterSelect = document.getElementById('bible-chapter');
   const verseSelect = document.getElementById('bible-verse');
   const openButton = document.getElementById('open-bible-reference');
+  const openNavigationButton = document.getElementById('open-bible-navigation');
+  const navigationPanel = document.getElementById('bible-navigation-panel');
   const navigationStatus = document.getElementById('bible-navigation-status');
   const previousChapterButton = document.getElementById('bible-previous-chapter');
   const nextChapterButton = document.getElementById('bible-next-chapter');
@@ -214,6 +216,7 @@
   chapterSelect?.addEventListener('change', () => {
     if (navigationStatus) navigationStatus.textContent = 'Referência preparada. Toque em “Abrir leitura” quando quiser exibir o capítulo.';
   });
+  openNavigationButton?.addEventListener('click', () => { if (navigationPanel) navigationPanel.hidden = !navigationPanel.hidden; });
   openButton?.addEventListener('click', () => {
     const book = books.find(item => item.id === Number(bookSelect.value));
     if (book) selectReference({ bookId: book.id, chapter: Number(chapterSelect.value) }, true);
@@ -394,14 +397,21 @@
         if (data.contentStatus !== 'reference-structure-only-no-verses' || !Array.isArray(data.books) || data.books.length !== 66) throw new Error('Estrutura de referência inválida.');
         books = data.books;
         bookSelect.replaceChildren();
+        const placeholder = document.createElement('option');
+        placeholder.value = ''; placeholder.textContent = 'Selecione um livro';
+        bookSelect.append(placeholder);
         books.forEach(book => {
           const option = document.createElement('option');
           option.value = String(book.id); option.textContent = book.name;
           bookSelect.append(option);
         });
-        const first = books[0];
-        bookSelect.value = String(first.id);
-        populateChapters(first, 1);
+        bookSelect.value = '';
+        chapterSelect.replaceChildren();
+        const chapterPlaceholder = document.createElement('option');
+        chapterPlaceholder.value = ''; chapterPlaceholder.textContent = 'Selecione um capítulo';
+        chapterSelect.append(chapterPlaceholder); chapterSelect.disabled = true;
+        if (verseSelect) { verseSelect.replaceChildren(); const versePlaceholder=document.createElement('option'); versePlaceholder.value=''; versePlaceholder.textContent='Todos os versículos do capítulo'; verseSelect.append(versePlaceholder); verseSelect.disabled=true; }
+        openButton.disabled = true;
         readStore();
         booksReady = true;
         if (navigationStatus) navigationStatus.textContent = 'Escolha o livro e o capítulo. A leitura permanece fechada até você tocar em “Abrir leitura”.';
