@@ -173,6 +173,25 @@
     const detail = event.detail;
     const ref = detail && { bookId: Number(detail.bookId), chapter: Number(detail.chapter), verse: Number(detail.verse) };
     if (!isValidReference(ref)) return;
+    // Keep navigation controls and the personal-study fields aligned with the
+    // verse currently selected or narrated, without re-emitting a selection event.
+    current = ref;
+    const book = books.find(item => item.id === ref.bookId);
+    if (book && bookSelect && chapterSelect) {
+      bookSelect.value = String(book.id);
+      if (Number(chapterSelect.value) !== ref.chapter || !chapterSelect.options.length) {
+        populateChapters(book, ref.chapter);
+      } else {
+        chapterSelect.value = String(ref.chapter);
+      }
+      if (verseSelect && !verseSelect.disabled) verseSelect.value = String(ref.verse);
+    }
+    updateChapterNavigation();
+    const record = records[referenceKey(ref)] || {};
+    if (noteInput) noteInput.value = typeof record.note === 'string' ? record.note.slice(0, MAX_NOTE_LENGTH) : '';
+    if (favoriteInput) favoriteInput.checked = record.favorite === true;
+    if (highlightInput) highlightInput.checked = record.highlight === true;
+    updateNoteCounter();
     const previousHistory = history;
     // Keep one most-recent position per chapter so narration does not flood the history.
     history = [ref, ...history.filter(item => item.bookId !== ref.bookId || item.chapter !== ref.chapter)].slice(0, 30);
