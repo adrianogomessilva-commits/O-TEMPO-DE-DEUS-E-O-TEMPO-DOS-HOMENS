@@ -29,7 +29,6 @@
   const storagePrefix = 'tempo-de-deus-bible-workspace-v1:';
   let books = [];
   let booksReady = false;
-  let defaultReferenceOpened = false;
   let current = null;
   let records = {};
   let history = [];
@@ -206,14 +205,6 @@
     if (current.verse) verseSelect.value = String(current.verse);
   };
   window.addEventListener('bible:chapter-loaded', event => populateVerses(event.detail));
-  const openInitialReferenceWhenReady = () => {
-    if (defaultReferenceOpened || !booksReady || editionId() !== 'blivre-ptbr-tr') return;
-    defaultReferenceOpened = true;
-    // Give first-time visitors actual source-backed Bible text instead of an empty reader panel.
-    selectReference({ bookId: 1, chapter: 1 }, false);
-  };
-  window.addEventListener('bible:catalog-ready', openInitialReferenceWhenReady);
-  editionSelect?.addEventListener('change', openInitialReferenceWhenReady);
   const resolveReference = input => referenceParser.resolveReference(input, books);
 
   bookSelect?.addEventListener('change', () => {
@@ -221,8 +212,7 @@
     if (book) populateChapters(book, 1);
   });
   chapterSelect?.addEventListener('change', () => {
-    const book = books.find(item => item.id === Number(bookSelect.value));
-    if (book) selectReference({ bookId: book.id, chapter: Number(chapterSelect.value) }, true);
+    if (navigationStatus) navigationStatus.textContent = 'Referência preparada. Toque em “Abrir leitura” quando quiser exibir o capítulo.';
   });
   openButton?.addEventListener('click', () => {
     const book = books.find(item => item.id === Number(bookSelect.value));
@@ -414,8 +404,7 @@
         populateChapters(first, 1);
         readStore();
         booksReady = true;
-        if (navigationStatus) navigationStatus.textContent = 'Estrutura carregada. Preparando a primeira passagem bíblica…';
-        openInitialReferenceWhenReady();
+        if (navigationStatus) navigationStatus.textContent = 'Escolha o livro e o capítulo. A leitura permanece fechada até você tocar em “Abrir leitura”.';
       })
       .catch(error => {
         console.warn('Não foi possível carregar a estrutura bíblica:', error);
