@@ -171,7 +171,7 @@
 .bible-audio-controls small{flex-basis:100%;line-height:1.5}
 .bible-reader-toolbar button{min-height:42px}
 
-.bible-icon-entry{display:inline-flex;align-items:center;gap:10px;margin:18px 0;font-size:16px}.bible-icon-entry span{font-size:28px}.bible-verse[role=button]{cursor:pointer;border-radius:6px;padding:5px 7px;transition:background .15s ease}.bible-verse[role=button]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.bible-verse.is-current-verse{background:#a78d5126;box-shadow:inset 3px 0 var(--gold)}
+.bible-icon-entry{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;margin:18px 0;padding:8px;border-radius:50%;font-size:0}.bible-icon-entry span{font-size:30px;line-height:1}.bible-icon-entry:focus-visible{outline:3px solid var(--gold);outline-offset:4px}.bible-verse[role=button]{cursor:pointer;border-radius:6px;padding:5px 7px;transition:background .15s ease}.bible-verse[role=button]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.bible-verse.is-current-verse{background:#a78d5126;box-shadow:inset 3px 0 var(--gold)}
 
 /* Mobile-first Bible reader controls and clear keyboard focus. */
 .bible-audio-controls{width:100%;align-items:stretch}
