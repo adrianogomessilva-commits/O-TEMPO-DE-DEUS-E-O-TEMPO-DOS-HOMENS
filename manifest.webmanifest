@@ -1,0 +1,18 @@
+{
+  "name": "O Tempo de Deus e o Tempo dos Homens",
+  "short_name": "O Tempo de Deus",
+  "description": "Site e aplicativo da obra O Tempo de Deus e o Tempo dos Homens, com Bíblia, estudos e caderno de pesquisa.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#050b18",
+  "theme_color": "#071329",
+  "icons": [
+    {
+      "src": "./icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
