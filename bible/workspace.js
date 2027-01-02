@@ -216,7 +216,6 @@
   chapterSelect?.addEventListener('change', () => {
     if (navigationStatus) navigationStatus.textContent = 'Referência preparada. Toque em “Abrir leitura” quando quiser exibir o capítulo.';
   });
-  openNavigationButton?.addEventListener('click', () => { if (navigationPanel) navigationPanel.hidden = !navigationPanel.hidden; });
   openButton?.addEventListener('click', () => {
     const book = books.find(item => item.id === Number(bookSelect.value));
     if (book) selectReference({ bookId: book.id, chapter: Number(chapterSelect.value) }, true);
@@ -398,6 +397,8 @@
     if (willOpen) {
       const firstAvailable = bookSelect && !bookSelect.disabled ? bookSelect : navigationPanel.querySelector('select:not(:disabled)');
       firstAvailable?.focus();
+    } else {
+      openNavigationButton.focus();
     }
   });
 
