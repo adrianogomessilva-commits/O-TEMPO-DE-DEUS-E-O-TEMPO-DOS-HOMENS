@@ -124,7 +124,7 @@
     if (!highlights.length) { const empty = document.createElement('li'); empty.textContent = 'Nenhuma marcação salva.'; highlightsList.append(empty); }
     highlights.forEach(item => makeListItem(highlightsList, item, 'Destaque'));
     if (!history.length) { const empty = document.createElement('li'); empty.textContent = 'Nenhuma referência aberta.'; historyList.append(empty); }
-    history.forEach(item => makeListItem(historyList, item, 'Acesso local recente'));
+    history.forEach((item, index) => makeListItem(historyList, item, index === 0 ? 'Última posição de leitura neste dispositivo' : 'Referência recente'));
   };
   const showCurrent = () => {
     if (!current || !currentPanel) return;
@@ -169,6 +169,22 @@
     }
     if (navigationStatus) navigationStatus.textContent = 'Referência selecionada. Nenhum texto bíblico foi exibido ou presumido.';
   };
+  window.addEventListener('bible:reading-position-changed', event => {
+    const detail = event.detail;
+    const ref = detail && { bookId: Number(detail.bookId), chapter: Number(detail.chapter), verse: Number(detail.verse) };
+    if (!isValidReference(ref)) return;
+    const previousHistory = history;
+    // Keep one most-recent position per chapter so narration does not flood the history.
+    history = [ref, ...history.filter(item => item.bookId !== ref.bookId || item.chapter !== ref.chapter)].slice(0, 30);
+    if (!writeStore()) {
+      history = previousHistory;
+      if (personalStatus) personalStatus.textContent = 'A posição de leitura não pôde ser salva neste dispositivo; o histórico anterior foi preservado.';
+      return;
+    }
+    renderLists();
+    if (personalStatus) personalStatus.textContent = 'Posição de leitura atualizada: ' + labelFor(ref) + '.';
+  });
+
   const populateChapters = (book, selectedChapter) => {
     chapterSelect.replaceChildren();
     if (verseSelect) { verseSelect.replaceChildren(); const placeholder = document.createElement('option'); placeholder.value = ''; placeholder.textContent = 'Todos os versículos do capítulo'; verseSelect.append(placeholder); verseSelect.disabled = true; }
