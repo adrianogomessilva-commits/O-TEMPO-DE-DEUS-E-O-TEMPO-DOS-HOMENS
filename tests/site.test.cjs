@@ -668,6 +668,16 @@ test('Bible backup interface clearly warns that exported notes are not encrypted
 });
 
 
+test('choosing a Bible verse sets the narration cursor without claiming audio has started', () => {
+  const reader = read('bible/reader-ui.js');
+  assert.ok(reader.includes('const markCurrent=(narrating=false)=>'));
+  assert.ok(reader.includes('if(narrating)audioStatus.textContent=\'Narrando \''));
+  assert.ok(reader.includes('markCurrent(true);const text=speechRows[speechIndex]'));
+  assert.ok(reader.includes('row.focus({preventScroll:true});markCurrent(false);'));
+  assert.ok(reader.includes('A narração ainda não começou; toque em Ouvir para iniciar daqui.'));
+  assert.ok(!reader.includes("markCurrent();const text=speechRows[speechIndex]"));
+});
+
 test('F4 reader renders Psalm superscriptions before the correct chapter text', () => {
   const reader = read('bible/reader-ui.js');
   const css = read('styles.css');
