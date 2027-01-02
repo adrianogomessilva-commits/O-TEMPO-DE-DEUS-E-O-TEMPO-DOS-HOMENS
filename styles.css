@@ -180,3 +180,16 @@
 .bible-verse[role=button]{min-height:44px;display:block;touch-action:manipulation}
 .bible-verse[role=button]:focus-visible{scroll-margin-block:6rem}
 @media(max-width:420px){.bible-audio-controls button{flex-basis:100%;width:100%}.bible-reader-toolbar{gap:10px}.bible-verse[role=button]{padding:9px 8px;line-height:1.75}}
+
+
+/* Infinity curve linking past, present and future in the homepage hero. */
+.time-cycle{width:min(100%,680px);margin:12px 0 16px;padding:8px 0}
+.time-cycle-art{display:block;width:100%;height:auto;overflow:visible}
+.time-cycle-line{filter:drop-shadow(0 0 7px rgba(233,198,110,.34))}
+.time-cycle figcaption{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:-2px;text-align:center;font:600 10px 'DM Sans',sans-serif;letter-spacing:.22em;color:#f2d68f}
+.time-cycle figcaption span:nth-child(2){color:#fff0c8}
+@media(max-width:760px){
+  .time-cycle{width:min(100%,560px);margin:8px 0 12px}
+  .time-cycle figcaption{font-size:9px;letter-spacing:.14em}
+}
+@media(prefers-reduced-motion:reduce){.time-cycle-line{filter:none}}
