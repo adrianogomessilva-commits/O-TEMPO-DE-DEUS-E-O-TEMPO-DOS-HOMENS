@@ -203,11 +203,14 @@ test('site provides a keyboard skip link and reduced-motion support', () => {
 });
 
 
-test('study notebook automatically saves edited questions and study dimension', () => {
+test('study notebook autosaves edits without announcing every keystroke to screen readers', () => {
   const app = read('app.js');
   assert.ok(app.includes("question?.addEventListener('input', saveNotebookAutomatically)"));
   assert.ok(app.includes("dimension?.addEventListener('change', saveNotebookAutomatically)"));
-  assert.ok(app.includes('Alterações salvas automaticamente neste dispositivo.'));
+  assert.ok(app.includes('do not announce every keystroke to screen readers'));
+  assert.ok(app.includes('Não foi possível salvar automaticamente.'));
+  assert.ok(app.includes('Anotação salva neste dispositivo.'));
+  assert.ok(!app.includes('Alterações salvas automaticamente neste dispositivo.'));
 });
 
 test('all in-page navigation targets exist', () => {
